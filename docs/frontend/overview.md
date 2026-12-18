@@ -4,6 +4,8 @@
 
 本指南对应 DeviceForge 浏览器插件 SDK v2（`apiVersion: 2`），宿主内置正文作为离线基线，支持指南更新的宿主也可采用已验证的兼容快照。它描述公开开发契约；运行时是否提供可选能力仍须检查实际上下文与扩展目录。需要完整可打包入口时读取 `examples`，清单、SDK、生命周期、打包与验证分别读取同名主题。
 
+界面配色采用 Studio C3：近黑导航、白色工作面，主操作深底白字。荧光绿只用于深底小图标和关键信号，不铺满按钮或选中行。开发页面、工具栏或插槽内容前，调用 `deviceforge.get_plugin_development_guide`，传入 `{"target":"frontend","topic":"composition"}`，查看「界面配色与主题令牌」中的变量、兼容示例和检查项。
+
 插件在自己的独立工程开发，无需获取宿主源码。通过 `deviceforge.get_plugin_development_guide` 按主题取得 `documents.content` 正文，以公开 HostContext、操作目录、JSON Schema 和宿主提供的公共 ESM 入口接入。
 
 指南查询只读且不联网。仅当实际 MCP 工具目录包含 `deviceforge.update_plugin_development_guide` 时，才可向该工具显式传入 `{"action":"update"}` 更新指南，或传入 `{"action":"reset"}` 不联网恢复内置正文；两种动作均不创建业务任务。当前知识版本、来源和内容身份以查询响应外层的 `guide_version`、`guide_source`、`guide_revision` 与 `guide_diagnostics` 为准，文档项仍仅有 `target/topic/content`。旧宿主没有更新工具时保持内置指南；在线资料未发布或更新失败时保留当前可用正文。指南更新不会增加宿主能力，仍以实际上下文和目录为准。
