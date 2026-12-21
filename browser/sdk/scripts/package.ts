@@ -43,7 +43,7 @@ export async function packagePluginSdk(options: SdkPackageOptions = {}): Promise
   if (entries.some((entry) => entry.isSymbolicLink())) throw new Error('SDK 源码不能通过符号链接引入私有实现');
   const inputs = entries.filter((entry) => entry.isFile() && entry.name.endsWith('.ts') && !entry.name.endsWith('.d.ts'))
     .map((entry) => join(sourceRoot, entry.name));
-  const required = ['index.ts', 'json.ts', 'points.ts', 'workspace.ts', 'transport.ts', 'data-sources.ts'];
+  const required = ['index.ts', 'json.ts', 'points.ts', 'canvas-tools.ts', 'workspace.ts', 'transport.ts', 'data-sources.ts'];
   if (required.some((name) => !inputs.includes(join(sourceRoot, name)))) throw new Error('SDK 公开契约尚未完整');
   const program = ts.createProgram(inputs, {
     target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext, moduleResolution: ts.ModuleResolutionKind.Bundler,

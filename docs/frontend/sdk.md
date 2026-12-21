@@ -448,3 +448,45 @@ interface DataAccess {
 配套服务器数据由浏览器服务通过原 `services.server.submit`、`getJob` 和现有事件适配，不能把后端 `ServiceRef` 当成本地已登记服务直接调用。服务器仍使用现有公开任务／会话协议，不增加第二执行器或另一份清单。调用 `deviceforge.get_plugin_development_guide` 时选择 `target:'fullstack',topic:'sdk'`，可在同一响应取得两端契约。
 
 调试器按明确目标及运行代次直接读取统一目录，无需再维护调试数据白名单；只公开提供者登记的业务投影，不自动解析私有闭包。数据工具写入仍需显式确认，敏感字段与只读字段受保护。调试 `source_id` 与公开源 ID 可能不同，必须从当前 `data_catalog` 取得；返回的修订是不透明令牌，不得与服务私有修订拼接或跨登记复用。目录新增内容不代表调试器已新增对应的可视化界面。
+## 设备画布 SDK 类型
+
+从 `@deviceforge/plugin-sdk` 或 `@deviceforge/plugin-sdk/canvas-tools` 导入 `DeviceCanvasToolData`、`DeviceCanvasToolContribution`、`DeviceCanvasPayload`、`DeviceCanvasAccess`、`DeviceCanvasSnapshot` 和 `DEVICE_CANVAS_TOOLS_POINT`。公开类型只描述宿主适配契约，宿主自带旧 SDK 不需要依赖新包。
+
+```ts
+const contribution: DeviceCanvasToolContribution = {
+  id: 'lua_shortcuts.canvas.run',
+  point: DEVICE_CANVAS_TOOLS_POINT,
+  order: 100,
+  mode: 'append',
+  data: { kind: 'command', commandId: 'lua_shortcuts.run', title: '运行', icon: 'terminal', when: 'input' },
+  payload: { connect(canvas) {
+    return canvas.subscribe((snapshot) => console.debug(snapshot.canvasId, snapshot.open));
+  } },
+};
+```
+
+`current()` 是动作执行前和长任务继续前的重新校验结果。它会同时核对画布绑定、在线状态、贡献状态、可用条件和权限，失效时返回 `null`。命令执行参数与视图 `instance.snapshot().target` 均为点击时的 `DeviceCanvasSnapshot`（对应公开类型 `DeviceCanvasToolInvocation = DeviceCanvasSnapshot`），不能替代后续的 `canvas.current()` 实时校验。
+
+扩展点对 `data` 的公开 Schema 是：
+
+```json
+{
+  "type": "object",
+  "required": ["title", "icon", "when", "kind"],
+  "properties": {
+    "title": {"type": "string", "minLength": 1, "maxLength": 60},
+    "icon": {"enum": ["bolt", "terminal", "search", "crosshair", "list", "wrench"]},
+    "when": {"enum": ["visible", "online", "input", "streaming"]},
+    "capability": {"type": "object", "required": ["id", "version"]},
+    "kind": {"enum": ["command", "view"]},
+    "commandId": {"type": "string"},
+    "viewId": {"type": "string"}
+  }
+}
+```
+
+宿主按 `kind` 要求对应的 `commandId` 或 `viewId`，并拒绝未知字段、错误图标、空标题、标题超过 60 个字符和不匹配的能力版本。 `payload` 是仅本地的 `DeviceCanvasPayload`，不进入目录、持久布局或 MCP JSON。贡献与其命令或视图必须来自同一提供者和同一代次。
+
+命令实现继续复用已有 `devices.invoke`、`getJob`、`cancelJob` 和 `artifacts` 接口。关闭工具窗只撤销视图连接，不代表后端 Job 已取消。动作提交前重新取当前画布引用、权限和能力，未知结果先查询实际任务状态，不自动重放。Lua 快捷指令可以把自己的命令 ID 作为 `commandId`，按能力目录探测新点，支持时撤回旧顶栏贡献；搜索或表单则登记自己的 `viewId`。
+
+取点、框选、可见画面几何、双向坐标变换、取帧和日志持续工具只保留后续契约位置。本期不提供选择模式，不阻断手机触控，也不开放原始画面或控制通道。

@@ -4,6 +4,8 @@ MCP协议入口和工具目录继续由DeviceForge宿主管理。在线更新只
 
 普通指南查询继续使用`deviceforge.get_plugin_development_guide`，参数仍是`target`与可选`topic`。查询本身不联网获取最新资料、不创建业务任务；开发者读取的是宿主当前接受的完整快照。支持在线更新的新宿主另提供`deviceforge.update_plugin_development_guide`，实际可用状态以该宿主的MCP工具目录为准，不能假设部署前的旧宿主已经具备此功能。
 
+当前知识版本为 6。画布工具契约分布在可通过 MCP 查询的五个前端主题 `overview`、`sdk`、`lifecycle`、`examples` 和 `validation`，其中 `sdk` 响应还包含 `composition` 组合说明。查询 `target:'frontend'` 并依次读取这五个 `topic`，即可取得入口、类型与 Schema、生命周期、最小示例和离线验证要求。`manifest`、`packaging` 与 `dependencies` 继续提供发行和兼容边界。知识版本只表示指南正文版本，不表示宿主已经完成真实设备或视觉验收。
+
 调用更新工具时必须明确选择动作，工具不接受下载地址或本机路径：
 
 ```json
@@ -33,8 +35,8 @@ npm run pack:guide
 ```json
 {
   "format_version": 1,
-  "compatibility_version": 5,
-  "guide_version": 5,
+  "compatibility_version": 6,
+  "guide_version": 6,
   "content_sha256": "文档数组确定性序列化后的64位小写十六进制SHA-256",
   "documents": [
     {"target": "frontend", "topic": "overview", "content": "完整Markdown正文"}

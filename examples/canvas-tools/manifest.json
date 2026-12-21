@@ -1,0 +1,25 @@
+{
+  "manifest_version": 1,
+  "id": "deviceforge_canvas_tools_example",
+  "version": "0.1.0",
+  "name": "设备画布工具示例",
+  "description": "只使用公开 SDK 的设备画布工具扩展点示例",
+  "market": {
+    "summary": "无副作用命令和搜索视图",
+    "keywords": ["SDK", "canvas-tools"],
+    "categories": ["function"],
+    "applies_to": ["deviceforge"],
+    "supports_mcp": "none",
+    "supports_agent": false,
+    "restart_policy": "none",
+    "license": "MIT",
+    "visibility": "internal"
+  },
+  "components": [{
+    "kind": "browser",
+    "root": "dist",
+    "files": ["browser"],
+    "entrypoints": { "any": { "runtime": "browser", "path": "browser/index.js" } },
+    "plugin": { "api_version": 2 }
+  }]
+}

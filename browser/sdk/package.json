@@ -24,6 +24,10 @@
       "types": "./lib/points.d.ts",
       "default": "./lib/points.js"
     },
+    "./canvas-tools": {
+      "types": "./lib/canvas-tools.d.ts",
+      "default": "./lib/canvas-tools.js"
+    },
     "./workspace": {
       "types": "./lib/workspace.d.ts",
       "default": "./lib/workspace.js"

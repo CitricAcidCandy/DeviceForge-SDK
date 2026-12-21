@@ -129,6 +129,18 @@ market 是可选对象，支持以下全部字段。id/version/name/description/
 
 SDK 2 的 `extensions/devices/artifacts/taskHistory/themes` 是可选上下文字段；不能通过清单强制让旧宿主获得这些能力。运行时先检查所需字段，再查询实际服务或设备能力。
 
+### 设备画布工具扩展点与兼容版本
+
+设备工作台中央画布工具组通过公开扩展点 `deviceforge_devices.canvas-tools@1` 追加入口，不改动浏览器插件 `manifest.json` 结构，也不引入新的清单版本。
+
+| 依赖 | 最低兼容版本 | 说明 |
+| --- | --- | --- |
+| `deviceforge_devices` | `>= 0.1.7` | 定义 `deviceforge_devices.canvas-tools@1` 扩展点及 Schema |
+| `deviceforge_device_views` | `>= 0.1.3` | 实际消费画布工具贡献、渲染工具按钮与非模态工具窗 |
+| 浏览器 SDK API | `2` | 保持 `api_version: 2` / `apiVersion: 2` |
+
+`components[].contributions` 静态校验仅覆盖 `components/modules/commands/services/beforeTaskSubmit/themes` 六类既有贡献，不包含通过 `extensions.points.contribute` 运行时动态登记的画布工具贡献。插件应通过 `points.catalog().definitions` 检测精确版本，并依据 `payload.connect(canvas)` 是否被真实画布消费来决定是否撤回旧顶栏入口。
+
 ### 可选的安装前贡献标识声明
 
 以下字段是**新 CLI 与宿主的源码候选能力**，不是既有 `v0.1.0` 固定发行 CLI 的已发布承诺。使用前须确认取得的 CLI 和部署宿主已支持；更新指南不会升级 CLI，也不会使旧宿主自动获得校验。浏览器 SDK 仍为 API 2，不要求修改运行时 `PluginContributions` 类型。

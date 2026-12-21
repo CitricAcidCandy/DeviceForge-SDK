@@ -72,3 +72,11 @@ SDK 成功结果为 `{ data, logId }`，错误保留 `kind/code/status/logId/ret
 
 
 新版统一依赖使用 dependencies.json（独立组件）或 v2 清单的 dependencies，先自动发现本机与用户根共享工具，一次安装只下载缺失必需项；启动与重新检测不下载。v1 保留兼容。完整字段、来源约束与管理接口通过本指南工具查询 `dependencies` 主题。
+
+## 设备画布工具入口
+
+`deviceforge_devices.canvas-tools@1` 是设备工作台中央画布工具组的公开追加点。它由宿主按画布实例渲染，和设备页顶栏、工作区工具、`route.devices` 页面插槽分开。插件只登记 `DeviceCanvasToolData` 和可选 `DeviceCanvasPayload`，不查找宿主 DOM，也不放置覆盖层。
+
+首期支持 `kind: 'command'` 与 `kind: 'view'`。按钮标题、受控图标、显示条件、能力条件和显式 `order` 都属于登记数据。没有有效贡献时，宿主保持现有“适应窗口 / 设置”工具组布局。旧宿主没有这个点时，插件继续使用已有入口并通过能力目录决定是否撤回重复的顶栏贡献。
+
+接入的最小版本是 `deviceforge_devices 0.1.7`、`deviceforge_device_views 0.1.3` 和浏览器 SDK v2。宿主仍负责工具栏按钮、关闭控件、容器、焦点、溢出和布局重排，贡献者不声明业务按钮、Lua 逻辑或具体插件 ID。

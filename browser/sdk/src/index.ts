@@ -26,6 +26,8 @@ export type * from './themes.ts';
 export type * from './configuration.ts';
 export type * from './debug.ts';
 export type * from './points.ts';
+export type * from './canvas-tools.ts';
+export { DEVICE_CANVAS_TOOLS_POINT } from './canvas-tools.ts';
 export type * from './workspace.ts';
 export type * from './transport.ts';
 export type * from './data-sources.ts';

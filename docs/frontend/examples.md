@@ -300,3 +300,142 @@ export default {
 `whenAvailable` 返回的撤销函数由插件资源管理，激活不会等待依赖。动态命令通过 `feature` 上下文注册，依赖撤销时一起移除，提供者重新加载后用新子作用域重建；静态状态命令和消费者插件本身保持运行。`callTyped` 的两个守卫会在运行时验证输入、输出，Schema 仍由提供者与宿主校验。TypeScript 插件可以将该引用声明为 `TypedService<string,string>`，不能只写类型断言而省略守卫。
 
 在真实宿主验收时分别验证：先启用消费者只出现状态命令；启用提供者后回声调用成功；传数字被拒绝；停用提供者只撤销回声命令；重新启用后可再次调用。此例没有可见界面，也不证明真实设备、后端协议 6 或冻结包交付通过。服务器公共服务须走 `context.services.server.list/submit` 与 Job 终态查询，不用 `whenAvailable` 等待服务器目录。
+
+## 最小画布工具示例
+
+仓库中的 `examples/canvas-tools` 同时展示一个无副作用命令和一个带搜索框的视图。命令贡献只返回本地确认结果，视图使用 `ui.register({ views })` 登记后引用 `viewId`。 `payload.connect` 只保存自己的订阅和视图状态，并把 `canvas.signal` 传给异步工作。视图内容使用 `instance.signal`，不查找宿主 DOM。
+
+```ts
+const release = context.extensions?.points?.contribute({
+  id: 'example.canvas.search', point: DEVICE_CANVAS_TOOLS_POINT,
+  order: 200, mode: 'append',
+  data: { kind: 'view', viewId: 'example.canvas.search-view', title: '搜索', icon: 'search', when: 'visible' },
+  payload: { connect: (canvas) => canvas.subscribe(renderSnapshot) },
+});
+```
+
+实际插件在 `context.onDispose` 中登记 `release`，并在缺少 `points`、`ui` 或精确版本时走旧入口。示例不访问真机，不发送设备输入，不暴露原始画面、凭据或控制通道。
+
+### Lua 快捷指令插件接入、回退与目标复核示例
+
+下列模式展示第三方插件（例如 Lua 快捷指令）如何在支持 `deviceforge_devices.canvas-tools@1` 的宿主中接入画布入口，并在旧宿主或所有画布断开时自动保留旧顶栏入口：
+
+```ts
+import type {
+  DeviceCanvasAccess,
+  DeviceCanvasToolContribution,
+  DeviceCanvasToolInvocation,
+  Dispose,
+  HostContext,
+} from '@deviceforge/plugin-sdk';
+
+const CANVAS_POINT = { id: 'deviceforge_devices.canvas-tools', version: '1' } as const;
+const HEADER_POINT = { id: 'deviceforge_shell.header', version: '1' } as const;
+
+export function registerLuaCanvasFallback(
+  context: HostContext,
+  pluginId: string,
+  commandId: string,
+  registerLegacyHeader: () => Dispose,
+): Dispose {
+  const points = context.extensions?.points;
+  if (!points) return registerLegacyHeader();
+
+  // 按 canvasId 追踪当前真正消费本贡献的画布集合，防止双画布关闭其一时误恢复旧按钮。
+  const connected = new Map<string, DeviceCanvasAccess>();
+  let releaseHeader: Dispose | null = null;
+  let releaseCanvas: { dispose: Dispose } | null = null;
+  let disposed = false;
+
+  const syncHeader = () => {
+    if (disposed || context.signal.aborted) return;
+    if (connected.size > 0) {
+      releaseHeader?.();
+      releaseHeader = null;
+    } else if (!releaseHeader) {
+      releaseHeader = registerLegacyHeader();
+    }
+  };
+
+  const hasCanvasPoint = () =>
+    points.catalog().definitions.some(
+      (item) => item.id === CANVAS_POINT.id && item.version === CANVAS_POINT.version,
+    );
+
+  const contribution = (): DeviceCanvasToolContribution => ({
+    id: `${pluginId}.canvas.shortcuts`,
+    point: CANVAS_POINT,
+    order: 100,
+    mode: 'append',
+    data: {
+      kind: 'command',
+      commandId,
+      title: 'Lua 快捷指令',
+      icon: 'terminal',
+      when: 'input',
+    },
+    payload: {
+      connect(canvas) {
+        const key = canvas.snapshot().canvasId;
+        connected.set(key, canvas);
+        syncHeader();
+        return () => {
+          if (connected.get(key) === canvas) connected.delete(key);
+          syncHeader();
+        };
+      },
+    },
+  });
+
+  const syncPoint = () => {
+    if (disposed || context.signal.aborted) return;
+    if (hasCanvasPoint()) {
+      releaseCanvas ??= points.contribute(contribution());
+    } else {
+      releaseCanvas?.dispose();
+      releaseCanvas = null;
+      connected.clear();
+    }
+    syncHeader();
+  };
+
+  const unsubscribePoints = points.subscribe(syncPoint);
+  syncPoint();
+
+  return () => {
+    if (disposed) return;
+    disposed = true;
+    unsubscribePoints();
+    releaseCanvas?.dispose();
+    releaseCanvas = null;
+    connected.clear();
+    releaseHeader?.();
+    releaseHeader = null;
+  };
+}
+
+// 命令执行时复核点击快照与实时画布连接：
+export async function executeShortcut(
+  context: HostContext,
+  input: DeviceCanvasToolInvocation,
+  liveAccess: DeviceCanvasAccess | undefined,
+  signal: AbortSignal,
+) {
+  const active = liveAccess?.current();
+  if (!active || !active.enabled || !active.permissions.input) {
+    throw new Error('画布目标已失效或当前不允许输入');
+  }
+  if (
+    active.reference.providerId !== input.reference.providerId ||
+    active.reference.generation !== input.reference.generation ||
+    active.reference.localId !== input.reference.localId
+  ) {
+    throw new Error('设备引用已变化，已拒绝重放');
+  }
+  // 后续继续使用 context.devices.invoke / context.getJob / context.cancelJob / context.artifacts。
+  void signal;
+  return { data: { ok: true, canvasId: active.canvasId }, logId: null };
+}
+```
+
+注意：`HEADER_POINT` 仅作旧宿主入口示例，实际撤回时必须只撤销本插件自己的贡献句柄，不得影响其他插件；关闭工具窗不等于取消已提交的后端任务。

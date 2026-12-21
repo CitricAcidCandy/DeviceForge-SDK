@@ -12,6 +12,8 @@ export interface WorkspaceInstanceInput {
   readonly provider: WorkspaceViewRef | null;
   readonly target?: JsonValue;
   readonly visible?: boolean;
+  /** 临时实例不写入持久布局，且在所属信号中止时自动关闭。 */
+  readonly transient?: boolean;
 }
 export interface WorkspaceInstance {
   readonly instanceId: string;

@@ -13,6 +13,10 @@
       "sha256": "ccfc935f970301c3c287b165db6ad3b6fb27d2506cd1f2bf9c55ed770a75d51e"
     },
     {
+      "name": "canvas-tools.ts",
+      "sha256": "068b510d5a5a0689b6b03969597bed103ac05c36dda2a4b17f85dd020290d894"
+    },
+    {
       "name": "cleanup.ts",
       "sha256": "7335dbc92c9159abcc724ebd1999ac8e80faaffad93b54e1535a54cdf7c7ee86"
     },
@@ -34,7 +38,7 @@
     },
     {
       "name": "index.ts",
-      "sha256": "5d96410ccb182329895592cbeed8ba85e99d60d394394a7eca26a3e86edb660c"
+      "sha256": "6d38800bf1126a7c2d1b18af6c6f30f784a5613020a82b480967c82033f0460f"
     },
     {
       "name": "job-errors.ts",
@@ -78,7 +82,7 @@
     },
     {
       "name": "workspace.ts",
-      "sha256": "37c31da107fe6f586a8b8edda9a4fc1325f8a16cac08959085d52df347afbd09"
+      "sha256": "65f97f3e0bba3f7628b3bcd93fc7a95175d481aef14a7483f231295d82c09229"
     }
   ],
   "files": [
@@ -111,6 +115,36 @@
       "name": "lib/artifacts.d.ts",
       "size": 486,
       "sha256": "a6ca55f2f78420dbc7a117152814d0d0d1c835a4a6cf69054baf29dcad23ff52"
+    },
+    {
+      "name": "lib/devices.js",
+      "size": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "name": "lib/devices.d.ts",
+      "size": 2633,
+      "sha256": "69130b9e88c896a1c2a6fbdd78c37d3d98f2eb04f5897aeab50dea4d6ab336d8"
+    },
+    {
+      "name": "lib/points.js",
+      "size": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "name": "lib/points.d.ts",
+      "size": 2846,
+      "sha256": "5a8f63e530fac14158f3c2af0d394238cdf1596cf97f3ff09290553f7ce41b96"
+    },
+    {
+      "name": "lib/canvas-tools.js",
+      "size": 203,
+      "sha256": "e794d07a1aa88d2dc1cc2de9a5c35e9a84fe5e91382bdcd6a09f209a35fb3fc4"
+    },
+    {
+      "name": "lib/canvas-tools.d.ts",
+      "size": 2966,
+      "sha256": "40a9f95b69ba3c9783f973403345a0c05aa605c1146a492de4d856ec6e0ed5fb"
     },
     {
       "name": "lib/transport.js",
@@ -173,16 +207,6 @@
       "sha256": "f2ac1c123a02bfcb33cfbe9d9a02f0e5584002c290b069d8c7aad0386068cbf2"
     },
     {
-      "name": "lib/devices.js",
-      "size": 11,
-      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
-    },
-    {
-      "name": "lib/devices.d.ts",
-      "size": 2633,
-      "sha256": "69130b9e88c896a1c2a6fbdd78c37d3d98f2eb04f5897aeab50dea4d6ab336d8"
-    },
-    {
       "name": "lib/task-history.js",
       "size": 11,
       "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
@@ -203,24 +227,14 @@
       "sha256": "e20ad4e4d4b94edbf56fdae933548a27f584da3bb669bc381242bafafc782f60"
     },
     {
-      "name": "lib/points.js",
-      "size": 11,
-      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
-    },
-    {
-      "name": "lib/points.d.ts",
-      "size": 2846,
-      "sha256": "5a8f63e530fac14158f3c2af0d394238cdf1596cf97f3ff09290553f7ce41b96"
-    },
-    {
       "name": "lib/workspace.js",
       "size": 11,
       "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
     },
     {
       "name": "lib/workspace.d.ts",
-      "size": 6673,
-      "sha256": "2b8b78eec26b9eb513b8e19b0784515008b8a844965bdc0220e85398e4206fb6"
+      "size": 6797,
+      "sha256": "9a308caf747a51b0c48e22b9be2f06c657be76468c81a93ba69dce50296ef50f"
     },
     {
       "name": "lib/job-errors.js",
@@ -254,13 +268,13 @@
     },
     {
       "name": "lib/index.js",
-      "size": 157,
-      "sha256": "a10b50f56c9a6fae3bcfbc3b83c6d7cb8cf5a56d287e064e53eff3d0fa514d31"
+      "size": 220,
+      "sha256": "95462875d6ea068aaf42eef061c65adff4427a28a3dce90a828570c15ec20fa6"
     },
     {
       "name": "lib/index.d.ts",
-      "size": 8343,
-      "sha256": "ea5894c26648607677011de1c8d5a479c5df906ef1a366d6ca456b04dde6c633"
+      "size": 8446,
+      "sha256": "4bea0eea092d021388f3e734894ff0d5b16c9cb0b9e845c6f7e3ffb70289423f"
     },
     {
       "name": "lib/json.js",
@@ -274,8 +288,8 @@
     },
     {
       "name": "package.json",
-      "size": 2669,
-      "sha256": "0dbb8bbfa3f652b16d459589f37105ab7399eca593b77184c14a5c975fd47260"
+      "size": 2787,
+      "sha256": "03047aaa6c68258e1cc20c6eca73f976e9b6f7036ec36eb8947f173dbfd4b899"
     },
     {
       "name": "README.md",

@@ -46,8 +46,8 @@ test('当前十七篇来源生成完整且确定的十六篇快照，组合正�
   const second = await buildGuideSnapshot(repository);
   assert.deepEqual(first, second);
   assert.equal(first.format_version, 1);
-  assert.equal(first.guide_version, 5);
-  assert.equal(first.compatibility_version, 5);
+  assert.equal(first.guide_version, 6);
+  assert.equal(first.compatibility_version, 6);
   assert.equal(first.documents.length, 16);
   assert.deepEqual(first.documents.map(({ target, topic }) => `${target}/${topic}`),
     ['frontend', 'backend'].flatMap((target) => GUIDE_TOPICS.map((topic) => `${target}/${topic}`)));
