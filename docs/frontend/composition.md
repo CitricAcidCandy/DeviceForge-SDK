@@ -233,3 +233,82 @@ export function trackOwnedRemote(
 只登记已经知道身份、并由本实例拥有的资源；不能批量停止别的会话来掩盖身份未知。创建请求结果未知时保留原日志与查询入口，不自动重新创建；清理回调本身也不能证明一个未知创建已经回滚。
 
 配置、市场信息和前后端组件仍维护在单一 `manifest.json`。SDK TGZ 是开发依赖，不替代插件发布包。继续使用已交付 CLI 的公开打包流程；不使用未发布的 registry 地址，不要求插件开发者执行宿主构建或内部维护检查。
+
+## 宿主管理的扩展面、浮窗与偏好
+
+本节布局类型随本地交付的 `@deviceforge/plugin-sdk@0.3.0` 提供。取得归档后运行 `npm install --save-dev ./deviceforge-plugin-sdk-0.3.0.tgz`。上文已发行的 0.1.0 包没有这些新声明。浏览器 `apiVersion` 仍为 2。
+
+SDK v2 的可选 `context.extensions.surfaces` 补充现有 `points`，不替换它。`points` 仍只表达可序列化数据和精确版本；需要宿主绘制入口、操作外框或执行同键替代时使用扩展面。先判断入口存在并读取 `features`，不要仅因类型包包含某个字段就假定当前宿主支持：
+
+```typescript
+const surfaces = context.extensions?.surfaces;
+if (!surfaces) return; // 旧宿主保留原页面、原按钮与原工具组，不抛错，不伪装已托管。
+```
+
+`catalog()` 返回每个扩展面的精确版本、所有者、接受的贡献类型及各自数据 Schema、调用上下文 Schema、能力/权限说明和功能标识；`list(ref, context?)` 返回贡献的状态与原因（等待对象、版本不符、数据或上下文不符、功能未开放、条件不成立、被同键候选替代等）。省略上下文只核对契约；传上下文才计算实时条件和替代。`subscribe` 监听目录及状态变化，回调、订阅和 `present` 都随所属插件的信号与作用域释放。重复或越出自身命名空间的 ID、未知字段、错误 Schema、过大 JSON 和无效窗口数值会被拒绝。
+
+贡献分动作和视图。动作在贡献里提供异步回调；视图引用自己已登记的 `ui` 视图，由宿主挂在同代次的受控内容区。`when` 只使用相对 `{context,data}` 的 JSON Pointer，运算符为 `equals/notEquals/exists/includes`，每项只写一个运算。`requires` 或权限说明用于展示要求，不授予权限；真正的设备、任务写入仍经过原有公开调用与宿主准入。
+
+```typescript
+const surface = { id: 'example.owner.board', version: '1' };
+const contribution = surfaces.contribute({
+  id: 'example.panel.pin', surface, kind: 'action', title: '保存快照', icon: 'activity',
+  data: { reason: 'demo' }, when: [{ path: '/context/ready', equals: true }],
+  run(input, signal) {
+    signal.throwIfAborted();
+    return { received: input.data, source: 'example' };
+  },
+});
+context.onDispose(contribution.dispose);
+```
+
+同键才有替代：`key` 相同的一组贡献中，默认只有当前条件全部成立、数据和视图仍可用的最高 `priority` 出现，其余明确标为 `suppressed`。最高项缺失时低优先级候选自动出现，恢复后重复项自动撤下。没有 `key` 的不同工具即使标题相同也保持独立。显示顺序按 `order`、贡献 ID 和提供者稳定排序，不由加载次序决定。更新使用 `handle.update`，ID 不可更改；撤销后旧回调失效。
+
+`present(ref,{anchor,context,protectedRegions,bounds,signal})` 只允许在自己的 DOM 中提供锚点、所需上下文、取消信号和不可遮挡区域。宿主拥有工具栏、菜单、标题栏、缩放柄、关闭/收起/恢复默认以及非模态浮层，窗口中内容由插件视图提供；插件不得自己套一层宿主外框或直接改宿主布局。拖动标题栏或边缘由宿主捕获指针，松手、取消、失焦或卸载都会释放，不把拖动、输入法组合或快捷键交给设备输入路径。宿主从活动范围扣除受保护区域后决定可用空白，窗口不得移动、缩小或覆盖这些区域；空间不足先临时限幅，连最小尺寸也放不下时收至工具组并给出恢复提示，空间恢复自动回到用户偏好。建议/最小/最大尺寸、是否可缩放和 `content/scroll/fill` 适配均由贡献声明，宿主按内容与实际留白计算默认值，内容变化时重排，超出时滚动。
+
+布局偏好由宿主保存，插件不读写它的存储键。记录按当前用户范围、浏览器配置、扩展面所有者和提供者/工具标识保存，不含设备 ID；只有用户完成移动或缩放后写入。视口变化、自动收起、设备切换、刷新与重启不会破坏业务数据，临时限幅不写回，恢复默认只删除该工具布局。收起保留视图实例与草稿，关闭释放视图；动作失败显示在宿主工具栏且不会拖垮其他工具。所有者卸载或失效时，相关展示和窗口关闭，其他插件贡献保留为等待，所有者以新代次恢复后重新解析；旧代次调用和晚到结果不复活。
+
+### 插件扩展自己的插件
+
+宿主公布 `surface.owner@1` 后，`surfaces.define` 允许插件在自身命名空间定义扩展面。声明 `accepts`、`contextSchema`、支持的功能和可用窗口建议后，所有者在自己的视图中调用 `surfaces.present`；其他插件只向该公开引用贡献。由此可以 A 定义、B 提供视图并在 B 的视图里再定义扩展面、C 再向 B 贡献，不需要修改宿主或列出第三方 ID。宿主对所有层级使用同一个渲染器、同一鼠标/键盘隔离、同一布局恢复与同一代次回收规则。未声明 `surface.conditions@1`、`surface.dedupe@1` 或对应窗口功能时，不得使用该选项，也不得把拒绝理解为静默忽略。
+
+### 业务插件提供的位置
+
+先检测 `surfaces.features.includes('surface.layouts@1')`。所有者在定义中声明该能力，再向 `present` 传入 `layout`。省略时为 `toolbar`。工具栏和菜单可以提供动作或打开浮窗。内嵌、标签和覆盖层的定义只能接受视图。标签只挂载当前视图，覆盖层只用于展示，无法接收指针和键盘输入。视图在自己的挂载节点中绘制，默认从 `instance.snapshot().target.context` 取值，订阅 `host.ui?.subscribe` 更新并在卸载时释放。若贡献自定义了 `target`，按其实际返回值读取。
+
+下表使用随附业务插件的默认 ID，版本均为字符串 `'1'`。第三方可以先登记贡献，缺少目标进入 `waiting`，安装或重新启用后自动重新匹配。版本不符时检查 `version_mismatch`。无需轮询或在清单中强制依赖可选目标。具体字段及约束以运行时 `catalog().definitions` 为准。
+
+| 扩展面 ID | 布局与贡献 | 上下文要点 |
+| --- | --- | --- |
+| deviceforge_devices.device-entry-actions | menu · action | reference（providerId、generation、localId） |
+| deviceforge_device_apps.app-entry-actions | toolbar · action | reference、identifier |
+| deviceforge_device_views.canvas-tools | toolbar · action / view | visible、online、streaming、permissions、capabilityKeys，按实例提供设备和画布信息 |
+| deviceforge_device_views.canvas-overlay | overlay · view | canvasId、width、height、streaming |
+| deviceforge_files.artifact.actions | menu · action | artifactId、filename、mediaType |
+| deviceforge_files.artifact.preview | tabs · view | artifactId、filename、mediaType |
+| deviceforge_tasks.job.actions | menu · action | jobId、operation、status |
+| deviceforge_tasks.job.result | tabs · view | jobId、operation、status，有结果时呈现 |
+| deviceforge_automation.workspace-tools | toolbar · action / view | workspace 为 device、desktop 或 trace |
+| deviceforge_automation.run-result | menu · action / view | jobId、operation、dispatched、historical |
+| deviceforge_automation.step-editor | inline · view | editId、index、at_ms、min_ms、max_ms、action，文本只含 kind |
+| deviceforge_shell.workspace-panels | tabs · view | pageId、workspaceId，用 when 限定适用页面 |
+
+例如在已激活的插件中向文件预览贡献已登记的视图，使用自身命名空间替换示例 ID。
+
+```typescript
+const surfaces = context.extensions?.surfaces;
+if (surfaces?.features.includes('surface.layouts@1')) {
+  const preview = surfaces.contribute({
+    id: 'example.viewer.file-summary', title: '文件摘要', kind: 'view', data: null,
+    surface: { id: 'deviceforge_files.artifact.preview', version: '1' },
+    view: { pluginId: 'example.viewer', viewId: 'example.viewer.summary' },
+  });
+  context.onDispose(preview.dispose);
+}
+```
+
+自动化编辑器在用户确认后可调用 `context.extensions.callService('deviceforge_automation.step.apply', '1', { editId, at_ms }, instance.signal)`，仅修改当前草稿。绝对时间须落在相邻步骤限定的闭区间内，省略 action 保留原动作，传入时须为同类型的完整合法动作。保存成功或切换目标后旧 editId 失效。运行仍由用户单独发起。
+
+在插件市场的「界面扩展」中核对定义、Schema 和挂载状态。`catalog().presentations` 可选，逐个列出呈现者、扩展面、布局和贡献的 ID、状态、原因，不携带业务上下文和视图目标。没有挂载记录时先打开对应页面并选择对象。多个同键候选可在可交互区域由用户选择，首选不可用时回落，恢复后重新选用。选择按用户范围、来源、扩展面版本和键保存，选自动可清除首选。
+
+画面插件拥有画布工具与标注位置。旧引用 `host.device-canvas@1` 在新宿主映射到 `deviceforge_device_views.canvas-tools@1`。旧 `deviceforge_devices.canvas-tools@1` 数据扩展点维持原来的严格校验和调用方式。旧宿主有 surfaces 但没有 layouts 时使用旧画布引用，没有 surfaces 时保留原工具组。仅登记一条兼容路径。覆盖层不提供选区、任意取帧、设备控制或持续日志，文件内容和任务结果也仍需按各自公开接口和权限读取。

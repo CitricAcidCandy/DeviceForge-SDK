@@ -80,3 +80,5 @@ SDK 成功结果为 `{ data, logId }`，错误保留 `kind/code/status/logId/ret
 首期支持 `kind: 'command'` 与 `kind: 'view'`。按钮标题、受控图标、显示条件、能力条件和显式 `order` 都属于登记数据。没有有效贡献时，宿主保持现有“适应窗口 / 设置”工具组布局。旧宿主没有这个点时，插件继续使用已有入口并通过能力目录决定是否撤回重复的顶栏贡献。
 
 接入的最小版本是 `deviceforge_devices 0.1.7`、`deviceforge_device_views 0.1.3` 和浏览器 SDK v2。宿主仍负责工具栏按钮、关闭控件、容器、焦点、溢出和布局重排，贡献者不声明业务按钮、Lua 逻辑或具体插件 ID。
+
+画面插件定义 `deviceforge_device_views.canvas-tools@1` 和只读标注层 `deviceforge_device_views.canvas-overlay@1`。宿主提供通用布局和浮窗，兼容 `host.device-canvas@1` 旧引用与原画布工具数据扩展点。设备、应用、文件、任务、自动化和默认工作区各自声明位置。使用 `extensions.surfaces` 发现定义、条件和实际挂载状态，先探测 `surface.layouts@1`。完整契约表和接入示例见 `sdk` 与 `examples` 主题。

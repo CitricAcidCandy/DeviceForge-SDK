@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { mkdir, readFile, realpath, rm, unlink, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, realpath, rm, unlink, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import { isAbsolute, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
@@ -9,12 +10,10 @@ import {
 } from '../guide-snapshot.mjs';
 
 const repository = fileURLToPath(new URL('../../', import.meta.url));
-const fixtureParent = join(repository, 'artifacts/guide-snapshot-tests');
+const fixtureParent = tmpdir();
 
 async function fixture(run) {
-  await mkdir(fixtureParent, { recursive: true });
-  const root = join(fixtureParent, 'case');
-  await mkdir(root);
+  const root = await mkdtemp(join(fixtureParent, 'deviceforge-guide-'));
   try {
     await Promise.all([
       mkdir(join(root, 'rust/plugin-guide/src'), { recursive: true }),
@@ -33,7 +32,7 @@ async function fixture(run) {
     await Promise.all(writes);
     await run(root);
   } finally {
-    // 只回收本用例明确创建且仍位于G盘夹具父目录内的目录。
+    // 只回收本用例创建且仍位于临时目录内的夹具。
     const owned = relative(await realpath(fixtureParent), await realpath(root));
     assert.ok(owned && !isAbsolute(owned) && !owned.startsWith('..'));
     assert.equal(resolve(fixtureParent, owned), resolve(root));
@@ -46,8 +45,8 @@ test('当前十七篇来源生成完整且确定的十六篇快照，组合正�
   const second = await buildGuideSnapshot(repository);
   assert.deepEqual(first, second);
   assert.equal(first.format_version, 1);
-  assert.equal(first.guide_version, 6);
-  assert.equal(first.compatibility_version, 6);
+  assert.equal(first.guide_version, 8);
+  assert.equal(first.compatibility_version, 8);
   assert.equal(first.documents.length, 16);
   assert.deepEqual(first.documents.map(({ target, topic }) => `${target}/${topic}`),
     ['frontend', 'backend'].flatMap((target) => GUIDE_TOPICS.map((topic) => `${target}/${topic}`)));
@@ -58,7 +57,44 @@ test('当前十七篇来源生成完整且确定的十六篇快照，组合正�
   assert.equal(first.documents.find(({ target, topic }) => target === 'frontend' && topic === 'sdk').content,
     combined);
   assert.deepEqual(Object.keys(first.documents[0]), ['target', 'topic', 'content']);
-  assert.ok(snapshotBytes(first).length <= 2 * 1024 * 1024);
+  const bytes = snapshotBytes(first);
+  assert.ok(bytes.length <= 2 * 1024 * 1024);
+  const packaged = await readFile(join(repository, 'guides/plugin-guide.json'));
+  assert.ok(packaged.equals(bytes), '交付快照与指南源文件不一致，请执行 npm run pack:guide');
+});
+
+test('更新说明和快照使用相同的知识版本与兼容基线', async () => {
+  const updates = await readFile(join(repository, 'docs/guide-updates.md'), 'utf8');
+  const snapshot = await buildGuideSnapshot(repository);
+  const example = [...updates.matchAll(/```json\r?\n([\s\S]+?)\r?\n```/gu)]
+    .map(([, json]) => JSON.parse(json)).find((value) => value.documents);
+  assert.ok(example, '更新说明缺少快照示例');
+  for (const key of ['format_version', 'guide_version', 'compatibility_version'])
+    assert.equal(example[key], snapshot[key], `更新说明中的 ${key} 与快照不一致`);
+  assert.match(updates, /宿主只接受与自身兼容基线相同的快照/u);
+  assert.doesNotMatch(updates, /(?:知识版本|兼容基线)[^。\n]{0,24}?(?:为|是)\s*5\b/u);
+});
+
+test('两端指南覆盖目标平台的工具交付、干净安装、复用和授权边界', async () => {
+  const { documents } = await buildGuideSnapshot(repository);
+  for (const target of ['frontend', 'backend']) {
+    const topics = Object.fromEntries(documents.filter((doc) => doc.target === target)
+      .map(({ topic, content }) => [topic, content]));
+    const checks = {
+      dependencies: ['dependency_files', 'sources', 'entries', 'bindings', 'requires', 'discovery', 'requirements', 'SHA-256'],
+      packaging: ['实际交付目标', 'entrypoints.any', 'win32-x64', 'plugin pack', 'plugin plan',
+        'required_without_source', 'optional_without_source'],
+      validation: ['无本机工具', 'DEVICEFORGE_USER_DIR', 'ZIP 导入', '市场安装', '官方 HTTPS', '任务', '终态',
+        'dependencies_required', 'configuration_required', '重新检测', '重试', 'expected_revision', '零重复下载',
+        '可选项', '设备授权', 'Root', '签名材料'],
+    };
+    for (const [topic, terms] of Object.entries(checks))
+      for (const term of terms)
+        assert.ok(topics[topic].includes(term), `${target}/${topic} 缺少 ${term}`);
+    assert.doesNotMatch(topics.packaging, /全平台包须有匹配的全平台来源/u);
+    if (target === 'frontend')
+      assert.match(topics.packaging, /纯浏览器包也可以有目标平台依赖/u);
+  }
 });
 
 test('对外指南覆盖两端复合身份、显式迁移和真实契约渠道，不泄露宿主本机位置', async () => {

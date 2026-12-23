@@ -1,5 +1,13 @@
 # 浏览器插件打包与部署
 
+## 完整插件的依赖检查
+
+组合前后核对各组件的 `dependencies.json` 和成品 `release.json`。按实际交付目标检查必需工具与 `requires` 前置项，逐平台提供适用的 `dependency_files` 本地归档或固定 SHA-256 的官方 HTTPS 来源。
+
+纯浏览器包也可以有目标平台依赖。浏览器入口固定为 `entrypoints.any`，工具无需一律声明为 `any`。例如只面向 Windows x64 后端交付时，可以提供 `win32-x64` 工具。若还面向其他平台交付，须逐一核对这些平台的工具来源。浏览器代码不能把用户下载到网页端的文件当作后端工具。
+
+运行 `plugin pack` 和 `plugin plan`，检查归档、市场资源、`required_without_source` 手动例外和 `optional_without_source` 可选缺项。支持此检查的 CLI 会拦截没有来源且未明确声明手动配置的必需项。声明示例见 `dependencies`，首次安装检查见 `validation`。
+
 ## 独立 SDK 与新增契约的交付
 
 SDK 与工具已在 [v0.1.0 公开发行](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/tag/v0.1.0)提供可直接下载的附件，尚未发布 npm registry。正常工程使用固定 HTTPS URL 和锁文件，不依赖宿主源码或同级 SDK 检出：
@@ -245,4 +253,4 @@ import { Button, mountReact } from 'deviceforge-host';
 
 ## 新版共享依赖
 
-新发布优先使用 v2 和统一 dependencies，详细字段通过本指南工具查询 `dependencies` 主题。本篇格式 1 的工具全量闭包为旧兼容描述；v2 的 capabilities 和 catalog 标记均使用 2。市场来源只上传其自身固定归档，官方 HTTPS 来源有独立摘要，不强制内嵌全部工具。用户一次安装先发现后端本机环境及整个用户根仓库，只有缺失必需项自动下载；依赖面板负责重试和可选补装。主 npm 包不包含工具归档。
+新发布优先使用 v2 和统一 dependencies，详细字段通过本指南工具查询 `dependencies` 主题。本篇格式 1 的工具全量闭包为旧兼容描述；v2 的 capabilities 和 catalog 标记均使用 2。市场来源只上传其自身固定归档，官方 HTTPS 来源有独立摘要，不强制内嵌全部工具。用户一次安装先发现后端本机环境及整个用户根仓库，只有缺失必需项自动下载；依赖面板负责重试和可选补装。全量 npm 包中的随附插件 ZIP 可携带已核验的市场工具归档，官方外链工具按需下载。

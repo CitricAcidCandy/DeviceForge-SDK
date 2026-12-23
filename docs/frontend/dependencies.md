@@ -6,6 +6,12 @@
 
 声明字段包括稳定 `id`、`name`、`version_requirement`、`required`、`entries`、`requires`、`discovery`、`probe`、`sources`、`bindings`。字段和示例以同主题后端指南及公开 `apk_plugin_sdk::dependencies` 为准；不要复制私有服务器类型或只在市场卡片添加工具信息。
 
+## 发布前核对
+
+按功能列出后端实际需要的工具、脚本解释器、DLL 和 JAR，核对 `entries`、`requires`、`bindings`。按实际交付目标检查必需工具及其前置项。纯浏览器包也能声明 `win32-x64` 等平台依赖，浏览器的 `entrypoints.any` 不限定工具平台。可再分发的归档通过开发清单的 `dependency_files` 提交，其他可下载工具在 `sources` 中记录官方 HTTPS 原包的固定版本、平台、大小、SHA-256、格式和入口。后端同主题有完整示例。
+
+`sources:[]` 本身不提供下载来源，需检查 `dependency_files` 是否已在成品中生成 `market` 来源。确实只允许手动取得的工具须有 `discovery` 和与绑定同组件、同指针、明确必填且非敏感的 `requirements` 说明，不使用 `any_of`。可选功能也要提供补装来源。面板应区分“安装依赖或重试”“重新检测”和“设备授权或账号配置”，不能要求用户先填路径才能下载。
+
 ## 用户操作
 
 用户一次安装插件，宿主先检测环境和整个 `.deviceforge` 共享工具仓库；兼容工具直接复用，零重复下载，只自动下载缺失的必需项。可选依赖由用户补装。启动、依赖查询和重新检测不下载。依赖面板用于失效后重试、下载失败重试、可选项补装和高级手动覆盖，不要求普通用户先填路径。

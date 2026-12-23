@@ -4,7 +4,7 @@ MCP协议入口和工具目录继续由DeviceForge宿主管理。在线更新只
 
 普通指南查询继续使用`deviceforge.get_plugin_development_guide`，参数仍是`target`与可选`topic`。查询本身不联网获取最新资料、不创建业务任务；开发者读取的是宿主当前接受的完整快照。支持在线更新的新宿主另提供`deviceforge.update_plugin_development_guide`，实际可用状态以该宿主的MCP工具目录为准，不能假设部署前的旧宿主已经具备此功能。
 
-当前知识版本为 6。画布工具契约分布在可通过 MCP 查询的五个前端主题 `overview`、`sdk`、`lifecycle`、`examples` 和 `validation`，其中 `sdk` 响应还包含 `composition` 组合说明。查询 `target:'frontend'` 并依次读取这五个 `topic`，即可取得入口、类型与 Schema、生命周期、最小示例和离线验证要求。`manifest`、`packaging` 与 `dependencies` 继续提供发行和兼容边界。知识版本只表示指南正文版本，不表示宿主已经完成真实设备或视觉验收。
+当前知识版本为 8。本次补充业务插件自有扩展面、五种布局、同键首选和挂载诊断。画布工具的公开发现、条件替代、指针隔离、布局恢复及递归示例可在可通过 MCP 查询的 `frontend/sdk`（包含组合说明）、`frontend/examples` 和 `frontend/validation` 中核对，设备提供者与自动化流程的公开示例在 `backend/examples`。查询时仍须以真实运行时的能力目录和功能标识为准，指南版本只表示正文版本，不代表当前宿主已经升级或完成真机验收。
 
 调用更新工具时必须明确选择动作，工具不接受下载地址或本机路径：
 
@@ -35,8 +35,8 @@ npm run pack:guide
 ```json
 {
   "format_version": 1,
-  "compatibility_version": 6,
-  "guide_version": 6,
+  "compatibility_version": 8,
+  "guide_version": 8,
   "content_sha256": "文档数组确定性序列化后的64位小写十六进制SHA-256",
   "documents": [
     {"target": "frontend", "topic": "overview", "content": "完整Markdown正文"}
@@ -50,7 +50,9 @@ npm run pack:guide
 
 ## 兼容与离线行为
 
-当前知识和兼容基线均为5。只修正文措辞、补充现有能力示例或更正材料入口时，保持兼容基线，内容摘要会自然变化。新增宿主能力或改变开发契约时，需要提高相应兼容基线，并由支持该能力的新宿主明确接受；不能用在线文字更新让旧宿主假装具有新接口。
+当前知识版本 `guide_version` 和兼容基线 `compatibility_version` 均为 8。宿主只接受与自身兼容基线相同的快照，基线偏高或偏低都拒绝。本次新增可选的布局能力和挂载状态查询，不改变现有浏览器 API v2 或服务器协议；新增能力仍必须在运行时探测。以后补充已有能力的说明可保持版本号并用 `content_sha256` 区分正文修订；改变开发契约时须由宿主与指南共同采用新基线。
+
+检查依赖交付时，分别查询 `frontend` 与 `backend` 的 `dependencies`、`packaging` 和 `validation`。先按实际交付目标核对工具来源，再在无本机工具的干净环境中分别验证 ZIP 导入和市场安装。快照校验只证明指南内容一致，安装、重试、复用和设备授权的结果需另行记录。
 
 宿主保留编译期指南作为离线基线，可使用此前完整验证并保存的缓存。更新失败、断网、超时、超限、摘要不符或不兼容时，继续使用原来可用的完整内容，不能把新旧主题拼在一起，也不能以旧内容冒充更新成功。一次更新不影响已运行的插件和业务作业。
 

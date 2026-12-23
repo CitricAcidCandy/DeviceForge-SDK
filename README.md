@@ -23,7 +23,7 @@
 | --- | --- | --- |
 | apk-plugin-sdk | 0.1.0 | 包含Rust任务协议4公共类型 |
 | deviceforge-plugin-runtime | 0.1.0 | 合作取消、绝对期限及清理回执 |
-| @deviceforge/plugin-sdk | 0.1.0 | 浏览器apiVersion 2 |
+| @deviceforge/plugin-sdk | 0.1.0 已发行，0.3.0 本地归档 | 浏览器 apiVersion 2，布局扩展请使用 0.3.0 |
 | @deviceforge/plugin-tools | 0.1.1 | Node.js 22.18以上 |
 | @deviceforge/contracts | 0.1.0 | 公开HTTP类型快照 |
 | @deviceforge/cli | 0.1.0 | 配套平台包，包含plugin pack及格式2离线包支持 |
@@ -61,7 +61,7 @@ cargo run --locked -p deviceforge-protocol4-echo --example protocol4-smoke
 
 宿主的浏览器包通过固定 HTTPS TGZ 与锁文件消费，Rust 公共库及 `deviceforge-plugin-guide` 通过公开 Git 地址和完整修订消费。宿主正常构建不要求相邻 SDK 目录、源码路径别名或本仓库预先生成 `lib/dist`。只有修改 SDK 自身时才需要单独检出本仓库。
 
-`deviceforge-plugin-guide` 在自身编译时嵌入公开正文作为离线基线，宿主不从开发机目录定位文档。同一正文源也可生成完整在线快照，支持更新的新宿主通过显式更新工具采用兼容资料，普通指南查询不联网；旧宿主未提供该工具时继续返回内置知识。当前基线知识版本为5，实际采用版本、摘要和来源以MCP响应外层元数据为准，更新源码或生成本地快照不等于运行服务已经更新。生成、兼容及公开下载核验边界见[指南在线更新](docs/guide-updates.md)。公开 v0.1.0 标签及附件保持不可变，新资料单独发布。
+`deviceforge-plugin-guide` 在自身编译时嵌入公开正文作为离线基线，宿主不从开发机目录定位文档。同一正文源也可生成完整在线快照，支持更新的新宿主通过显式更新工具采用兼容资料，普通指南查询不联网；旧宿主未提供该工具时继续返回内置知识。当前基线知识版本为8，实际采用版本、摘要和来源以MCP响应外层元数据为准，更新源码或生成本地快照不等于运行服务已经更新。生成、兼容及公开下载核验边界见[指南在线更新](docs/guide-updates.md)。既有公开标签及附件保持不可变，本地新构建单独交付。
 
 ## 边界
 

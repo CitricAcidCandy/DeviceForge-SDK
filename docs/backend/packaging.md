@@ -1,5 +1,11 @@
 # 服务器插件打包与部署
 
+## 打包和发布前检查依赖
+
+先查 `dependencies` 主题。按实际交付目标逐一核对必需工具及其 `requires` 前置项，每个目标都要有适用的 `dependency_files` 本地归档或带固定 SHA-256 的官方 HTTPS 来源。纯浏览器包的 `entrypoints.any` 只描述浏览器入口，工具可以按后端目标平台提供，例如 `win32-x64`。仅凭 PATH、`discovery` 或开发机安装成功无法证明可交付。确需手动准备的工具要有对应 `requirements`，并在交付说明中列明。
+
+运行 `plugin pack` 后检查成品 `release.json`、`pack-report.json` 和 ZIP。组件 `dependencies.json` 的必需性、版本、入口、绑定和前置项不可在完整发布中遗漏。再运行 `plugin plan`，逐项确认 `required_without_source` 只含已声明的手动例外，核对 `optional_without_source` 中的可选缺口。支持此检查的 CLI 会在打包和发布前拦截未声明手动例外的必需来源缺口。市场资源应先于发布清单和目录上传。仅声明官方地址的工具在首次获取时需要联网。
+
 ## 单一开发清单流程（推荐）
 
 ### 单端、复合发布与旧组件迁移

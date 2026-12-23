@@ -1,6 +1,6 @@
 {
   "name": "@deviceforge/plugin-sdk",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "description": "DeviceForge 浏览器插件公开 SDK v2：独立声明与轻量 ESM 辅助函数",
   "private": true,
   "type": "module",
@@ -23,6 +23,10 @@
     "./points": {
       "types": "./lib/points.d.ts",
       "default": "./lib/points.js"
+    },
+    "./surfaces": {
+      "types": "./lib/surfaces.d.ts",
+      "default": "./lib/surfaces.js"
     },
     "./canvas-tools": {
       "types": "./lib/canvas-tools.d.ts",

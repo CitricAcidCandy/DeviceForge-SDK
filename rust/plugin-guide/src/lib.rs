@@ -1,7 +1,7 @@
 //! 公开插件开发知识的编译期正文；不读取运行时路径、环境变量或网络。
 
 /// 知识版本独立于浏览器SDK、任务协议和离线包格式。
-pub const GUIDE_VERSION: u32 = 6;
+pub const GUIDE_VERSION: u32 = 8;
 
 /// 浏览器插件的八个公开主题。
 pub mod frontend {
@@ -62,6 +62,8 @@ mod tests {
         assert!(frontend::SDK.contains("whenAvailable"));
         assert!(frontend::SDK.contains("PointAccess"));
         assert!(frontend::SDK.contains("UiAccess"));
+        assert!(frontend::SDK.contains("SurfaceAccess"));
+        assert!(frontend::SDK.contains("surface.owner@1"));
         assert!(backend::SDK.contains("serve_once_with_context"));
     }
 }

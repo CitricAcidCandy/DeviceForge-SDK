@@ -10,6 +10,7 @@ import type { PointAccess } from './points.ts';
 import type { UiAccess } from './workspace.ts';
 import type { PluginTransport } from './transport.ts';
 import type { DataAccess } from './data-sources.ts';
+import type { SurfaceAccess } from './surfaces.ts';
 import type { CleanupRegistration } from './cleanup.ts';
 export type { ServiceRef, ServiceContract, ServiceDirectoryEntry, ServerServiceAccess, TypedService, ServiceFeatureDiagnostic } from './services.ts';
 export type ServiceAccess = ScopedServiceAccess<HostContext>;
@@ -31,6 +32,8 @@ export { DEVICE_CANVAS_TOOLS_POINT } from './canvas-tools.ts';
 export type * from './workspace.ts';
 export type * from './transport.ts';
 export type * from './data-sources.ts';
+export { HOST_DEVICE_CANVAS_SURFACE, SURFACE_FEATURES } from './surfaces.ts';
+export type * from './surfaces.ts';
 export type * from './cleanup.ts';
 export interface HostContext {
   readonly apiVersion: 2;
@@ -166,8 +169,10 @@ export interface HostEvent {
   readonly generation: number;
 }
 export interface ExtensionAccess {
-  /** 插件可以定义并消费扩展点，标识无需加入宿主的固定清单。 */
-  readonly points?: PointAccess;
+    /** 插件可以定义并消费扩展点，标识无需加入宿主的固定清单。 */
+    readonly points?: PointAccess;
+    /** 宿主管理的扩展面发现、贡献与浮窗；旧宿主可省略。 */
+    readonly surfaces?: SurfaceAccess;
   readonly catalog: () => ExtensionCatalog;
   readonly executeCommand: (
     id: string,

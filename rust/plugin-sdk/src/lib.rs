@@ -6,6 +6,7 @@ pub mod cooperative;
 pub mod devices;
 pub use deviceforge_plugin_dependencies as dependencies;
 pub mod execution;
+pub mod ingress;
 pub mod packages;
 pub mod performance;
 pub mod recovery;

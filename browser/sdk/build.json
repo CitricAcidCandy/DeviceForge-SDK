@@ -1,6 +1,6 @@
 {
   "name": "@deviceforge/plugin-sdk",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "frontend_sdk_version": 2,
   "distribution": "local_tgz_unpublished",
   "sources": [
@@ -38,7 +38,7 @@
     },
     {
       "name": "index.ts",
-      "sha256": "6d38800bf1126a7c2d1b18af6c6f30f784a5613020a82b480967c82033f0460f"
+      "sha256": "95425e03525151732df1a60fa7a3814f3679d71c35de0fff11b13c2291e9c49c"
     },
     {
       "name": "job-errors.ts",
@@ -63,6 +63,10 @@
     {
       "name": "slots.ts",
       "sha256": "8bff862ae2a2adb38fa0ea07fe3b1de6a26c3468cc25d75ad5ff4c63b26fd1e7"
+    },
+    {
+      "name": "surfaces.ts",
+      "sha256": "cb6a230c675ad3f9b4ace35084683dee29c35496edc145ebe615243eb974cc33"
     },
     {
       "name": "task-history.ts",
@@ -237,6 +241,16 @@
       "sha256": "9a308caf747a51b0c48e22b9be2f06c657be76468c81a93ba69dce50296ef50f"
     },
     {
+      "name": "lib/surfaces.js",
+      "size": 600,
+      "sha256": "b1577aeefcd74c1f2d59a533bcb962d17673069f6beb4356858958d50be40cd3"
+    },
+    {
+      "name": "lib/surfaces.d.ts",
+      "size": 7672,
+      "sha256": "7d16d8d97cde78cd97d372b7773b0c73225e962fd8641a6c15e2c7ef886ce999"
+    },
+    {
       "name": "lib/job-errors.js",
       "size": 839,
       "sha256": "ade4bb7bf3e7fc9971b7412420cb5dd8f7de0e2c1d6be50887cc573be1761cc9"
@@ -268,13 +282,13 @@
     },
     {
       "name": "lib/index.js",
-      "size": 220,
-      "sha256": "95462875d6ea068aaf42eef061c65adff4427a28a3dce90a828570c15ec20fa6"
+      "size": 298,
+      "sha256": "8ffd9660de844c7f02c5d3f579408a16c79cd20557004d335998d96c37d2c385"
     },
     {
       "name": "lib/index.d.ts",
-      "size": 8446,
-      "sha256": "4bea0eea092d021388f3e734894ff0d5b16c9cb0b9e845c6f7e3ffb70289423f"
+      "size": 8735,
+      "sha256": "8be05447de018dee5d746f21510d4c58bde37808994d7185812d49146f49c301"
     },
     {
       "name": "lib/json.js",
@@ -288,13 +302,13 @@
     },
     {
       "name": "package.json",
-      "size": 2787,
-      "sha256": "03047aaa6c68258e1cc20c6eca73f976e9b6f7036ec36eb8947f173dbfd4b899"
+      "size": 2894,
+      "sha256": "7b12fedcf3e227303d9d942302f3d68c866976d833f9b51f36b1c567f14a76d6"
     },
     {
       "name": "README.md",
-      "size": 4840,
-      "sha256": "9f1343183d458af875b6cfef9375b7ea162e7b9a86d42ecc408e00303459891b"
+      "size": 5092,
+      "sha256": "7e80bf47e9663d4d390bd5c6763f4efd7787b0a65bcbb79a4511829b6000ef1e"
     }
   ]
 }

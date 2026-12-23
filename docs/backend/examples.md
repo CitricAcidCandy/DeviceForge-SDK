@@ -178,3 +178,11 @@ guide-suite/
 取得独立 SDK 开发包后，分别编译并按 `packaging` 打包两个插件，安装到部署者提供的兼容宿主，无需构建宿主。通过公开目录核对服务，再提交消费方操作并用 `deviceforge.get_job` 查询终态。服务缺失或版本不符时只影响依赖它的操作，独立 `ping` 仍可用。
 
 在自己的测试环境核对正常组合、错误输入/输出、提供者卸载和换代、父任务取消与本次资源清理。记录实际包版本、摘要、Job、日志及终态；不能用 API 示意、编译成功或普通回显代替协议 6 调用通过。需要可直接运行且无 SDK 依赖的完整入门包时，使用本篇开头的 Node.js 协议 1 示例。
+
+## 新增设备平台与自动化流程的公开示例
+
+宿主仓库 `examples/extensions/device` 的服务器组件只用公开清单和协议新增平台：`components[].plugin.devices` 声明 `api_version:3`、平台、发现操作和版本化能力，`discover` 返回 `{id,state,model,capabilities}` 的公开数组，能力操作接收 `{device_id,input}` 并校验自己的 Schema。浏览器只通过 `devices.refreshProviders/refreshProvider/invoke` 调用并读取 `getJob`。安装启用后先核对当前公开设备提供者目录，不要猜测平台会被硬编码到页面；`discover` 的模拟结果和任务成功只证明插件进程路径，不代表配套真实驱动、设备授权或硬件读写。
+
+`examples/extensions/automation` 的服务器组件声明带输入 Schema 的普通操作，在有限步骤中产生可检查结果；浏览器只使用 `context.submit/getJob/cancelJob`，不读取宿主队列或写任意文件。成功验收分别提交可完成、业务失败和被取消的输入，保留受理回执、Job ID、日志关联和最终状态；关闭页面后通过同一 Job 查询或取消，未知/断线不自动重放。流程由插件代码维护，宿主不提供无代码 DSL、后台触发器或任意脚本执行。
+
+四种独立工程及递归扩展的打包、类型检查与验收步骤在 `target:'frontend',topic:'examples'` 与 `validation` 主题。服务端贡献仍是普通进程，不享受宿主私有数据库或路径；需要反向调用公共服务时按 `sdk` 选择协议 6，不能假定协议 1 能持有长期句柄。

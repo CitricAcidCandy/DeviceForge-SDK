@@ -1,12 +1,14 @@
 # DeviceForge 插件 SDK
 
-当前交付为 `@deviceforge/plugin-sdk@0.1.0` 的本地 TGZ 包，公开上下文保持 SDK v2。本包尚未发布到 npm registry；不要把包名当作可在线下载的发行地址。
+当前交付为 `@deviceforge/plugin-sdk@0.3.0` 的本地 TGZ 包，公开上下文保持 SDK v2。本包尚未发布到 npm registry；不要把包名当作可在线下载的发行地址。
 
-取得实际交付的 `deviceforge-plugin-sdk-0.1.0.tgz` 后，在自己的独立插件工程执行：
+取得实际交付的 `deviceforge-plugin-sdk-0.3.0.tgz` 后，在自己的独立插件工程执行：
 
 ```powershell
-npm install --save-dev ./deviceforge-plugin-sdk-0.1.0.tgz
+npm install --save-dev ./deviceforge-plugin-sdk-0.3.0.tgz
 ```
+
+使用 `context.extensions?.surfaces` 前检查实际宿主的 `features`。`surface.layouts@1` 支持 `toolbar`、`menu`、`inline`、`tabs`、`overlay`。扩展区域由所属插件定义，其他插件通过 `contribute` 注册动作或视图。
 
 包已包含 ESM 和 `.d.ts`，不需要宿主源码、宿主构建工具或宿主生成器。离线环境先准备 `peerDependencies` 中明确列出的类型配套依赖；不要使用 `--legacy-peer-deps` 隐藏缺失依赖后把类型检查失败归因于 SDK。
 
