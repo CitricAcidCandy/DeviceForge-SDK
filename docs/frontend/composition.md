@@ -42,14 +42,14 @@ ui.updatePage('sample.page', { operations: ['sample.read', 'sample.write'] });
 
 更新仅允许 `title/navigation/operations/taskPolicy`，并继续校验、复制和冻结公开目录。不能更改路由、工作区或挂载函数；只能更新当前所属作用域登记的页面，旧代或已经撤销的作用域不能覆盖新登记。原登记的释放句柄仍撤销更新后的页面。旧 SDK v2 宿主可以不提供此能力，插件须检查；缺省不代表动态声明已生效。
 
-`updatePage` 和扩展点只读 `selection` 已包含在下述公开发行的 SDK 归档声明中；同为0.1.0的早期归档和运行中指南不能据此视为已更新，须以实际取得的SDK类型、字节摘要和宿主能力为准。宿主不支持时按可选能力处理，不调用私有接口兜底。
+`updatePage` 和扩展点只读 `selection` 已包含在下述公开发行的 SDK 归档声明中；早期归档和运行中指南不能据此视为已更新，须以实际取得的SDK类型、字节摘要和宿主能力为准。宿主不支持时按可选能力处理，不调用私有接口兜底。
 
 ## 取得 SDK
 
-`@deviceforge/plugin-sdk@0.1.0` 已公开发行，直接获取 [deviceforge-plugin-sdk-0.1.0.tgz](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/v0.1.0/deviceforge-plugin-sdk-0.1.0.tgz)：19,096 字节，SHA-256 为 `0be9e1ff26e647589a9facf6d61aafceba4ad8654f4da86f60054512d9208f53`。尚未发布 npm registry；在自己的工程安装固定 HTTPS URL：
+`@deviceforge/plugin-sdk@0.3.0` 已公开发行，直接获取 [deviceforge-plugin-sdk-0.3.0.tgz](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/ui-sdk-v0.3.0/deviceforge-plugin-sdk-0.3.0.tgz)：22,622 字节，SHA-256 为 `ffae72f6628562c09cd517501d562ae9078235f6383f16ce0222567e4d7fe16d`。尚未发布 npm registry；在自己的工程安装固定 HTTPS URL：
 
 ```powershell
-npm install --save-dev https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/v0.1.0/deviceforge-plugin-sdk-0.1.0.tgz
+npm install --save-dev https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/ui-sdk-v0.3.0/deviceforge-plugin-sdk-0.3.0.tgz
 ```
 
 包内已包含 ESM、类型声明及 `/json`、`/models`、`/slots` 子入口，不需要宿主生成器、同级 SDK 检出或源码路径别名。将固定 URL 和锁文件提交到自己的工程，正常安装即取得同一发行物。UI 完整类型所需的 React、Radix 和 clsx 配套依赖在包的 `peerDependencies` 中列出，离线开发需另备依赖缓存。构建工具、Rust 运行库和 CLI 的实际下载与配套要求继续查询 `packaging`；SDK 和工具的唯一维护源是独立 [DeviceForge-SDK 仓库](https://github.com/CitricAcidCandy/DeviceForge-SDK)。
@@ -236,7 +236,7 @@ export function trackOwnedRemote(
 
 ## 宿主管理的扩展面、浮窗与偏好
 
-本节布局类型随本地交付的 `@deviceforge/plugin-sdk@0.3.0` 提供。取得归档后运行 `npm install --save-dev ./deviceforge-plugin-sdk-0.3.0.tgz`。上文已发行的 0.1.0 包没有这些新声明。浏览器 `apiVersion` 仍为 2。
+本节布局类型随公开发行的 `@deviceforge/plugin-sdk@0.3.0` 提供。取得归档后运行 `npm install --save-dev ./deviceforge-plugin-sdk-0.3.0.tgz`。旧版 0.1.0 包没有这些新声明。浏览器 `apiVersion` 仍为 2。
 
 SDK v2 的可选 `context.extensions.surfaces` 补充现有 `points`，不替换它。`points` 仍只表达可序列化数据和精确版本；需要宿主绘制入口、操作外框或执行同键替代时使用扩展面。先判断入口存在并读取 `features`，不要仅因类型包包含某个字段就假定当前宿主支持：
 

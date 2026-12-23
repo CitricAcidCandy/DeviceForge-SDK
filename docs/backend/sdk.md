@@ -26,7 +26,7 @@ Cargo 会解析同一修订的公开配套库；提交生成的 Cargo.lock，不
 
 公开数据源的 `read/write` 引用浏览器已登记的精确版本服务。需要服务器数据时，该浏览器服务通过原 `services.server.submit` 提交，按 `getJob` 确认终态并适配结果，不将 Job 接受回执当成数据快照。数据读写返回 `{value,revision}`，写输入携带 `{value,expectedRevision}`；服务器提供者负责原子修订比较，浏览器保留冲突草稿，未知写入先查询，不自动重放。
 
-一个独立工程维护一份 `manifest.json`，按需交付两类组件与共享依赖。浏览器类型包 `@deviceforge/plugin-sdk@0.1.0` 通过 `deviceforge-plugin-sdk-0.1.0.tgz` 消费，尚未发布 npm registry，不代表运行组件已安装。支持组合的宿主由默认外壳消费公开页面、视图和跨页面贡献，实际能力以当前目录和视图提供者为准；不能把目录登记或类型包视为整套界面已交付。
+一个独立工程维护一份 `manifest.json`，按需交付两类组件与共享依赖。浏览器类型包 `@deviceforge/plugin-sdk@0.3.0` 通过 `deviceforge-plugin-sdk-0.3.0.tgz` 消费，尚未发布 npm registry，不代表运行组件已安装。支持组合的宿主由默认外壳消费公开页面、视图和跨页面贡献，实际能力以当前目录和视图提供者为准；不能把目录登记或类型包视为整套界面已交付。
 
 ## 单任务协议
 

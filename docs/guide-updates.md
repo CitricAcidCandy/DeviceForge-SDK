@@ -64,7 +64,7 @@ npm run pack:guide
 node --test scripts/tests/guide-snapshot.test.mjs
 ```
 
-官方计划使用以下原始文件入口分发完整快照：
+完整快照通过以下原始文件入口分发，发布步骤见[发布规则](release-policy.md)。
 
 ```text
 https://raw.githubusercontent.com/CitricAcidCandy/DeviceForge-SDK/main/guides/plugin-guide.json
