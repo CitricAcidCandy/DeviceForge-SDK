@@ -1,0 +1,25 @@
+{
+  "manifest_version": 1,
+  "id": "deviceforge_plugin_finder_example",
+  "version": "0.1.0",
+  "name": "插件入口搜索示例",
+  "description": "只使用公开 SDK 的应用内快捷键与入口定位示例",
+  "market": {
+    "summary": "搜索已登记的入口并定位",
+    "keywords": ["SDK", "plugin-finder"],
+    "categories": ["function"],
+    "applies_to": ["deviceforge"],
+    "supports_mcp": "none",
+    "supports_agent": false,
+    "restart_policy": "none",
+    "license": "MIT",
+    "visibility": "internal"
+  },
+  "components": [{
+    "kind": "browser",
+    "root": "dist",
+    "files": ["browser"],
+    "entrypoints": { "any": { "runtime": "browser", "path": "browser/index.js" } },
+    "plugin": { "api_version": 2 }
+  }]
+}

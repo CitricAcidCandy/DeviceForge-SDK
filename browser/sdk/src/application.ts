@@ -1,0 +1,136 @@
+import type { Dispose } from './models.ts';
+
+/** 应用窗口内的逻辑按键。未送达页面的组合键无法证明已被浏览器拦截。 */
+export interface ShortcutStatus {
+  readonly state: 'active' | 'conflict' | 'unsupported' | 'not_cancelable';
+  readonly keys: string;
+  readonly winner?: string;
+  readonly delivery: 'unverified' | 'received';
+}
+export interface ShortcutRegistration {
+  readonly id: string;
+  readonly keys: string;
+  readonly priority?: number;
+  readonly preventDefault?: boolean;
+  readonly allowInInput?: boolean;
+  readonly allowInModal?: boolean;
+  readonly handler: () => void | Promise<void>;
+}
+export interface ShortcutHandle {
+  status(): ShortcutStatus;
+  subscribe(listener: (status: ShortcutStatus) => void): Dispose;
+  readonly dispose: Dispose;
+}
+export interface ShortcutAccess {
+  readonly version: 1;
+  register(input: ShortcutRegistration): ShortcutHandle;
+  list(): readonly ShortcutStatus[];
+}
+export interface OverlayOptions {
+  readonly id: string;
+  readonly label: string;
+  readonly placement?: 'center' | 'top-center';
+  readonly width?: number;
+  readonly backdrop?: 'blur' | 'dim' | 'none';
+  readonly closeOnEscape?: boolean;
+  readonly closeOnOutsideClick?: boolean;
+  /** 只在分配的 target 内渲染，返回本次挂载的清理函数。 */
+  readonly mount: (target: HTMLElement, signal: AbortSignal, close: () => void) => Dispose | Promise<Dispose>;
+}
+export interface OverlayHandle {
+  readonly close: Dispose;
+  readonly signal: AbortSignal;
+}
+export interface OverlayAccess {
+  readonly version: 1;
+  open(input: OverlayOptions): Promise<OverlayHandle>;
+}
+
+export interface PluginLocation {
+  readonly pluginId?: string;
+  readonly pageId?: string;
+  readonly keywords?: readonly string[];
+  readonly controlType?: string;
+  readonly locationId: string;
+  readonly title: string;
+  readonly path: readonly string[];
+  readonly surface: string;
+  readonly available: boolean;
+  readonly reason: string | null;
+  readonly requirements: readonly string[];
+}
+export interface DirectoryPlugin {
+  readonly pluginId: string;
+  readonly name: string;
+  readonly description: string;
+  readonly icon: string | null;
+  readonly version: string;
+  readonly enabled: boolean | null;
+  readonly status: string;
+  readonly keywords: readonly string[];
+  readonly category: string | null;
+  readonly locations: readonly PluginLocation[];
+}
+export interface PluginDirectoryAccess {
+  readonly version: 1;
+  list(): Promise<readonly DirectoryPlugin[]>;
+  subscribe(listener: () => void): Dispose;
+}
+
+export type HighlightAnimation = 'pulse' | 'shake' | 'outline';
+export interface RevealRequest {
+  readonly pluginId: string;
+  readonly locationId?: string;
+  readonly highlight?: boolean;
+  readonly animation?: HighlightAnimation;
+  readonly signal?: AbortSignal;
+}
+export interface RevealResult {
+  readonly targetType?: string;
+  readonly path?: readonly string[];
+  readonly mounted?: boolean;
+  readonly highlightState?: 'disabled' | 'pending' | 'playing' | 'finished' | 'cancelled' | 'lost';
+  readonly ok: boolean;
+  readonly code: string;
+  readonly locationId?: string;
+  readonly candidates?: readonly string[];
+}
+export interface PresentationRequest {
+  readonly pluginId: string;
+  readonly locationId: string;
+  readonly surface: string;
+  readonly entryId: string;
+  readonly route?: string;
+}
+/** Declare during activation, before lazy rendering. Never execute the control's action in present. */
+export interface ControlRegistration {
+  readonly id: string;
+  readonly title: string;
+  readonly type: string;
+  readonly keywords?: readonly string[];
+  /** Ancestors only; the host appends title. */
+  readonly path?: readonly string[];
+  readonly pageId?: string;
+  /** Existing location owned by this plugin. */
+  readonly parentLocationId?: string;
+  readonly requirements?: readonly string[];
+  readonly available?: boolean;
+  readonly reason?: string;
+  readonly present?: (signal: AbortSignal) => void | Promise<void>;
+}
+export interface ControlHandle {
+  readonly locationId: string;
+  readonly dispose: Dispose;
+}
+export interface NavigationAccess {
+  registerControl?(input: ControlRegistration): ControlHandle;
+  bindControl?(target: HTMLElement, id: string): Dispose;
+  readonly version: 1;
+  reveal(input: RevealRequest): Promise<RevealResult>;
+  /** 容器所有者绑定自己呈现的入口；调用方不能读取其他插件的节点。 */
+  bind(target: HTMLElement, locationId: string, pluginId?: string): Dispose;
+  /** 仅平台兼容适配器提供。将旧入口指向自己代呈现的入口，不复制目录记录。 */
+  readonly alias?: (source: { pluginId: string; locationId: string }, renderedLocationId: string) => Dispose;
+  /** 仅用于展开容器或选择页面，不可执行目标业务操作。 */
+  registerPresenter(present: (request: PresentationRequest, signal: AbortSignal) => void | Promise<void>): Dispose;
+}

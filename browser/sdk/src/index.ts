@@ -35,7 +35,13 @@ export type * from './data-sources.ts';
 export { HOST_DEVICE_CANVAS_SURFACE, SURFACE_FEATURES } from './surfaces.ts';
 export type * from './surfaces.ts';
 export type * from './cleanup.ts';
+export type * from './application.ts';
+import type { ShortcutAccess, OverlayAccess, PluginDirectoryAccess, NavigationAccess } from './application.ts';
 export interface HostContext {
+  readonly shortcuts?: ShortcutAccess;
+  readonly overlays?: OverlayAccess;
+  readonly plugins?: PluginDirectoryAccess;
+  readonly navigation?: NavigationAccess;
   readonly apiVersion: 2;
   readonly signal: AbortSignal;
   readonly listOperations: (signal: AbortSignal) => Promise<HostResult<readonly Operation[]>>;

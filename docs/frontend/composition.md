@@ -46,10 +46,10 @@ ui.updatePage('sample.page', { operations: ['sample.read', 'sample.write'] });
 
 ## 取得 SDK
 
-`@deviceforge/plugin-sdk@0.3.0` 已公开发行，直接获取 [deviceforge-plugin-sdk-0.3.0.tgz](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/ui-sdk-v0.3.0/deviceforge-plugin-sdk-0.3.0.tgz)：22,622 字节，SHA-256 为 `ffae72f6628562c09cd517501d562ae9078235f6383f16ce0222567e4d7fe16d`。尚未发布 npm registry；在自己的工程安装固定 HTTPS URL：
+`@deviceforge/plugin-sdk@0.4.1` 已公开发行，直接获取 [deviceforge-plugin-sdk-0.4.1.tgz](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/ui-sdk-v0.4.1/deviceforge-plugin-sdk-0.4.1.tgz)：24,249 字节，SHA-256 为 `25d2565b60984de5e6522b49f620dc44f70747a404ca938238f21f25ff307afe`。尚未发布 npm registry；在自己的工程安装固定 HTTPS URL：
 
 ```powershell
-npm install --save-dev https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/ui-sdk-v0.3.0/deviceforge-plugin-sdk-0.3.0.tgz
+npm install --save-dev https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/ui-sdk-v0.4.1/deviceforge-plugin-sdk-0.4.1.tgz
 ```
 
 包内已包含 ESM、类型声明及 `/json`、`/models`、`/slots` 子入口，不需要宿主生成器、同级 SDK 检出或源码路径别名。将固定 URL 和锁文件提交到自己的工程，正常安装即取得同一发行物。UI 完整类型所需的 React、Radix 和 clsx 配套依赖在包的 `peerDependencies` 中列出，离线开发需另备依赖缓存。构建工具、Rust 运行库和 CLI 的实际下载与配套要求继续查询 `packaging`；SDK 和工具的唯一维护源是独立 [DeviceForge-SDK 仓库](https://github.com/CitricAcidCandy/DeviceForge-SDK)。
@@ -236,7 +236,7 @@ export function trackOwnedRemote(
 
 ## 宿主管理的扩展面、浮窗与偏好
 
-本节布局类型随公开发行的 `@deviceforge/plugin-sdk@0.3.0` 提供。取得归档后运行 `npm install --save-dev ./deviceforge-plugin-sdk-0.3.0.tgz`。旧版 0.1.0 包没有这些新声明。浏览器 `apiVersion` 仍为 2。
+本节布局类型随公开发行的 `@deviceforge/plugin-sdk@0.4.1` 提供。取得归档后运行 `npm install --save-dev ./deviceforge-plugin-sdk-0.4.1.tgz`。旧版 0.1.0 包没有这些新声明。浏览器 `apiVersion` 仍为 2。
 
 SDK v2 的可选 `context.extensions.surfaces` 补充现有 `points`，不替换它。`points` 仍只表达可序列化数据和精确版本；需要宿主绘制入口、操作外框或执行同键替代时使用扩展面。先判断入口存在并读取 `features`，不要仅因类型包包含某个字段就假定当前宿主支持：
 

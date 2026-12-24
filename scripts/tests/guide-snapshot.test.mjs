@@ -45,8 +45,8 @@ test('当前十七篇来源生成完整且确定的十六篇快照，组合正�
   const second = await buildGuideSnapshot(repository);
   assert.deepEqual(first, second);
   assert.equal(first.format_version, 1);
-  assert.equal(first.guide_version, 8);
-  assert.equal(first.compatibility_version, 8);
+  assert.equal(first.guide_version, 10);
+  assert.equal(first.compatibility_version, 10);
   assert.equal(first.documents.length, 16);
   assert.deepEqual(first.documents.map(({ target, topic }) => `${target}/${topic}`),
     ['frontend', 'backend'].flatMap((target) => GUIDE_TOPICS.map((topic) => `${target}/${topic}`)));
@@ -174,4 +174,10 @@ test('总预算包含JSON转义和元数据，不能用十六篇各自合格绕�
     await writeFile(join(root, 'docs/frontend/composition.md'), combinedTail, 'utf8');
     await assert.rejects(buildGuideSnapshot(root), /2MiB总预算/);
   });
+});
+
+test('control discovery and final target diagnostics', async () => {
+  const { documents } = await buildGuideSnapshot(repository);
+  for (const [topic, term] of [['sdk','registerControl'], ['sdk','bindControl'], ['validation','last_reveal']])
+    assert.ok(documents.find(d => d.target === 'frontend' && d.topic === topic).content.includes(term));
 });

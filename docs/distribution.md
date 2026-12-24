@@ -4,14 +4,14 @@
 
 ## 浏览器插件推荐版本
 
-[UI SDK 0.3.0](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/tag/ui-sdk-v0.3.0) 对应源码 [b1a7a0f](https://github.com/CitricAcidCandy/DeviceForge-SDK/commit/b1a7a0ff6a281b9c93fa79c5108aef4ba52996bb)，浏览器 API v2。构建工具 0.1.1 和 CLI 仍从下方 v0.1.0 获取。
+[UI SDK 0.4.1](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/tag/ui-sdk-v0.4.1) 对应源码标签 ui-sdk-v0.4.1，浏览器 API v2。构建工具 0.1.1 和 CLI 仍从下方 v0.1.0 获取。
 
 | 附件 | 字节数 | SHA-256 |
 | --- | ---: | --- |
-| [浏览器 SDK TGZ](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/ui-sdk-v0.3.0/deviceforge-plugin-sdk-0.3.0.tgz) | 22,622 | ffae72f6628562c09cd517501d562ae9078235f6383f16ce0222567e4d7fe16d |
-| [开发包 ZIP，含指南 v8 和四个示例](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/ui-sdk-v0.3.0/DeviceForge-UI-SDK-0.3.0-v8.zip) | 182,835 | 4dd6f7d4049ce29947fb9d94eb27ba89375e06b7f57e6ecc619a36e33635a416 |
+| [浏览器 SDK TGZ](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/ui-sdk-v0.4.1/deviceforge-plugin-sdk-0.4.1.tgz) | 24,249 | 25d2565b60984de5e6522b49f620dc44f70747a404ca938238f21f25ff307afe |
+| [开发包 ZIP，含指南 v10 和定位示例](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/ui-sdk-v0.4.1/DeviceForge-UI-SDK-0.4.1-v10.zip) | 见清单 | 见校验文件 |
 
-[发行清单](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/ui-sdk-v0.3.0/manifest.json) · [校验文件](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/ui-sdk-v0.3.0/SHA256SUMS.txt) · [发布规则](release-policy.md)。ZIP 中的指南固定为打包时的版本，在线 v8 已更新安装链接。
+[发行清单](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/ui-sdk-v0.4.1/manifest.json) · [校验文件](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/ui-sdk-v0.4.1/SHA256SUMS.txt) · [发布规则](release-policy.md)。ZIP 中的指南固定为打包时的版本，在线 v10 已更新安装链接。
 
 ## v0.1.0 公开发行
 
@@ -42,7 +42,7 @@
 | 开发目标 | 材料 | 使用方式 |
 | --- | --- | --- |
 | Rust服务器插件 | `apk-plugin-sdk`、`deviceforge-plugin-runtime`及`deviceforge-plugin-dependencies` | 使用本仓库Rust工作区或发行的公共库源码包；不依赖宿主源码 |
-| 浏览器插件 | `deviceforge-plugin-sdk-0.3.0.tgz` | 在自己的工程作为开发依赖安装，包内包含ESM和类型 |
+| 浏览器插件 | `deviceforge-plugin-sdk-0.4.1.tgz` | 在自己的工程作为开发依赖安装，包内包含ESM和类型 |
 | 浏览器构建与共享契约 | `deviceforge-plugin-tools-0.1.1.tgz` | 安装后调用公开构建/契约生成函数 |
 | HTTP类型消费 | `deviceforge-contracts-0.1.1.tgz` | 按需安装，只读公开生成类型 |
 | 打包与部署 | 适合本机平台、帮助中含`plugin pack`的DeviceForge CLI | 从已验证发行物取得，生成格式2离线包；CLI实现不在本SDK仓库重复维护 |
@@ -54,7 +54,7 @@ SDK库版本、浏览器`apiVersion`、Rust任务协议和离线包格式是不�
 ## 使用已取得的TGZ
 
 ```powershell
-npm install --save-dev ./vendor/deviceforge-plugin-sdk-0.3.0.tgz ./vendor/deviceforge-plugin-tools-0.1.1.tgz
+npm install --save-dev ./vendor/deviceforge-plugin-sdk-0.4.1.tgz ./vendor/deviceforge-plugin-tools-0.1.1.tgz
 ```
 
 包已公开发行到registry前，不能将上述命令替换为无渠道说明的包名安装。SDK TGZ不安装到DeviceForge插件市场；安装市场的是根据自己的`manifest.json`生成的完整业务插件包。

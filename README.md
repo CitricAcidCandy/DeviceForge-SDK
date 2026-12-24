@@ -23,21 +23,21 @@
 | --- | --- | --- |
 | apk-plugin-sdk | 0.1.0 | 包含Rust任务协议4公共类型 |
 | deviceforge-plugin-runtime | 0.1.0 | 合作取消、绝对期限及清理回执 |
-| @deviceforge/plugin-sdk | 0.3.0 | 浏览器 apiVersion 2，布局扩展请使用 0.3.0 |
+| @deviceforge/plugin-sdk | 0.4.1 | 浏览器 apiVersion 2，布局扩展请使用 0.4.1 |
 | @deviceforge/plugin-tools | 0.1.1 | Node.js 22.18以上 |
 | @deviceforge/contracts | 0.1.1 | 公开HTTP类型快照 |
 | @deviceforge/cli | 0.1.0 | 配套平台包，包含plugin pack及格式2离线包支持 |
 
 浏览器SDK、Rust协议、CLI和离线包格式分别版本化，不能用其中一个版本号推断其他协议。
 
-浏览器插件推荐使用 [UI SDK 0.3.0](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/tag/ui-sdk-v0.3.0)，可下载[含四个示例及指南 v8 的开发包](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/ui-sdk-v0.3.0/DeviceForge-UI-SDK-0.3.0-v8.zip)。构建工具与 CLI 仍沿用 v0.1.0 发行中的附件。
+浏览器插件推荐使用 [UI SDK 0.4.1](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/tag/ui-sdk-v0.4.1)，可下载[含定位示例及指南 v10 的开发包](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/ui-sdk-v0.4.1/DeviceForge-UI-SDK-0.4.1-v10.zip)。构建工具与 CLI 仍沿用 v0.1.0 发行中的附件。
 
 源码仓库：[CitricAcidCandy/DeviceForge-SDK](https://github.com/CitricAcidCandy/DeviceForge-SDK)。[v0.1.0 发行](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/tag/v0.1.0)已有七份可下载附件，完整直链、大小、SHA-256及平台说明见[开发材料获取](docs/distribution.md)。尚未发布 npm／crates.io。
 
 正常插件工程直接安装固定发行 URL，无需先构建本 SDK 或将它放在宿主旁边：
 
 ```powershell
-npm install --save-dev https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/ui-sdk-v0.3.0/deviceforge-plugin-sdk-0.3.0.tgz https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/v0.1.0/deviceforge-plugin-tools-0.1.1.tgz
+npm install --save-dev https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/ui-sdk-v0.4.1/deviceforge-plugin-sdk-0.4.1.tgz https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/v0.1.0/deviceforge-plugin-tools-0.1.1.tgz
 ```
 
 Rust 工程用公开 Git 地址及固定完整修订声明依赖，示例见[服务器 SDK 指南](docs/backend/sdk.md)。两种方式均需正常获取各自清单声明的第三方依赖，公开归档不含完整离线缓存。
@@ -63,7 +63,7 @@ cargo run --locked -p deviceforge-protocol4-echo --example protocol4-smoke
 
 宿主的浏览器包通过固定 HTTPS TGZ 与锁文件消费，Rust 公共库及 `deviceforge-plugin-guide` 通过公开 Git 地址和完整修订消费。宿主正常构建不要求相邻 SDK 目录、源码路径别名或本仓库预先生成 `lib/dist`。只有修改 SDK 自身时才需要单独检出本仓库。
 
-`deviceforge-plugin-guide` 在自身编译时嵌入公开正文作为离线基线，宿主不从开发机目录定位文档。同一正文源也可生成完整在线快照，支持更新的新宿主通过显式更新工具采用兼容资料，普通指南查询不联网；旧宿主未提供该工具时继续返回内置知识。当前基线知识版本为8，实际采用版本、摘要和来源以MCP响应外层元数据为准，更新源码或生成本地快照不等于运行服务已经更新。生成、兼容及公开下载核验边界见[指南在线更新](docs/guide-updates.md)。既有公开标签及附件保持不可变，新构建按[发布规则](docs/release-policy.md)单独交付。
+`deviceforge-plugin-guide` 在自身编译时嵌入公开正文作为离线基线，宿主不从开发机目录定位文档。同一正文源也可生成完整在线快照，支持更新的新宿主通过显式更新工具采用兼容资料，普通指南查询不联网；旧宿主未提供该工具时继续返回内置知识。当前基线知识版本为10，实际采用版本、摘要和来源以MCP响应外层元数据为准，更新源码或生成本地快照不等于运行服务已经更新。生成、兼容及公开下载核验边界见[指南在线更新](docs/guide-updates.md)。既有公开标签及附件保持不可变，新构建按[发布规则](docs/release-policy.md)单独交付。
 
 ## 边界
 
@@ -71,3 +71,5 @@ cargo run --locked -p deviceforge-protocol4-echo --example protocol4-smoke
 - 原生命周期、代次隔离、合作取消及资源清理语义保持。可信代码忽略取消不代表外部副作用已停止。
 - 仅维护一份manifest.json；打包生成组件、市场与发布清单，不要求重复填写身份。
 - 指南可读取与开发发行物可下载分别验证；任务结束但业务结果失败不算供应成功。
+
+[应用级交互与控件定位指南](./guides/plugin-finder.md)

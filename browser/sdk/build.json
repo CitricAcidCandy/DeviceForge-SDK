@@ -1,12 +1,16 @@
 {
   "name": "@deviceforge/plugin-sdk",
-  "version": "0.3.0",
+  "version": "0.4.1",
   "frontend_sdk_version": 2,
   "distribution": "local_tgz_unpublished",
   "sources": [
     {
       "name": "api-errors.ts",
-      "sha256": "356bedb81ffb7b06228abe38a368eb681379703f490bd85982cd5ce30682fd3b"
+      "sha256": "24e502ad8587040c047c546abec8d1e84aed4776d1cf938f80e2d3e29c0ac63d"
+    },
+    {
+      "name": "application.ts",
+      "sha256": "32b0fe6e608515ea14be7532550cd2086dc39d6f8ae6b80c8e0eebf79bf547bf"
     },
     {
       "name": "artifacts.ts",
@@ -18,7 +22,7 @@
     },
     {
       "name": "cleanup.ts",
-      "sha256": "7335dbc92c9159abcc724ebd1999ac8e80faaffad93b54e1535a54cdf7c7ee86"
+      "sha256": "656d09e4f1be7cf2670c1d816be5fd4d40e1226d84c1d801dcaab2aa8d07bbf6"
     },
     {
       "name": "configuration.ts",
@@ -26,7 +30,7 @@
     },
     {
       "name": "data-sources.ts",
-      "sha256": "6f9fb4897b53354881f11fd4a0db2ae203152627bf6482bb1e634da155cefaac"
+      "sha256": "0e9142caf9b2753f580a725a811a6de165b75bbf5ba518a02292c5793859618c"
     },
     {
       "name": "debug.ts",
@@ -38,11 +42,11 @@
     },
     {
       "name": "index.ts",
-      "sha256": "95425e03525151732df1a60fa7a3814f3679d71c35de0fff11b13c2291e9c49c"
+      "sha256": "459b6e7a6f3a2a9f0f7162723f07336e40c10f1d2d3914b49886e043947c7bc4"
     },
     {
       "name": "job-errors.ts",
-      "sha256": "96db1c195d25e5d942c717df14d01f264158cedd0094a30a4301ce6882f7b6d1"
+      "sha256": "92235d648f09d86a1f70f6466f2ab710a31c5327787172413b8047889bac548e"
     },
     {
       "name": "json.ts",
@@ -54,7 +58,7 @@
     },
     {
       "name": "points.ts",
-      "sha256": "5c28cb57c054755110bac771004b98717cb4d296159279b82d2c7023651ac124"
+      "sha256": "d28366264331b26455aeb52e33fc3f5f8feb123f9da6946aa7681075ebc23840"
     },
     {
       "name": "services.ts",
@@ -70,7 +74,7 @@
     },
     {
       "name": "task-history.ts",
-      "sha256": "0dae351d2de2000b00da4ab14924ad670b1e4570d412d86ae77e1587e57aba49"
+      "sha256": "512143170886011c220107b74613ebb0d5a5840055309014fdf1b8451be6dc37"
     },
     {
       "name": "themes.ts",
@@ -78,15 +82,15 @@
     },
     {
       "name": "transport.ts",
-      "sha256": "45db02902f87707f2d34ee11fbce576069cf39d34e1cdab298abd24139f03747"
+      "sha256": "f8c94660a78833216757b6b46d82b0c833f38a1f4887c2fdd57ffdcae86a6adc"
     },
     {
       "name": "ui.ts",
-      "sha256": "8cd2b24c03f676809728e69ce1709280f0bf5919ccfb29f3b947d6c6a3ad16a2"
+      "sha256": "30f14470c36203507c960a92a72bdfb6cd80b4ffa4532bae8489e4109a4fa013"
     },
     {
       "name": "workspace.ts",
-      "sha256": "65f97f3e0bba3f7628b3bcd93fc7a95175d481aef14a7483f231295d82c09229"
+      "sha256": "31b011575584b9ea9ce3f03ec4e41f66b27bfd04c4ef17dd1ccfb0fc7340757e"
     }
   ],
   "files": [
@@ -109,6 +113,16 @@
       "name": "lib/api-errors.d.ts",
       "size": 776,
       "sha256": "ee71a6049916712ce776f7f4b53eb629b9e10f1d24e84351ad96e9aebace466d"
+    },
+    {
+      "name": "lib/application.js",
+      "size": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "name": "lib/application.d.ts",
+      "size": 5145,
+      "sha256": "2e3a13d65cb5dfa09a00f46cee882afabd46639e73897868aa537d17831355b3"
     },
     {
       "name": "lib/artifacts.js",
@@ -287,8 +301,8 @@
     },
     {
       "name": "lib/index.d.ts",
-      "size": 8735,
-      "sha256": "8be05447de018dee5d746f21510d4c58bde37808994d7185812d49146f49c301"
+      "size": 9056,
+      "sha256": "2493d137fc93ed922c9899870ce434f52cf1a913226726e8a0d0d3e1e6cba38c"
     },
     {
       "name": "lib/json.js",
@@ -302,13 +316,13 @@
     },
     {
       "name": "package.json",
-      "size": 2894,
-      "sha256": "7b12fedcf3e227303d9d942302f3d68c866976d833f9b51f36b1c567f14a76d6"
+      "size": 2780,
+      "sha256": "b73ea42078a719280bcc34c8b1c6b8dabc28ced9f7e1c014f5fb06cfb5283dab"
     },
     {
       "name": "README.md",
-      "size": 5092,
-      "sha256": "7e80bf47e9663d4d390bd5c6763f4efd7787b0a65bcbb79a4511829b6000ef1e"
+      "size": 5200,
+      "sha256": "c84086924f667ac7d9851180a6e630fb3d6fd0525e889f9e631a34a9d118be52"
     }
   ]
 }
