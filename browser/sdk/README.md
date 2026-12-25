@@ -1,12 +1,18 @@
 # DeviceForge 插件 SDK
 
-当前交付为 `@deviceforge/plugin-sdk@0.4.4` 的本地 TGZ 包，公开上下文保持 SDK v2。本包尚未发布到 npm registry；不要把包名当作可在线下载的发行地址。
+当前交付为 `@deviceforge/plugin-sdk@0.6.0` 的本地 TGZ 包，公开上下文保持 SDK v2。本包尚未发布到 npm registry；不要把包名当作可在线下载的发行地址。
 
-取得实际交付的 `deviceforge-plugin-sdk-0.4.4.tgz` 后，在自己的独立插件工程执行：
+取得实际交付的 `deviceforge-plugin-sdk-0.6.0.tgz` 后，在自己的独立插件工程执行：
 
 ```powershell
-npm install --save-dev ./deviceforge-plugin-sdk-0.4.4.tgz
+npm install --save-dev ./deviceforge-plugin-sdk-0.6.0.tgz
 ```
+
+### 定位会话 v1
+
+已有插件不用升级。`navigation.reveal`、`createLink`、`revealLink` 保持旧签名；默认描边直到移入目标、Esc、被替换或卸载。仅需一次短提示时可在新会话用 `highlight({duration:1500})`。先检测 `nav.sessionVersion === 1 && typeof nav.locate === 'function'`；没有则只调用一次旧 `reveal`，不可轮询模拟动画。
+
+`locate` 返回会话，不自动执行目标操作。`highlight` 替换配置，`update` 浅合并并重播，`replay` 重播，`stop` 只停止高亮，`dispose` 连同事件和浮层释放。`signal` 在替换、取消、卸载或持续丢失时中止。`geometry()`、`on()` 和 `overlay()` 需要 `session.authorized`；可由本人访问、由公开锚点所有者用 `grantTarget(locationId, consumerPluginId)` 授权，或在用户明确操作时通过 `permissions.request({capability:"navigation.geometry",scope:{pluginId,locationId}})` 对公开目标申请。前者由授权者调用返回的释放函数撤销，后者可在插件定位权限面板或通过 `permissions.revoke` 撤销。`overlays.anchorVersion === 1` 时也可经同作用域 `overlays.anchor(session, options)` 创建非模态层。仅在分配的根内渲染，返回清理函数。详见包内 `lib/location.d.ts` 和独立仓库 `examples/location-guide`。
 
 使用 `context.extensions?.surfaces` 前检查实际宿主的 `features`。`surface.layouts@1` 支持 `toolbar`、`menu`、`inline`、`tabs`、`overlay`。扩展区域由所属插件定义，其他插件通过 `contribute` 注册动作或视图。
 
@@ -54,3 +60,7 @@ export default {
 `@deviceforge/plugin-manifest` 是CLI单独维护和发行的纯规则包，不属于本SDK主包，也不由本仓库的`pack:browser`生成。它公开清单规范化、市场资料、组件身份包装、发布与依赖纯规则，只依赖`semver@7.8.5`。确需直接消费规则的工程，应通过CLI的实际发行渠道取得该包；不能以本地残留文件或包名推断下载位置。
 
 普通插件工程维护一份`manifest.json`并调用配套CLI打包即可，无须另外安装这份规则包。SDK TGZ和清单规则包均不是可导入市场的业务插件包。
+
+## 0.6.0 开放能力
+
+HostContext 新增可选的 permissions、capabilities、storage、windows、workbench。每项独立探测 version === 1 和对应方法。旧调用方和被定位插件不需要升级。不要通过 CLI 或宿主版本推断支持。用户主动申请定位权限，拒绝时保留普通指示；持久化仅用于非敏感偏好。能力提供者声明 JSON 契约，多提供者需消歧；窗口定位不转交 DOM。详见 examples/location-guide。

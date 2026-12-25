@@ -43,7 +43,16 @@ export type * from './surfaces.ts';
 export type * from './cleanup.ts';
 export type * from './application.ts';
 import type { StaticControl, ShortcutAccess, OverlayAccess, PluginDirectoryAccess, NavigationAccess } from './application.ts';
+export type * from './open-platform.ts';
+export type * from './plugin-storage.ts';
+export type * from './workbench-surfaces.ts';
+export type * from './workbench-windows.ts';
 export interface HostContext {
+  readonly permissions?: import('./open-platform.ts').PermissionAccess;
+  readonly capabilities?: import('./open-platform.ts').CapabilityAccess;
+  readonly storage?: import('./plugin-storage.ts').PluginStorage;
+  readonly workbench?: import('./workbench-surfaces.ts').WorkbenchSurfaces;
+  readonly windows?: import('./workbench-windows.ts').WorkbenchWindows;
   readonly shortcuts?: ShortcutAccess;
   readonly overlays?: OverlayAccess;
   readonly plugins?: PluginDirectoryAccess;

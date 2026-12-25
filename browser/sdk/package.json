@@ -1,6 +1,6 @@
 {
   "name": "@deviceforge/plugin-sdk",
-  "version": "0.4.4",
+  "version": "0.6.0",
   "description": "DeviceForge 浏览器插件公开 SDK v2：独立声明与轻量 ESM 辅助函数",
   "private": true,
   "type": "module",

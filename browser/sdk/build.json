@@ -1,6 +1,6 @@
 {
   "name": "@deviceforge/plugin-sdk",
-  "version": "0.4.4",
+  "version": "0.6.0",
   "frontend_sdk_version": 2,
   "distribution": "local_tgz_unpublished",
   "sources": [
@@ -10,7 +10,7 @@
     },
     {
       "name": "application.ts",
-      "sha256": "bd2ee9e93959f1c5a21f1a6519765e0d7f8aae9dcfe4782a3a0bf1a84b626388"
+      "sha256": "bfc96d6b33dbf70ded8304dfc1961b64c0b4c0b32930eb4e3eeac49c1a5498da"
     },
     {
       "name": "artifacts.ts",
@@ -42,7 +42,7 @@
     },
     {
       "name": "index.ts",
-      "sha256": "7fa2a92853b8350fe492d533825ed18fc40a7fdf58eb22511b590a3198575a18"
+      "sha256": "887aab951c4df629970615a61393c7f41a0b4fa8c0259408ec699515d9aa9465"
     },
     {
       "name": "job-errors.ts",
@@ -53,8 +53,20 @@
       "sha256": "5aa4c9bb6648c29f6e54348d15d67b8178764f2e3b757fd5e66644c739c672f4"
     },
     {
+      "name": "location.ts",
+      "sha256": "876c81abb4f10473ea40a604572c6c17ee07463b975957f1bf8277fb1793110f"
+    },
+    {
       "name": "models.ts",
       "sha256": "1a2bf49f439a973bb4ae3a5a44d405fe118d9819ec5463fea4ecff44e12405a3"
+    },
+    {
+      "name": "open-platform.ts",
+      "sha256": "73887360d1082bd032a40907b93d2dd930c375f321278050b0a068698a544ac1"
+    },
+    {
+      "name": "plugin-storage.ts",
+      "sha256": "1747fbf994d6a2ff8d82511d495ede19a74e0ae9dbdca897935d88f9e3dbec08"
     },
     {
       "name": "points.ts",
@@ -93,6 +105,14 @@
       "sha256": "8cd2b24c03f676809728e69ce1709280f0bf5919ccfb29f3b947d6c6a3ad16a2"
     },
     {
+      "name": "workbench-surfaces.ts",
+      "sha256": "be8c703b96f5bd69f901bfff4468e20810685152c3dd9643fea8011c75c933e7"
+    },
+    {
+      "name": "workbench-windows.ts",
+      "sha256": "0aac23563c125117ee80d0645dc51511185e4a5b1fbd915606d86611691361e8"
+    },
+    {
       "name": "workspace.ts",
       "sha256": "65f97f3e0bba3f7628b3bcd93fc7a95175d481aef14a7483f231295d82c09229"
     }
@@ -119,14 +139,24 @@
       "sha256": "ee71a6049916712ce776f7f4b53eb629b9e10f1d24e84351ad96e9aebace466d"
     },
     {
+      "name": "lib/location.js",
+      "size": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "name": "lib/location.d.ts",
+      "size": 5742,
+      "sha256": "f831fe819bd383a160f392c26b107a706debb078fd6a2ba5bd42a9a4d30c9a38"
+    },
+    {
       "name": "lib/application.js",
       "size": 11,
       "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
     },
     {
       "name": "lib/application.d.ts",
-      "size": 8216,
-      "sha256": "db9d2f7a126a93fa8076f16235d50bdb21663eca4a3024f40dfa7012159d2291"
+      "size": 8626,
+      "sha256": "d64b9a264d3611168a52b8470901c440488caf9701a1016fd49a614e3b46a06d"
     },
     {
       "name": "lib/artifacts.js",
@@ -309,14 +339,54 @@
       "sha256": "c85a405a342215abccae185d120def9fd3ed832bd0f5334da1d342ec7c4207c1"
     },
     {
+      "name": "lib/open-platform.js",
+      "size": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "name": "lib/open-platform.d.ts",
+      "size": 1783,
+      "sha256": "3248a3550ca0b4d4bf75922a98e7fe2eb4a89f08936229b818dbc4937bcd3595"
+    },
+    {
+      "name": "lib/plugin-storage.js",
+      "size": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "name": "lib/plugin-storage.d.ts",
+      "size": 2629,
+      "sha256": "9192109bbda08f56116df8027c55453a7a9d7be2dd2be87c50095a46ab5d9f03"
+    },
+    {
+      "name": "lib/workbench-surfaces.js",
+      "size": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "name": "lib/workbench-surfaces.d.ts",
+      "size": 1485,
+      "sha256": "4a781bf16780e67c6face92bde7bc49351f90c6cfcdabd5de09e5aa5039f79f5"
+    },
+    {
+      "name": "lib/workbench-windows.js",
+      "size": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "name": "lib/workbench-windows.d.ts",
+      "size": 1566,
+      "sha256": "0df3a4823eaf5f61ccd8fb0ba68c876783c32cfea13af33d03de858e74f67da7"
+    },
+    {
       "name": "lib/index.js",
       "size": 298,
       "sha256": "8ffd9660de844c7f02c5d3f579408a16c79cd20557004d335998d96c37d2c385"
     },
     {
       "name": "lib/index.d.ts",
-      "size": 9656,
-      "sha256": "dd38302916d163881bbddc0c956e19f4b906b7453c135fc086a5a2ba24663c08"
+      "size": 10199,
+      "sha256": "8573f9b187467923440d099837e81360b3869b73a9a0449e8efa2a514a72fdf9"
     },
     {
       "name": "lib/json.js",
@@ -331,12 +401,12 @@
     {
       "name": "package.json",
       "size": 2894,
-      "sha256": "6e198288c4fa82a3514560720b966971adbf44d4f0670763192bb1746c05cba4"
+      "sha256": "214fac72019264fb0ae9b317c59d3289aa0131bfa148de426c41c434ba46e285"
     },
     {
       "name": "README.md",
-      "size": 5382,
-      "sha256": "9cdd40ac44236f34fc43df770d232251087f19e9d23056a057e9bd879acf9e0d"
+      "size": 7198,
+      "sha256": "b173fcce9e34958ed2a1dd6c4cc4342301177efceac7cba321bef23716204956"
     }
   ]
 }

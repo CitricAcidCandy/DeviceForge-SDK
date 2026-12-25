@@ -35,8 +35,8 @@ npm run pack:guide
 ```json
 {
   "format_version": 1,
-  "compatibility_version": 14,
-  "guide_version": 14,
+  "compatibility_version": 16,
+  "guide_version": 16,
   "content_sha256": "文档数组确定性序列化后的64位小写十六进制SHA-256",
   "documents": [
     {"target": "frontend", "topic": "overview", "content": "完整Markdown正文"}
@@ -50,7 +50,7 @@ npm run pack:guide
 
 ## 兼容与离线行为
 
-当前知识版本 `guide_version` 和兼容基线 `compatibility_version` 均为 14。宿主只接受与自身兼容基线相同的快照，基线偏高或偏低都拒绝。本次补充 SDK 0.4.4 的应用内功能链接、持久化索引与自身重建，以及 plugin-tools 0.1.2 构建期索引，不改变现有浏览器 API v2 或服务器协议；新增能力仍必须在运行时探测。以后补充已有能力的说明可保持版本号并用 `content_sha256` 区分正文修订；改变开发契约时须由宿主与指南共同采用新基线。
+当前知识版本 `guide_version` 和兼容基线 `compatibility_version` 均为 16。宿主只接受与自身兼容基线相同的快照，基线偏高或偏低都拒绝。本次补充 SDK 0.6.0 工作树的五项可选接口：`permissions`、`storage`、`workbench`、`windows` 和 `capabilities`。保留 SDK 0.5.0（指南 15）定位会话示例、SDK 0.4.4 功能链接与 plugin-tools 0.1.2 构建期索引，不改变现有浏览器 API v2 或服务器协议；新增能力仍必须在运行时探测。以后补充已有能力的说明可保持版本号并用 `content_sha256` 区分正文修订；改变开发契约时须由宿主与指南共同采用新基线。
 
 检查依赖交付时，分别查询 `frontend` 与 `backend` 的 `dependencies`、`packaging` 和 `validation`。先按实际交付目标核对工具来源，再在无本机工具的干净环境中分别验证 ZIP 导入和市场安装。快照校验只证明指南内容一致，安装、重试、复用和设备授权的结果需另行记录。
 

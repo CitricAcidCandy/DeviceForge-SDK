@@ -46,11 +46,18 @@ test('当前十八篇来源生成完整且确定的十六篇快照，组合正�
   const second = await buildGuideSnapshot(repository);
   assert.deepEqual(first, second);
   assert.equal(first.format_version, 1);
-  assert.equal(first.guide_version, 14);
-  assert.equal(first.compatibility_version, 14);
+  assert.equal(first.guide_version, 16);
+  assert.equal(first.compatibility_version, 16);
   assert.equal(first.documents.length, 16);
+  for (const topic of ['sdk', 'examples', 'validation']) {
+    const { content } = first.documents.find(doc => doc.target === 'frontend' && doc.topic === topic);
+    for (const term of ['SDK 0.6.0，指南 16', 'SDK 0.5.0，指南 15', 'sessionVersion === 1', "typeof context.navigation.locate === 'function'",
+      '旧 reveal 默认持久高亮', '带 code 的 Error', 'session.authorized', 'session.geometry()', 'session.on(',
+      'session.overlay(', 'navigation.grantTarget(locationId, consumerPluginId)', '公开可搜索不自动授权', '撤销即结束'])
+      assert.ok(content.includes(term), topic + ' 缺少 ' + term);
+  }
   const sdk = first.documents.find(doc => doc.target === 'frontend' && doc.topic === 'sdk').content;
-  for (const term of ['SDK 0.4.4，指南 14', 'deviceforge://feature/v1/<base64url>',
+  for (const term of ['## 功能索引', 'deviceforge://feature/v1/<base64url>',
     'navigation.featureLinks === 1', 'navigation.createLink', 'navigation.revealLink', 'invalid_link',
     'plugins.persistentIndex === 1', 'plugins.rebuildIndex()', '只能重建调用插件自己的索引',
     '没有静态证据时不虚构位置', '不扫描 closed',
@@ -83,6 +90,42 @@ test('当前十八篇来源生成完整且确定的十六篇快照，组合正�
   assert.ok(bytes.length <= 2 * 1024 * 1024);
   const packaged = await readFile(join(repository, 'guides/plugin-guide.json'));
   assert.ok(packaged.equals(bytes), '交付快照与指南源文件不一致，请执行 npm run pack:guide');
+});
+
+test('MCP v16 分别探测五项扩展，回显示例支持单侧能力和指定提供方', async () => {
+  const { documents } = await buildGuideSnapshot(repository);
+  const { sdk, examples } = Object.fromEntries(documents.filter(doc => doc.target === 'frontend')
+    .map(doc => [doc.topic, doc.content]));
+  for (const [api, method] of [['permissions', 'request'], ['storage', 'scope'],
+    ['workbench', 'registerStatusBar'], ['windows', 'list'], ['capabilities', 'provide'], ['capabilities', 'resolve']]) {
+    assert.ok(sdk.includes(`context.${api}?.version === 1`), api);
+    assert.ok(sdk.includes(`typeof context.${api}.${method} === 'function'`), method);
+  }
+  const section = examples.split('## 跨插件回显示例（SDK 0.6.0，指南 16）')[1].split('\n## ')[0];
+  const code = section.match(/```js\r?\n([\s\S]*?)```/)[1] + '\nexport { provideEcho, callEcho };';
+  const { provideEcho, callEcho } = await import('data:text/javascript,' + encodeURIComponent(code));
+  const id = 'demo.echo';
+  const signal = new AbortController().signal;
+  const dispose = () => {};
+  let definition;
+  const provider = { capabilities: { version: 1, provide(value) { definition = value; return dispose; } } };
+  assert.equal(provideEcho(provider, id), dispose);
+  assert.equal(definition.id, id);
+  assert.equal(definition.version, 1);
+  const consumer = { capabilities: { version: 1, resolve(key, options) {
+    assert.equal(key, id);
+    assert.deepEqual(options, { version: 1, providerId: 'demo' });
+    return { invoke(input, passed) {
+      assert.equal(passed, signal);
+      return definition.invoke(input, provider, passed);
+    } };
+  } } };
+  assert.equal(await callEcho(consumer, id, 'hello', signal, 'demo'), 'hello');
+  for (const capabilities of [undefined, { version: 1 }, { version: 1, resolve: () => undefined },
+    { version: 2, provide: assert.fail, resolve: assert.fail }]) {
+    assert.equal(provideEcho({ capabilities }, id), undefined);
+    assert.equal(await callEcho({ capabilities }, id, null, signal), undefined);
+  }
 });
 
 test('更新说明和快照使用相同的知识版本与兼容基线', async () => {

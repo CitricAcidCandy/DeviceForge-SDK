@@ -1,0 +1,12 @@
+{
+  "name": "deviceforge-location-guide-example",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18.0" },
+  "scripts": { "build": "node build.ts" },
+  "devDependencies": {
+    "@deviceforge/plugin-sdk": "file:../../browser/sdk/dist/deviceforge-plugin-sdk-0.6.0.tgz",
+    "@deviceforge/plugin-tools": "file:../../browser/tools"
+  }
+}

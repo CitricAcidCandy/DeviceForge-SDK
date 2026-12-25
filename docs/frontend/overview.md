@@ -1,5 +1,9 @@
 # 浏览器插件开发总览
 
+SDK 0.6.0，指南 16：`HostContext` 新增可选的 `permissions`、`storage`、`workbench`、`windows`、`capabilities`。逐项检查 `version === 1` 和所需函数。查接口用 `frontend/sdk`，查调用和验收用 `frontend/examples`、`frontend/validation`。
+
+定位与高亮见 frontend/sdk、examples、validation 的 SDK 0.5.0 定位会话。先探测 sessionVersion 和 locate；旧 reveal 默认持久高亮，无需目标插件适配。公开可搜索不自动授权几何读取、事件订阅或浮层。
+
 **平台推荐让自己的插件也能被扩展。** 设计页面时，先问“别人只想改一个名称、加一个筛选项或一项操作，需要复制整个页面吗？”优先给这些有独立用途的位置提供小而稳定的接口，保留原有界面和默认行为。按需开放即可，简单插件可以保持独立。
 
 通过 `extensions.points` 接收结构化数据，通过 `extensions.surfaces` 开放动作或视图，通过版本化服务共享可复用的业务逻辑。提供方要把贡献接到实际渲染或调用流程，公布接入示例和失效时的行为。查询 `frontend/sdk` 的「为自己的插件设计扩展接口」和 `frontend/validation` 的「用第二个插件验证扩展接口」。

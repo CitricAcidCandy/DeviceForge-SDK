@@ -506,7 +506,7 @@ const contribution: DeviceCanvasToolContribution = {
 
 ## 应用级交互与统一定位（可选 v1）
 
-浏览器 apiVersion 保持 2。使用本地 @deviceforge/plugin-sdk 0.4.4 的类型，分别探测 context.shortcuts、overlays、plugins、navigation 的 version === 1，不以 SDK 或指南版本推断运行时能力。旧包使用标准入口不需重打包或补定位声明。
+浏览器 apiVersion 保持 2。使用本地 @deviceforge/plugin-sdk 0.5.0 的类型，分别探测 context.shortcuts、overlays、plugins、navigation 的 version === 1，不以 SDK 或指南版本推断运行时能力。旧包使用标准入口不需重打包或补定位声明。
 
 - shortcuts.register({ id, keys: "Mod+K", priority: 0, preventDefault: true, handler }) 返回 status()、subscribe(listener)、dispose。仅当前窗口，非系统热键；同级先到优先。active 不是浏览器送达证明，检查 delivery 和冲突 winner。输入法组合时不触发，输入框和模态默认让行。
 - overlays.open({ id, label, placement: "top-center", width: 640, backdrop: "blur", mount }) 无需页面；mount(target, signal, close) 仅管理分配区域，返回清理函数。句柄提供 close 和 signal。
@@ -653,3 +653,25 @@ if (appName) context.onDispose(appName.dispose)
 ApkTool 的应用名指向 deviceforge_device_views/application.name（AppLauncher）；设备应用列表的真实名称列是另一目标 deviceforge_device_apps/application.name，不可互换。DirectoryPlugin 可选 packageId 和 components（每项含 kind: 'server' | 'browser'、pluginId），用于按包分组并辨别组件。
 
 功能位置的 pluginId 是实际提供者，可能是后端组件 ID，不能用包 ID 或同包浏览器组件 ID 替换。可选 feature 含 id、title、description、providerPluginId、targetPluginId、controlId 和可选 targetLocationId。对用户选中的位置直接调用 navigation.reveal({ pluginId: location.pluginId, locationId: location.locationId })；locationId 不透明，不拼接、不改用目标 ID，也不自动选第一个目标。
+
+## HostContext 可选扩展（SDK 0.6.0，指南 16）
+
+浏览器 `apiVersion: 2` 不变。五项互不依赖；每次只检查所用接口的 `version === 1` 和所需函数，缺失时仅停用对应操作。不要从包版本或另一项探测结果推断支持。
+
+- **目标权限**：`context.permissions?.version === 1 && typeof context.permissions.request === 'function'` 时，在用户发起操作后调用 `await context.permissions.request({capability:'navigation.geometry', scope:{pluginId, locationId}})`。仅用目录中的公开目标，不传选择器。用户按目标选择 `once`（下次匹配的 `locate` 消耗）、`session`（会话）、`always`（固定修订长期）或 `denied`（拒绝）。同一请求对象可传给同步 `query` 或 `revoke`；用户可撤销。拒绝或撤销后不得绕过授权。定位仍需独立探测 `sessionVersion` 和 `locate`，读取几何前检查 `session.authorized`。
+- **插件存储**：`context.storage?.version === 1 && typeof context.storage.scope === 'function'` 时，用 `context.storage.scope('workspace', workspaceId)` 或 `scope('device', deviceId)` 绑定稳定 ID。默认 `global`，持久区共用 5 MiB，IndexedDB 不可用时操作失败；`scope('session')` 为页面内存，1 MiB，刷新即丢失。`await area.set(key, value)` 只存普通 JSON，`await area.get(key)` 缺键返回 `undefined`，不同于 `null`。存储和导出均为明文，不存凭据。
+- **工作台**：`context.workbench?.version === 1 && typeof context.workbench.registerStatusBar === 'function'` 时可注册 `registerStatusBar({id:'sync', label:'已同步'})`，无 `handler` 时只读。另行探测 `registerContextMenu`，菜单项必须有 `handler`。两者都返回句柄，用 `update` 局部更新（不能改 `id`），用 `dispose()` 移除。
+- **窗口**：`context.windows?.version === 1 && typeof context.windows.list === 'function'` 时，`await context.windows.list(signal)` 返回当前窗口及本次响应的同源工作台，当前窗口排首位。分别探测 `reveal(windowId, {pluginId, locationId, signal})`、`focus(windowId, signal)`、`openTab({pluginId, locationId})`。检查返回的 `ok` 和 `code`：定位不聚焦、不执行命令；用户手势中打开标签页得到 `open_requested` 也不代表已打开或定位成功。
+- **跨插件能力**：`context.capabilities?.version === 1` 后分别检查 `typeof context.capabilities.provide === 'function'` 和 `typeof context.capabilities.resolve === 'function'`。提供方注册 `id` 和整数版本并保留释放函数；消费方用 `resolve(id, {version: 1})` 获取句柄，多提供方时显式指定 `providerId`。无匹配返回 `undefined`，不要当成调用成功。示例见 `frontend/examples`。
+
+以下 v15 定位示例保留旧授权路径；v16 还可由用户按目标授权。
+
+## 定位会话与高亮（SDK 0.5.0，指南 15）
+
+浏览器 apiVersion 仍为 2。先确认 context.navigation 存在，再判断 `context.navigation.sessionVersion === 1 && typeof context.navigation.locate === 'function'`。不要用包版本、host_version 或 navigation.version 推断支持。对正常目录位置，旧 reveal 默认持久高亮，locate 后的基础高亮也无需目标插件适配。只做定位，不代点或触发业务操作。
+
+- 使用当前目录的 pluginId、locationId。`const session = await context.navigation.locate({pluginId, locationId})` 成功直接返回 LocationSession，失败抛带 code 的 Error（如 not_mounted、permission_denied）；不要检查 session.ok，也不要在失败后改走 reveal 绕过校验。仅在缺少会话能力时回退到 navigation.reveal 并检查 RevealResult.ok。
+- `await session.highlight({borderWidth:4, color:'#3478FF', glow:true, animation:[{type:'scale', scale:1.15}, {type:'shake'}, {type:'breathe'}], until:'pointerenter'})`。步骤默认依次播放；parallel: true 与上一步同时开始。until 可选 pointerenter、click、focus、manual；duration 可选，不传不计时，同时指定时先到者结束。
+- 用 `await session.update({borderWidth: 2})` 局部调整，`await session.replay()` 重播，`await session.stop()` 停止高亮。切换目标或卸载时 `await session.dispose()` 释放会话，监听 session.signal 处理提前结束。
+- 先检查 `session.authorized`。只有目标所属插件自己，或由公开锚点所有方通过 `const revoke = navigation.grantTarget(locationId, consumerPluginId)` 显式授权的指定消费者，才能调用 session.geometry()、session.on()、session.overlay()。所有方先探测 grantTarget 是否存在；返回释放函数，调用 revoke() 撤销即结束对应授权会话。公开可搜索不自动授权，授权不扩展到其他位置或插件。
+- geometry() 同步返回当前视口 CSS 像素（viewport-css-px），不是屏幕坐标。`const off = session.on('move', geometry => { /* 更新位置 */ })` 返回退订函数。`const panel = await session.overlay({mount(root) { root.textContent = '操作提示' }})` 返回浮层句柄；不再需要时 off()、panel.close()。授权可在操作期间撤销，处理异常并按 session.signal 清理，不跨插件探查 DOM。

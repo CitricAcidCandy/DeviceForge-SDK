@@ -349,3 +349,20 @@ export default function createPlugin({ id, version, apiVersion }: Identity): Web
 保持 ApkTool 原包不变，核对 last_reveal.feature.source：设备名称为 point，启动器应用名称为 operation。分别检查版本不符、非定义者、非 active 贡献、未加载服务及仅前缀相同的操作不会产生自动关联；确认无任务执行。同提供者同目标另有声明时只保留 declared。
 
 失败时按 code 排查：target_not_installed 未安装；target_disabled 已禁用；target_not_loaded 尚未加载；anchor_not_found 核对目标 ID、语义 ID 与公开标记；missing_context 补齐设备等上下文；no_data 检查列表数据；not_mounted 检查展开、渲染与绑定。条件恢复后确认目录更新再重试，不触发业务操作。
+
+## 可选扩展验收（SDK 0.6.0，指南 16）
+
+逐项模拟缺失、版本不为 1、所需函数缺失，确认不调用该方法且其余扩展仍可用。
+
+1. `permissions`：对目标 A 分别测试单次、会话、固定修订长期和拒绝；单次仅供下次匹配定位，不能授权 B。撤销或切换修订后重新检查授权。
+2. `storage`：不同设备用同一键写入不同值，检查隔离；刷新后 `session` 清空，持久区保留。
+3. `workbench`：更新状态栏文字，触发菜单处理函数，释放后两项消失。
+4. `windows`：跨窗口定位不抢焦点；分别处理 `focus_denied` 与 `open_requested`，不误报已聚焦或定位完成。
+5. `capabilities`：用第二个插件验证指定 `providerId` 和版本的回显；释放提供方后再次解析，不应再取得该注册。
+
+## 定位会话验收（SDK 0.5.0，指南 15）
+
+1. 用未改动的目标插件选择正常目录位置，旧 reveal 默认持久高亮，无需目标插件适配。分别模拟缺少 sessionVersion 或 locate 的宿主，确认回退 navigation.reveal 并检查 ok、code，不触发目标操作。
+2. 确认 context.navigation 存在且 `context.navigation.sessionVersion === 1 && typeof context.navigation.locate === 'function'`。await locate({pluginId, locationId}) 返回 session；无效位置应抛带 code 的 Error，不自动重试 reveal。调用 session.highlight，核对 4px、#3478FF、发光、scale 1.15 → shake → breathe 和 pointerenter 结束；另测 update、replay、stop、dispose 与 session.signal。
+3. 公开可搜索不自动授权。其他插件未获授权时 session.authorized 为 false，基础高亮可用，session.geometry()、session.on()、session.overlay() 不可用。目标所属插件自己可以使用三项能力。
+4. 公开锚点所有方调用 navigation.grantTarget(locationId, consumerPluginId)，指定消费者新建会话后检查 session.authorized、几何读数、事件及浮层，其他位置和其他消费者仍未获授权。调用返回的释放函数，撤销即结束对应授权会话；确认事件不再回调、浮层清理，重新定位不再具有该授权。

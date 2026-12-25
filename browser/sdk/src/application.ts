@@ -42,6 +42,9 @@ export interface OverlayHandle {
   readonly signal: AbortSignal;
 }
 export interface OverlayAccess {
+  readonly anchorVersion?: 1;
+  /** 仅接受当前作用域创建的已授权会话，不接收 DOM 或业务选择器。 */
+  anchor?(session: LocationSession, options: LocationOverlayOptions): Promise<LocationOverlayHandle>;
   readonly version: 1;
   open(input: OverlayOptions): Promise<OverlayHandle>;
 }
@@ -182,7 +185,9 @@ export interface ControlHandle {
   readonly locationId: string;
   readonly dispose: Dispose;
 }
-export interface NavigationAccess {
+export type * from './location.ts';
+import type { LocationAccess, LocationSession, LocationOverlayOptions, LocationOverlayHandle } from './location.ts';
+export interface NavigationAccess extends LocationAccess {
   readonly featureLinks?: 1;
   /** 功能链接仅用于定位，不执行业务动作。 */
   createLink?(target: { pluginId: string; locationId: string }): Promise<string | null>;
