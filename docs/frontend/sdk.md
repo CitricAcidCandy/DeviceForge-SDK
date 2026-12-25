@@ -506,12 +506,47 @@ const contribution: DeviceCanvasToolContribution = {
 
 ## 应用级交互与统一定位（可选 v1）
 
-浏览器 apiVersion 保持 2。使用本地 @deviceforge/plugin-sdk 0.4.2 的类型，分别探测 context.shortcuts、overlays、plugins、navigation 的 version === 1，不以 SDK 或指南版本推断运行时能力。旧包使用标准入口不需重打包或补定位声明。
+浏览器 apiVersion 保持 2。使用本地 @deviceforge/plugin-sdk 0.4.3 的类型，分别探测 context.shortcuts、overlays、plugins、navigation 的 version === 1，不以 SDK 或指南版本推断运行时能力。旧包使用标准入口不需重打包或补定位声明。
 
 - shortcuts.register({ id, keys: "Mod+K", priority: 0, preventDefault: true, handler }) 返回 status()、subscribe(listener)、dispose。仅当前窗口，非系统热键；同级先到优先。active 不是浏览器送达证明，检查 delivery 和冲突 winner。输入法组合时不触发，输入框和模态默认让行。
 - overlays.open({ id, label, placement: "top-center", width: 640, backdrop: "blur", mount }) 无需页面；mount(target, signal, close) 仅管理分配区域，返回清理函数。句柄提供 close 和 signal。
 - await plugins.list() 获取脱敏的 DirectoryPlugin[]；plugins.subscribe(listener) 后重读。入口 locations 可为空或有多个，locationId 不透明。host.ui-directory@1 的 snapshot 还含 surfaces 的定义、贡献及可选 presentations，不是所有安装项。
 - await navigation.reveal({ pluginId, locationId, highlight: true, animation: "pulse", signal }) 仅导航展示，不执行命令。动画还有 shake 和 outline。处理 ok、code、candidates；multiple_locations 时让用户选择，missing_context 不得自动连接设备。容器可用 navigation.bind 和 registerPresenter 处理折叠、虚拟化，禁止跨插件探查 DOM。
+
+## 功能索引（SDK 0.4.3，指南 12）
+
+检测 context.plugins?.featureIndex === 1；旧宿主仍用 plugins.list() 的原有位置。不要把目录能力标记与 WebPlugin.featureIndex 数组混用。静态声明不依赖视图挂载，可从插件自己的 JSON 导入：
+
+```ts
+import controls from './controls.json'
+import type { StaticControl } from '@deviceforge/plugin-sdk'
+const featureIndex: readonly StaticControl[] = controls // 放入 WebPlugin 返回对象
+```
+
+```json
+[{"id":"network.proxy","title":"代理地址","type":"input","viewId":"settings","pageId":"network","group":"网络","keywords":["proxy"],"description":"设置代理地址","priority":10,"publicAnchor":true}]
+```
+
+StaticControl 必填 id、title、type。优先让 id 对应 data-df-control-id；也可按同视图内唯一的标题与类型组合匹配。重名时显式给出稳定 ID。自动索引可用以下 DOM 标注补充元数据：
+
+```html
+<input data-df-control-id="network.proxy" data-df-title="代理地址"
+  data-df-keywords="proxy" data-df-group="网络" data-df-priority="10"
+  data-df-description="设置代理地址" data-df-public="true">
+<section data-df-search="off"><button>临时结果</button></section>
+```
+
+data-df-search="off" 排除整个子树。data-df-public="true" 必须显式提供 data-df-control-id。不要把输入值或敏感信息写入索引。需要展开折叠区域时可用 registerControl 的 present；可选 description、priority 补充描述和优先级，searchable: false 排除该登记。
+
+PluginLocation 新字段均可缺省。source 为 automatic、static、registered、feature 或 entry，与 feature.source 不同。用 functionId、logicalId 辨识功能，viewId、packageId、providerPluginId、targetPluginId 核对归属，description 和 priority 用于检索排序。mounted、precise、autoExpand 分别表示挂载、精确定位和自动展开能力；confidence 为 high、medium 或 low。缺省不等于 false。定位仍传 pluginId 和 locationId，不用功能 ID 替代。
+
+用 deviceforge.debug_inspect 查看 capabilities.application.function_index = {items, counts, excluded, merged}。items 只列当前插件的公开位置，不是全局目录。对比挂载前后的位置、计数、排除和合并信息；字段缺失不等于没有位置。安全定位仅限当前插件。从当前已选会话的 function_index.items 取公开位置的 locationId，确认后调用 deviceforge.debug_ui_action，参数如下：
+
+```json
+{"session_id":"当前已选会话ID","parameters":{"action":{"type":"navigate","locationId":"公开位置ID","confirmed":true}}}
+```
+
+核对定位结果和可选的 RevealResult.steps（只读字符串数组）。不要传其他插件的位置，也不要用点击或执行命令代替定位。
 
 ## 注册可搜索控件（SDK 0.4.2）
 

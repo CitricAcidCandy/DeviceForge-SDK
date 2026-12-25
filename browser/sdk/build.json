@@ -1,6 +1,6 @@
 {
   "name": "@deviceforge/plugin-sdk",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "frontend_sdk_version": 2,
   "distribution": "local_tgz_unpublished",
   "sources": [
@@ -10,7 +10,7 @@
     },
     {
       "name": "application.ts",
-      "sha256": "89e3ee7338463d88d68e26208f1f1d47632e345c994296459e8464be5fbbf02e"
+      "sha256": "64961ea75eed7b8a43453ad5345735f97510eb228bfe43a6b1e5581a971e859b"
     },
     {
       "name": "artifacts.ts",
@@ -42,7 +42,7 @@
     },
     {
       "name": "index.ts",
-      "sha256": "482f8fafaa973b41543552886ad23419f385702a47916003457d33fa2f5386b7"
+      "sha256": "7fa2a92853b8350fe492d533825ed18fc40a7fdf58eb22511b590a3198575a18"
     },
     {
       "name": "job-errors.ts",
@@ -125,8 +125,8 @@
     },
     {
       "name": "lib/application.d.ts",
-      "size": 6515,
-      "sha256": "a798dbea9e18ad88fc360648a45f4a5d97748622f534d17d11d2ffb34f779641"
+      "size": 7660,
+      "sha256": "ae25dae468cb30e4dfef95fa6fbd186f0b31d6ba28e7311e1247b20ec7787005"
     },
     {
       "name": "lib/artifacts.js",
@@ -315,8 +315,8 @@
     },
     {
       "name": "lib/index.d.ts",
-      "size": 9587,
-      "sha256": "3267daf481eee859b869e384b438120db0bcfd0c9a2534962fd9ff38f829b1ee"
+      "size": 9656,
+      "sha256": "dd38302916d163881bbddc0c956e19f4b906b7453c135fc086a5a2ba24663c08"
     },
     {
       "name": "lib/json.js",
@@ -331,12 +331,12 @@
     {
       "name": "package.json",
       "size": 2894,
-      "sha256": "582656cf351c0962fb36a2c69a30822165bed437537b0247295ac16b41f1869a"
+      "sha256": "de6db8f431f030c1fc61f8f194411f6bb79d9fab2ed9c9db245a9f92816824af"
     },
     {
       "name": "README.md",
       "size": 5382,
-      "sha256": "f21ea64367903465309d74bd0f53db3e210c6719fc8b1010f5df5e14c8606076"
+      "sha256": "22644b651ac5cd430b4bcbca8e92439b7f9605ffb08ba2efab1e5c16f3d4bf95"
     }
   ]
 }

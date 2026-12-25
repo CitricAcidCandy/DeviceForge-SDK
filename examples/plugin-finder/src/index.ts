@@ -1,3 +1,4 @@
+import featureIndex from './controls.json';
 import type {
   DirectoryPlugin, HostContext, OverlayHandle, WebPlugin,
 } from '@deviceforge/plugin-sdk';
@@ -12,11 +13,14 @@ function mountFinder(
     padding: '16px', borderRadius: '14px' });
   const search = doc.createElement('input');
   search.type = 'search';
+  search.dataset.dfControlId = featureIndex[0]!.id;
+  search.dataset.dfTitle = featureIndex[0]!.title;
   search.style.width = '100%';
   search.placeholder = '搜索插件或入口';
   search.setAttribute('aria-label', search.placeholder);
   const status = doc.createElement('output');
   const list = doc.createElement('ul');
+  list.dataset.dfSearch = 'off';
   root.append(search, status, list);
   target.append(root);
 
@@ -37,7 +41,9 @@ function mountFinder(
       for (const location of plugin.locations) {
         const path = [plugin.name, ...location.path].join(' › ');
         const { feature } = location;
-        if (![path, location.title, location.anchorId, feature?.title, feature?.description,
+        if (![path, location.title, location.anchorId, location.description,
+          location.functionId, location.logicalId, location.providerPluginId, location.targetPluginId,
+          feature?.title, feature?.description,
           feature?.source, feature?.providerPluginId, feature?.targetPluginId, feature?.controlId,
           ...identity, ...(location.keywords ?? [])]
           .join(' ').toLowerCase().includes(term)) continue;
@@ -98,7 +104,7 @@ function mountFinder(
 export default function createPlugin({ id, version }: { id: string; version: string }): WebPlugin {
   let show: (() => Promise<string>) | undefined;
   return {
-    id, version, apiVersion: 2, panels: [],
+    id, version, apiVersion: 2, panels: [], featureIndex,
     contributions: { commands: [{
       id: id + '.open', title: '搜索插件入口',
       async execute() {

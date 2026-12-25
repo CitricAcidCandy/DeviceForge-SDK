@@ -459,9 +459,9 @@ deviceforge plugin pack examples/extensions/automation/manifest.json --out dist-
 
 依次用现有本地导入或 CLI 安装生成的 ZIP，并按启用意图激活。不要为了示例添加宿主清单字段或把模拟结果当作真实设备验收。四项示例的预期与验收边界见 `validation` 主题。
 
-## 应用交互示例（0.4.2 本地包）
+## 应用交互示例（0.4.3 本地包）
 
-独立 SDK 示例 examples/plugin-finder 使用 Mod+K 打开全局模态，订阅插件目录并以 pluginId 和 locationId 定位。第三方自己实现检索、排序与历史；不读取宿主私有 DOM。先检查各入口 version === 1；无快捷键时可由自有入口打开。
+示例从 src/controls.json 导入 featureIndex，给搜索框显式 ID，用 data-df-search="off" 排除结果列表，避免重复收录。独立 SDK 示例 examples/plugin-finder 使用 Mod+K 打开全局模态，订阅插件目录并以 pluginId 和 locationId 定位。第三方自己实现检索、排序与历史；不读取宿主私有 DOM。先检查各入口 version === 1；无快捷键时可由自有入口打开。
 
 无需修改 ApkTool。搜索“设备名称解析”或“应用名称解析”，分别检查 deviceforge_devices/device.name（deviceforge_devices.profiles@1）和 deviceforge_device_views/application.name（plugin.apktool_package_names.resolve）。示例只消费宿主目录，支持按包、组件和来源检索；使用原功能位置定位，不调用解析操作。
 

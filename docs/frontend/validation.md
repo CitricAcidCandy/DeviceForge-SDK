@@ -307,6 +307,16 @@ export default function createPlugin({ id, version, apiVersion }: Identity): Web
 
 检查 capabilities.application.last_reveal：核对 ok、code、locationId，用 targetType 和 path 确认目标，用 mounted 确认是否挂载。highlightState 为 pending（等待）、playing（播放中）、finished（完成）、cancelled（已取消）、lost（目标丢失）或 disabled（未启用）。定位成功不等于动画已完成；等待或播放中可再次 inspect，不能仅凭 code=revealed 判定高亮完成。分别验证折叠区展开、跨子作用域挂载、取消、移除节点及关闭高亮，确认不触发业务操作。
 
+### 功能索引诊断
+
+用 deviceforge.debug_inspect 查看 capabilities.application.function_index = {items, counts, excluded, merged}。items 只列当前插件的公开位置，不是全局目录。对比挂载前后的位置、计数、排除和合并信息；字段缺失不等于没有位置。安全定位仅限当前插件。从当前已选会话的 function_index.items 取公开位置的 locationId，确认后调用 deviceforge.debug_ui_action，参数如下：
+
+```json
+{"session_id":"当前已选会话ID","parameters":{"action":{"type":"navigate","locationId":"公开位置ID","confirmed":true}}}
+```
+
+核对定位结果和可选的 RevealResult.steps（只读字符串数组）。不要传其他插件的位置，也不要用点击或执行命令代替定位。
+
 ### 跨插件定位诊断
 
 用 deviceforge.debug_inspect 分别查看提供者的 capabilities.application.feature_links 和目标插件的 capabilities.application.anchors，按 targetPluginId 与 controlId 对照公开登记。选定功能位置后检查调用方 capabilities.application.last_reveal 的 feature 字段，核对提供者、目标和控件，并结合 mounted 与 highlightState 判断呈现结果。旧宿主缺字段时不能据此断言目标未安装。

@@ -1,0 +1,10 @@
+[
+  {
+    "id": "finder.query",
+    "title": "搜索插件或入口",
+    "type": "input",
+    "description": "按插件名称或关键词查找入口",
+    "keywords": ["搜索", "查找"],
+    "priority": 10
+  }
+]

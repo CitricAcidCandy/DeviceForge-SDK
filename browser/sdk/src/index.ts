@@ -42,7 +42,7 @@ export { HOST_DEVICE_CANVAS_SURFACE, SURFACE_FEATURES } from './surfaces.ts';
 export type * from './surfaces.ts';
 export type * from './cleanup.ts';
 export type * from './application.ts';
-import type { ShortcutAccess, OverlayAccess, PluginDirectoryAccess, NavigationAccess } from './application.ts';
+import type { StaticControl, ShortcutAccess, OverlayAccess, PluginDirectoryAccess, NavigationAccess } from './application.ts';
 export interface HostContext {
   readonly shortcuts?: ShortcutAccess;
   readonly overlays?: OverlayAccess;
@@ -85,6 +85,7 @@ export interface PanelContribution {
   readonly mount: (target: HTMLElement, context: HostContext) => Promise<Dispose>;
 }
 export interface WebPlugin {
+  readonly featureIndex?: readonly StaticControl[];
   readonly id: string;
   readonly version: string;
   readonly apiVersion: 2;

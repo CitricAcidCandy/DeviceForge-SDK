@@ -1,4 +1,4 @@
-# 应用内插件入口搜索（SDK 0.4.2，apiVersion: 2）
+# 应用内插件入口搜索（SDK 0.4.3，apiVersion: 2）
 
 HostContext 的 shortcuts、overlays、plugins、navigation 分别可选，逐项检查 version === 1。类型存在不表示当前浏览器已接线。普通搜索插件只定位入口，不启动目标操作。
 
@@ -10,6 +10,41 @@ HostContext 的 shortcuts、overlays、plugins、navigation 分别可选，逐�
 4. await navigation.reveal({pluginId,locationId,highlight:true,animation:'outline',signal})，动画也可选 pulse/shake。locationId 可省略；若 RevealResult.ok 为 false，展示 code，有 candidates 时交给用户选择，不自动取首项。成功码 revealed，核对 locationId。multiple_locations 时选明确入口；plugin_not_found、plugin_disabled、location_not_found、unavailable 时刷新目录；missing_context、permission_denied 时核对前置条件与权限；not_mounted、timeout 时检查容器是否呈现和绑定；cancelled、plugin_unloaded 时停止当前请求。若使用浮层 signal，等待定位结果后再关闭。
 
 入口级绑定由入口容器所有者使用 navigation.bind(target,locationId,pluginId?) 绑定自己渲染的节点，用 navigation.registerPresenter((request,signal)=>…) 展开容器或切页。PresentationRequest 提供 pluginId、locationId、surface、entryId、可选 route。检查取消，节点移除和容器卸载时分别执行返回的 Dispose。不要代点业务按钮，也不要查找其他插件 DOM。
+
+## 功能索引（SDK 0.4.3，指南 12）
+
+检测 context.plugins?.featureIndex === 1；旧宿主仍用 plugins.list() 的原有位置。不要把目录能力标记与 WebPlugin.featureIndex 数组混用。静态声明不依赖视图挂载，可从插件自己的 JSON 导入：
+
+```ts
+import controls from './controls.json'
+import type { StaticControl } from '@deviceforge/plugin-sdk'
+const featureIndex: readonly StaticControl[] = controls // 放入 WebPlugin 返回对象
+```
+
+```json
+[{"id":"network.proxy","title":"代理地址","type":"input","viewId":"settings","pageId":"network","group":"网络","keywords":["proxy"],"description":"设置代理地址","priority":10,"publicAnchor":true}]
+```
+
+StaticControl 必填 id、title、type。优先让 id 对应 data-df-control-id；也可按同视图内唯一的标题与类型组合匹配。重名时显式给出稳定 ID。自动索引可用以下 DOM 标注补充元数据：
+
+```html
+<input data-df-control-id="network.proxy" data-df-title="代理地址"
+  data-df-keywords="proxy" data-df-group="网络" data-df-priority="10"
+  data-df-description="设置代理地址" data-df-public="true">
+<section data-df-search="off"><button>临时结果</button></section>
+```
+
+data-df-search="off" 排除整个子树。data-df-public="true" 必须显式提供 data-df-control-id。不要把输入值或敏感信息写入索引。需要展开折叠区域时可用 registerControl 的 present；可选 description、priority 补充描述和优先级，searchable: false 排除该登记。
+
+PluginLocation 新字段均可缺省。source 为 automatic、static、registered、feature 或 entry，与 feature.source 不同。用 functionId、logicalId 辨识功能，viewId、packageId、providerPluginId、targetPluginId 核对归属，description 和 priority 用于检索排序。mounted、precise、autoExpand 分别表示挂载、精确定位和自动展开能力；confidence 为 high、medium 或 low。缺省不等于 false。定位仍传 pluginId 和 locationId，不用功能 ID 替代。
+
+用 deviceforge.debug_inspect 查看 capabilities.application.function_index = {items, counts, excluded, merged}。items 只列当前插件的公开位置，不是全局目录。对比挂载前后的位置、计数、排除和合并信息；字段缺失不等于没有位置。安全定位仅限当前插件。从当前已选会话的 function_index.items 取公开位置的 locationId，确认后调用 deviceforge.debug_ui_action，参数如下：
+
+```json
+{"session_id":"当前已选会话ID","parameters":{"action":{"type":"navigate","locationId":"公开位置ID","confirmed":true}}}
+```
+
+核对定位结果和可选的 RevealResult.steps（只读字符串数组）。不要传其他插件的位置，也不要用点击或执行命令代替定位。
 
 ## 注册可搜索控件（SDK 0.4.2）
 

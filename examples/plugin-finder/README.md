@@ -1,10 +1,14 @@
 # 搜索插件入口
 
-在已安装工作区依赖、构建好 SDK 0.4.2 和 plugin-tools 的 SDK 仓库根目录运行：
+在已安装工作区依赖、构建好 SDK 0.4.3 和 plugin-tools 的 SDK 仓库根目录运行：
 
 ```powershell
 node examples/plugin-finder/build.ts
 ```
+
+src/controls.json 提供静态 featureIndex。检查搜索框 finder.query 的声明与 DOM 标注是否匹配，搜索结果列表应从自动索引排除。
+
+使用 TSX 的插件可在构建脚本中导入 `extractControls`（同目录 extract-controls.mjs，需要 TypeScript），将 `extractControls(公开视图源码字符串, viewId)` 的结果写成 JSON，像本例一样导入为 `featureIndex`。仅处理开发者确认所有使用者可见的视图，识别静态 data-df-control-id 与 data-df-title 或 aria-label，不执行源码。不要传入权限分支、私有数据或未审阅文件；发布前审核生成的 JSON。不会自动公开跨插件锚点。
 
 用示例 manifest.json 和 dist/browser 构建本地插件。只依赖公开类型，浏览器 apiVersion 仍为 2。
 

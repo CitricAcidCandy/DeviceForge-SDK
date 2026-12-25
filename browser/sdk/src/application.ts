@@ -47,6 +47,19 @@ export interface OverlayAccess {
 }
 
 export interface PluginLocation {
+  readonly source?: 'automatic' | 'static' | 'registered' | 'feature' | 'entry';
+  readonly functionId?: string;
+  readonly logicalId?: string;
+  readonly description?: string;
+  readonly viewId?: string;
+  readonly packageId?: string;
+  readonly providerPluginId?: string;
+  readonly targetPluginId?: string;
+  readonly priority?: number;
+  readonly mounted?: boolean;
+  readonly precise?: boolean;
+  readonly autoExpand?: boolean;
+  readonly confidence?: 'high' | 'medium' | 'low';
   readonly anchorId?: string;
   readonly feature?: {
     readonly source?: 'point' | 'operation' | 'declared';
@@ -85,6 +98,7 @@ export interface DirectoryPlugin {
   readonly locations: readonly PluginLocation[];
 }
 export interface PluginDirectoryAccess {
+  readonly featureIndex?: 1;
   readonly version: 1;
   list(): Promise<readonly DirectoryPlugin[]>;
   subscribe(listener: () => void): Dispose;
@@ -99,6 +113,7 @@ export interface RevealRequest {
   readonly signal?: AbortSignal;
 }
 export interface RevealResult {
+  readonly steps?: readonly string[];
   readonly feature?: PluginLocation['feature'];
   readonly targetType?: string;
   readonly path?: readonly string[];
@@ -116,8 +131,25 @@ export interface PresentationRequest {
   readonly entryId: string;
   readonly route?: string;
 }
+/** 静态位置元数据；id 对应 data-df-control-id，也可按同视图唯一标题与类型匹配。 */
+export interface StaticControl {
+  readonly id: string;
+  readonly title: string;
+  readonly type: string;
+  readonly viewId?: string;
+  readonly pageId?: string;
+  readonly description?: string;
+  readonly group?: string;
+  readonly keywords?: readonly string[];
+  readonly priority?: number;
+  readonly publicAnchor?: boolean;
+}
+
 /** Declare during activation, before lazy rendering. Never execute the control's action in present. */
 export interface ControlRegistration {
+  readonly description?: string;
+  readonly priority?: number;
+  readonly searchable?: boolean;
   readonly publicAnchor?: boolean;
   /** 仅 publicAnchor 为 true 时声明；point 必须指定精确版本，operation 仅匹配元数据。 */
   readonly sources?: readonly {
