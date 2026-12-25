@@ -1,6 +1,6 @@
 # DeviceForge 插件 SDK
 
-当前交付为 `@deviceforge/plugin-sdk@0.4.2` 的 [GitHub Release](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/tag/ui-sdk-v0.4.2) TGZ 包，公开上下文保持 SDK v2。本包尚未发布到 npm registry；不要把包名当作可在线下载的发行地址。
+当前交付为 `@deviceforge/plugin-sdk@0.4.2` 的本地 TGZ 包，公开上下文保持 SDK v2。本包尚未发布到 npm registry；不要把包名当作可在线下载的发行地址。
 
 取得实际交付的 `deviceforge-plugin-sdk-0.4.2.tgz` 后，在自己的独立插件工程执行：
 
