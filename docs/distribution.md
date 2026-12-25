@@ -4,11 +4,12 @@
 
 ## 浏览器插件推荐版本
 
-[UI SDK 0.4.2](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/tag/ui-sdk-v0.4.2)，浏览器 API v2。构建工具 0.1.1 和 CLI 仍从下方 v0.1.0 获取。
+[UI SDK 0.4.2](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/tag/ui-sdk-v0.4.2)，对应源码 [9cd7de0](https://github.com/CitricAcidCandy/DeviceForge-SDK/commit/9cd7de0be0779cacb62d0828e3bd1bbf77212bea)，浏览器 API v2。构建工具 0.1.1 和 CLI 仍从下方 v0.1.0 获取。
 
 | 附件 | 字节数 | SHA-256 |
 | --- | ---: | --- |
 | [浏览器 SDK TGZ](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/ui-sdk-v0.4.2/deviceforge-plugin-sdk-0.4.2.tgz) | 26,160 | aea68e41badad2102b107022e0c794a6f3d784bb54fd61852554d1993a5720c6 |
+| [开发包 ZIP，含指南 v11 和定位示例](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/ui-sdk-v0.4.2/DeviceForge-UI-SDK-0.4.2-v11.zip) | 393,764 | fbc259288b3e7f614bb1a4f3b294ec74179e0ff65ff8683ef9a4997e2810d4e2 |
 
 [发行清单](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/ui-sdk-v0.4.2/manifest.json) · [校验文件](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/ui-sdk-v0.4.2/SHA256SUMS.txt) · [发布规则](release-policy.md)。ZIP 中的指南固定为打包时的版本，在线 v10 已更新安装链接。
 
