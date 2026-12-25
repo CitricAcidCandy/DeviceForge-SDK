@@ -6,7 +6,7 @@
   "engines": { "node": ">=22.18.0" },
   "scripts": { "build": "node build.ts" },
   "devDependencies": {
-    "@deviceforge/plugin-sdk": "file:../../browser/sdk/dist/deviceforge-plugin-sdk-0.4.3.tgz",
+    "@deviceforge/plugin-sdk": "file:../../browser/sdk/dist/deviceforge-plugin-sdk-0.4.4.tgz",
     "@deviceforge/plugin-tools": "file:../../browser/tools"
   }
 }

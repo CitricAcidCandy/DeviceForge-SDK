@@ -1,4 +1,6 @@
-import { realpath, writeFile } from 'node:fs/promises';
+import { readFile, realpath, writeFile } from 'node:fs/promises';
+import { parseAst } from 'rolldown/parseAst';
+import { featureIndex, mergeIndexes, moduleControls } from './feature-index.mjs';
 import { fileURLToPath } from 'node:url';
 import { isBuiltin } from 'node:module';
 import { isAbsolute, join } from 'node:path';
@@ -76,6 +78,23 @@ ${input.theme}
 }
 
 async function compile(input: WorkerBuildInput): Promise<WorkerBuildResult> {
+  const transformed = new Map<string, ReturnType<typeof moduleControls>>();
+  const included = new Set<string>();
+  const semantics: Plugin = {
+    name: 'deviceforge-module-semantics', enforce: 'post',
+    // 此时 JSX 已转换，但尚未压缩、合并模块或重命名导入。
+    moduleParsed(info) {
+      const { id, code } = info;
+      if (!code || !isAbsolute(id) || !inside(input.root, id) || !/\.[cm]?[jt]sx?$/.test(id) ||
+          codePath(id).includes('/node_modules/') || code.length > 12_000_000 ||
+          !/(jsx-runtime|jsx-dev-runtime|createElement)/.test(code)) return;
+      transformed.set(id, moduleControls(parseAst(code, null, id)));
+    },
+    generateBundle(_, bundle) {
+      for (const chunk of Object.values(bundle)) if (chunk.type === 'chunk')
+        for (const id of Object.keys(chunk.modules)) if (transformed.has(id)) included.add(id);
+    },
+  };
   const outputs = {
     entryFileNames: 'index.js', chunkFileNames: 'chunks/[name]-[hash].js',
     assetFileNames: 'assets/[name]-[hash][extname]', format: 'es' as const,
@@ -84,7 +103,7 @@ async function compile(input: WorkerBuildInput): Promise<WorkerBuildResult> {
     root: input.root, configFile: false, envFile: false, mode: 'production',
     base: './', publicDir: false, logLevel: 'silent', clearScreen: false,
     cacheDir: join(input.stage, '.vite-cache'),
-    plugins: [tailwindEntry(input), boundaryPlugin(input), react(), tailwind({ optimize: { minify: false } })],
+    plugins: [tailwindEntry(input), boundaryPlugin(input), react(), tailwind({ optimize: { minify: false } }), semantics],
     css: { postcss: { plugins: [] } },
     resolve: { conditions: ['browser', 'module', 'import', 'production'], tsconfigPaths: false },
     build: {
@@ -110,7 +129,15 @@ async function compile(input: WorkerBuildInput): Promise<WorkerBuildResult> {
   const css = (await outputFiles(input.stage)).filter((file) => file.endsWith('.css'));
   await writeFile(join(input.stage, 'styles.js'), stylesModule(css), 'utf8');
   await writeFile(join(input.stage, 'styles.d.ts'), stylesDeclaration, 'utf8');
-  return { css, imports: await inspectOutput(input.stage) };
+  const imports = await inspectOutput(input.stage);
+  const modules = new Set(imports.map(item => item.file));
+  // 只解析摇树优化后的浏览器模块，worker、样式和其他未引用文件不参与索引。
+  const index = await featureIndex('index.js',
+    (file: string) => modules.has(file) ? readFile(join(input.stage, file)) : undefined,
+    (code: string, file: string) => parseAst(code, null, file));
+  const merged = mergeIndexes(index, ...[...included].sort().map(id => ({ version: 1, controls: transformed.get(id) })));
+  await writeFile(join(input.stage, 'feature-index.json'), JSON.stringify(merged) + '\n', { flag: 'wx' });
+  return { css, imports };
 }
 
 if (!process.send) throw new Error('插件构建进程需要调用方建立 IPC 通道');

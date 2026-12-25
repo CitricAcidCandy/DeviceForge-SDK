@@ -1,11 +1,11 @@
 # 浏览器插件独立构建工具
 
-`@deviceforge/plugin-tools@0.1.1` 提供 `buildBrowserPlugin()`，将一个独立插件工程编译成可在 DeviceForge 加载的 ESM、延迟模块和资源，并提供从单清单生成服务契约的 `generatePluginContracts()`。工具不依赖宿主源码，不执行工程的 Vite、PostCSS 配置，不修改插件源码，也不代替清单打包或注入插件身份。
+`@deviceforge/plugin-tools@0.1.2` 提供 `buildBrowserPlugin()`，将一个独立插件工程编译成可在 DeviceForge 加载的 ESM、延迟模块和资源，并提供从单清单生成服务契约的 `generatePluginContracts()`。工具不依赖宿主源码，不执行工程的 Vite、PostCSS 配置，不修改插件源码，也不代替清单打包或注入插件身份。
 
-当前只有本地 TGZ 发行渠道，未发布到 registry。分发时必须同时交付 `deviceforge-plugin-tools-0.1.1.tgz`，不能只提供包名或虚构下载地址。旧 `0.1.0` 归档保留为历史制品，不包含契约生成入口。安装时还需从自己的依赖渠道提供包内声明的 Vite、React 构建插件、Tailwind 和 Rolldown 依赖；本地验证复用已安装的真实工具链，没有重新联网安装。
+当前只有本地 TGZ 发行渠道，未发布到 registry。分发时必须同时交付 `deviceforge-plugin-tools-0.1.2.tgz`，不能只提供包名或虚构下载地址。旧 `0.1.0` 归档保留为历史制品，不包含契约生成入口。安装时还需从自己的依赖渠道提供包内声明的 Vite、React 构建插件、Tailwind 和 Rolldown 依赖；本地验证复用已安装的真实工具链，没有重新联网安装。
 
 ```powershell
-npm install --save-dev .\deviceforge-plugin-tools-0.1.1.tgz
+npm install --save-dev .\deviceforge-plugin-tools-0.1.2.tgz
 ```
 
 要求 Node.js 22.18 以上。实际使用的工具链固定为 Vite 8.3.3、`@vitejs/plugin-react` 6.1.2、Tailwind 与 `@tailwindcss/vite` 4.3.3、Rolldown 1.2.13。
@@ -108,6 +108,8 @@ async function activate(context) {
 主侧若增加激活包装入口，应保留原工厂、异步返回值与调用上下文，将额外入口列入最终分发闭包。工具输出的 `index.js` 和原构建报告不需要被修改。
 
 ## 输出、身份和原产物保护
+
+构建同时生成入口同级 `feature-index.json`（`{version:1,controls:[{type,title,keywords?,id?}]}`）。仅沿已构建入口的相对模块依赖解析静态界面语义，不执行源码；显式 ID 不授予跨插件访问权限。该文件纳入构建摘要，无须开发者修改业务源码。
 
 成功返回 `BrowserPluginBuildResult`，同时写入 `plugin-build.json`：
 

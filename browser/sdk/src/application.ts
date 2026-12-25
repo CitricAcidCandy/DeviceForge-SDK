@@ -98,6 +98,9 @@ export interface DirectoryPlugin {
   readonly locations: readonly PluginLocation[];
 }
 export interface PluginDirectoryAccess {
+  readonly persistentIndex?: 1;
+  /** 仅重建调用插件自己的索引。 */
+  rebuildIndex?(): Promise<boolean>;
   readonly featureIndex?: 1;
   readonly version: 1;
   list(): Promise<readonly DirectoryPlugin[]>;
@@ -120,6 +123,7 @@ export interface RevealResult {
   readonly mounted?: boolean;
   readonly highlightState?: 'disabled' | 'pending' | 'playing' | 'finished' | 'cancelled' | 'lost';
   readonly ok: boolean;
+  /** 无效功能链接返回 invalid_link。 */
   readonly code: string;
   readonly locationId?: string;
   readonly candidates?: readonly string[];
@@ -179,6 +183,14 @@ export interface ControlHandle {
   readonly dispose: Dispose;
 }
 export interface NavigationAccess {
+  readonly featureLinks?: 1;
+  /** 功能链接仅用于定位，不执行业务动作。 */
+  createLink?(target: { pluginId: string; locationId: string }): Promise<string | null>;
+  revealLink?(url: string, options?: {
+    highlight?: boolean;
+    animation?: HighlightAnimation;
+    signal?: AbortSignal;
+  }): Promise<RevealResult>;
   registerFeature?(input: {
     id: string;
     title: string;

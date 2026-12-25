@@ -23,23 +23,23 @@
 | --- | --- | --- |
 | apk-plugin-sdk | 0.1.0 | 包含Rust任务协议4公共类型 |
 | deviceforge-plugin-runtime | 0.1.0 | 合作取消、绝对期限及清理回执 |
-| @deviceforge/plugin-sdk | 0.4.3 | 浏览器 apiVersion 2；应用级快捷键、浮层、插件目录与定位。已有插件无需升级 |
-| @deviceforge/plugin-tools | 0.1.1 | Node.js 22.18以上 |
+| @deviceforge/plugin-sdk | 0.4.4 | 浏览器 apiVersion 2；应用级快捷键、浮层、插件目录与定位。已有插件无需升级 |
+| @deviceforge/plugin-tools | 0.1.2 | Node.js 22.18以上 |
 | @deviceforge/contracts | 0.1.1 | 公开HTTP类型快照 |
-| @deviceforge/cli | 0.1.0 | 配套平台包，包含plugin pack及格式2离线包支持 |
+| @deviceforge/cli | 0.1.27 | 配套平台包，包含plugin pack及格式2离线包支持 |
 
 浏览器SDK、Rust协议、CLI和离线包格式分别版本化，不能用其中一个版本号推断其他协议。
 
-指南 v12 提供自动功能索引、安全定位与 MCP 调试说明。配套 [Business Kit 0.2.1](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/tag/business-kit-v0.2.1)。
+指南 v14 支持持久化功能索引、开放 Shadow DOM、构建时提取、安全展开、功能链接与 MCP 覆盖诊断。配套 [Business Kit 0.2.1](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/tag/business-kit-v0.2.1)。
 
-浏览器插件可使用 [UI SDK 0.4.3](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/tag/ui-sdk-v0.4.3)，可下载[含示例及指南 v12 的开发包](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/ui-sdk-v0.4.3/DeviceForge-UI-SDK-0.4.3-v12.zip)。宿主请使用 [DeviceForge 0.1.26](https://github.com/CitricAcidCandy/DeviceForge/releases/tag/v0.1.26)。
+浏览器插件可使用 [UI SDK 0.4.4](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/tag/ui-sdk-v0.4.4)，可下载[含示例及指南 v14 的开发包](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/ui-sdk-v0.4.4/DeviceForge-UI-SDK-0.4.4-v14.zip)。宿主请使用 [DeviceForge 0.1.27](https://github.com/CitricAcidCandy/DeviceForge/releases/tag/v0.1.27)。
 
 源码仓库：[CitricAcidCandy/DeviceForge-SDK](https://github.com/CitricAcidCandy/DeviceForge-SDK)。[v0.1.0 发行](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/tag/v0.1.0)已有七份可下载附件，完整直链、大小、SHA-256及平台说明见[开发材料获取](docs/distribution.md)。尚未发布 npm／crates.io。
 
 正常插件工程直接安装固定发行 URL，无需先构建本 SDK 或将它放在宿主旁边：
 
 ```powershell
-npm install --save-dev https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/ui-sdk-v0.4.3/deviceforge-plugin-sdk-0.4.3.tgz https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/v0.1.0/deviceforge-plugin-tools-0.1.1.tgz
+npm install --save-dev https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/ui-sdk-v0.4.4/deviceforge-plugin-sdk-0.4.4.tgz https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/ui-sdk-v0.4.4/deviceforge-plugin-tools-0.1.2.tgz
 ```
 
 Rust 工程用公开 Git 地址及固定完整修订声明依赖，示例见[服务器 SDK 指南](docs/backend/sdk.md)。两种方式均需正常获取各自清单声明的第三方依赖，公开归档不含完整离线缓存。

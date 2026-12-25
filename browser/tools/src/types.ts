@@ -22,7 +22,7 @@ export interface PluginModuleImports {
 }
 export interface BrowserPluginBuildResult {
   readonly formatVersion: 1;
-  readonly tool: { readonly name: '@deviceforge/plugin-tools'; readonly version: '0.1.0' };
+  readonly tool: { readonly name: '@deviceforge/plugin-tools'; readonly version: '0.1.2' };
   readonly buildId: string;
   readonly root: string;
   readonly entry: string;

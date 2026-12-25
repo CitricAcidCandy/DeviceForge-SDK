@@ -46,9 +46,26 @@ test('当前十八篇来源生成完整且确定的十六篇快照，组合正�
   const second = await buildGuideSnapshot(repository);
   assert.deepEqual(first, second);
   assert.equal(first.format_version, 1);
-  assert.equal(first.guide_version, 12);
-  assert.equal(first.compatibility_version, 12);
+  assert.equal(first.guide_version, 14);
+  assert.equal(first.compatibility_version, 14);
   assert.equal(first.documents.length, 16);
+  const sdk = first.documents.find(doc => doc.target === 'frontend' && doc.topic === 'sdk').content;
+  for (const term of ['SDK 0.4.4，指南 14', 'deviceforge://feature/v1/<base64url>',
+    'navigation.featureLinks === 1', 'navigation.createLink', 'navigation.revealLink', 'invalid_link',
+    'plugins.persistentIndex === 1', 'plugins.rebuildIndex()', '只能重建调用插件自己的索引',
+    '没有静态证据时不虚构位置', '不扫描 closed',
+    '已启用的安装包', '同一标签页', 'sessionStorage', '插件不可变修订',
+    '静态公开候选和已验证的位置线索', '不持久化任意 DOM 文本或输入内容',
+    'IndexedDB', '无修订不缓存', '应用内的不透明格式', '不代表已注册操作系统协议',
+    '@deviceforge/plugin-tools@0.1.2', 'feature-index.json', 'data-df-control-id',
+    'capabilities.application.function_index', '"mode":"overview"', '"mode":"list"',
+    '"mode":"explain","locationId":', '非受控 Tabs', 'popover', 'details',
+    'capabilities.application.last_reveal', '"type":"navigate","locationId":"公开位置ID","confirmed":true',
+    "location.origin + location.pathname + '#' + link", '不要在 URL 中携带凭据', '未访问的动态控件若无静态证据，不保证收录',
+    '同一修订可跨刷新', '不是权限', 'mounted=false', 'precise=false',
+    'plugins.list()', 'plugins.subscribe', 'navigation.reveal', '重新校验']) {
+    assert.ok(sdk.includes(term), `功能索引指南缺少 ${term}`);
+  }
   assert.deepEqual(first.documents.map(({ target, topic }) => `${target}/${topic}`),
     ['frontend', 'backend'].flatMap((target) => GUIDE_TOPICS.map((topic) => `${target}/${topic}`)));
   assert.equal(first.content_sha256,

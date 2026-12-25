@@ -100,7 +100,7 @@ export async function buildBrowserPlugin(options: BrowserPluginBuildOptions): Pr
       .filter((id) => HOST_IMPORTS.some((value) => value === id)))].sort();
     const buildId = digest(JSON.stringify({ files, imports: built.imports }));
     const result: BrowserPluginBuildResult = {
-      formatVersion: 1, tool: { name: '@deviceforge/plugin-tools', version: '0.1.0' },
+      formatVersion: 1, tool: { name: '@deviceforge/plugin-tools', version: '0.1.2' },
       buildId, root: input.root, entry: input.entry, outputDir: input.outputDir,
       entryFile: 'index.js', stylesFile: 'styles.js', reportFile: 'plugin-build.json',
       css: built.css, hostImports, files, imports: built.imports,

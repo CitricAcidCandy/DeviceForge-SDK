@@ -1,75 +1,79 @@
 {
   "formatVersion": 1,
   "name": "@deviceforge/plugin-tools",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "distribution": "local_tgz_unpublished",
   "kind": "development_tool",
-  "archive": "deviceforge-plugin-tools-0.1.1.tgz",
-  "bytes": 22640,
-  "sha256": "7b0dcc49beab4c5f7f9f3526adae5ec4853dc005bb6730a39e78f4e17fff2b9f",
+  "archive": "deviceforge-plugin-tools-0.1.2.tgz",
+  "bytes": 28838,
+  "sha256": "cf35eb4173e7c9ddd4abe6368f359be89c403c4d422d0bc59bd48cd7d3cc2cee",
   "sources": [
     {
       "name": "build.ts",
-      "sha256": "053082c63d438b292a8cddb17cfbb6f37efb2565bf2c8098b57f974a577d4858"
+      "sha256": "3de19ba74839e0d5dec707ebaee7876d016a0376cdba58e672d3788f03120e19"
     },
     {
       "name": "commit.ts",
-      "sha256": "93aa61c41dd04fa3725466e0af3116576dc284735dc20ff66e89bffe5ab4a1d1"
+      "sha256": "79d1189d7cfede46bb642648452e3832dab00ff8e07e47a6078183e68e6aa730"
     },
     {
       "name": "contracts/index.ts",
-      "sha256": "9a357a4322c3cf682ae338e99d1980104969cf257305e4532969e85dd0ade8c1"
+      "sha256": "b6b202c290b55e3434d383f51ff64cb0e92bbc40e015f5a6338741f2c411ff95"
     },
     {
       "name": "contracts/json.ts",
-      "sha256": "7bf1832d73a5f15b3101888cc4392eecc1c1d9231a2ba367c8d46b34e1f6c45a"
+      "sha256": "37b6e613557f634f8bf6ec8a8d3621bd89ae54c69f66d0060ea7868127d67631"
     },
     {
       "name": "contracts/manifest.ts",
-      "sha256": "18d57db48c9e597e4d9e7b84ea3c5c96bdc40c604e7250dbe30a751a95c9adad"
+      "sha256": "0dfd9a0ca87547a835f7ef572e10e048c9822388ac7ad0f14c57959bb93b713d"
     },
     {
       "name": "contracts/schema.ts",
-      "sha256": "f5bd8ff69d6e51c721bd9dfcb350b08b39b32fa78749662bfb6d2d6cce7efbcc"
+      "sha256": "4d8afe59382c14804bc4ad0b437afde88c846a295dd1716b8a0150f03b8ecb60"
     },
     {
       "name": "contracts/source.ts",
-      "sha256": "c24cca948305d9c6e8ffe6f28c8017d7c17946104ba34504149b8c9625e66d3f"
+      "sha256": "9cc85e35b28b8bfe852582c46d5bec7a00f4f43c343dc46f01a08c20c015d050"
     },
     {
       "name": "contracts/types.ts",
-      "sha256": "053c4293ade68c6a87e48a98aeb91b9f08530fe85f84a8b2c4c9d505f41a628f"
+      "sha256": "d56cc670e9f91448590fbde97cd38e1ff7182d42a7ff196e693ec8c4ab27f4d7"
+    },
+    {
+      "name": "feature-index.mjs",
+      "sha256": "b6c142d95c47f3392e235cd0b09f7a80e7e8b9a3ad42df10e63bb4e6f2c47688"
     },
     {
       "name": "imports.ts",
-      "sha256": "dfa9b76a44350aaf310ad11ffd7fbd4795164c9c31a789be519e34ba765a9616"
+      "sha256": "c17ec921fc73d073e55045484d72e1a6aaec08e5d06c7231cb070e751c5044fa"
     },
     {
       "name": "index.ts",
-      "sha256": "6195bb0e55de4db120926131077d754890b69023178f81b8949b4422c65fbf08"
+      "sha256": "9375c8c174de3217ebb058101eb8c290feac2458b62c84375d462d1f1e18db0a"
     },
     {
       "name": "paths.ts",
-      "sha256": "6aceaaec2a255dd1c7426d47a8d54cb8c5dc692ba0a2e5ca2a5cdac43ca6fb4f"
+      "sha256": "8154ca026048fe66513c36516a5b0db06c78729fd3269b250d44da0971555f26"
     },
     {
       "name": "styles.ts",
-      "sha256": "9917c88e60d0225b93836c92bf9ed2af7e1c4659e1eb70c00fef6f7487ab0aaf"
+      "sha256": "85173414e2b1d9b6391f7cbd31edcf2564ff55a4027f798b23a1f9bd14c32e2c"
     },
     {
       "name": "types.ts",
-      "sha256": "e7f28522ef54c509602368ae38240dedb9c9853e493dcef7f7cdffa71eba9703"
+      "sha256": "7474a0887b52aa750e03509f4837d3d1ea530c3e82ccb89a9ee768f482b27987"
     },
     {
       "name": "worker.ts",
-      "sha256": "7da7751f90cc4fd4c00aecb89fbefefa524653a88b113f2ec33c27da04a99e7b"
+      "sha256": "6fc4c7f49aa8c3a0c892b7fd3ec9f2eb2d9ad6c11df4657a284d57699da64032"
     }
   ],
   "files": [
     {
       "name": "README.md",
-      "bytes": 11105,
-      "sha256": "23c3eb1eab953b964b05e8476164b9fc0b96df4ce3b814302c9eb6eb130f6b0d"
+      "bytes": 11566,
+      "sha256": "c9ee7e7d23f730577c06da14ab69c8ab45607c13b57994ede8669facc5522abc"
     },
     {
       "name": "lib/build.d.ts",
@@ -79,7 +83,7 @@
     {
       "name": "lib/build.js",
       "bytes": 6778,
-      "sha256": "9bffa8a86f06115bfd629f64a98ae3c4fd6f8cca761ee95183cb9595a0399007"
+      "sha256": "477bb5c0cd17ee3bd719934c1d38695d71381cdc1b0623651b4d6fa4958417c3"
     },
     {
       "name": "lib/commit.d.ts",
@@ -152,6 +156,16 @@
       "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
     },
     {
+      "name": "lib/feature-index.d.mts",
+      "bytes": 270,
+      "sha256": "5ba166004951bd219e6292f532ff30a9c146aa25a951261ff33a017871eb62e9"
+    },
+    {
+      "name": "lib/feature-index.mjs",
+      "bytes": 16036,
+      "sha256": "a036226871f1779c020b7aa5f5ed16aea62efdc61f0f4add5982b85f43e2cf3f"
+    },
+    {
       "name": "lib/imports.d.ts",
       "bytes": 236,
       "sha256": "800a7398d16c080e089746277cdc58bf27b7638fe99363c524428e31055ca93a"
@@ -188,13 +202,13 @@
     },
     {
       "name": "lib/styles.js",
-      "bytes": 1486,
-      "sha256": "8dbcaf4e40580f118a7f1c0a1bef2c9e644c5ad67fd2bc2bd6335c655fd092db"
+      "bytes": 1520,
+      "sha256": "55d3db48bfb9c3e9b292f0c6129b7031d34f99d6e3bafc31d21afe820de40f0c"
     },
     {
       "name": "lib/types.d.ts",
       "bytes": 2085,
-      "sha256": "5f24f43cddd4ef7173c03ab812da20bc17bd78511fcb2581a0d0c81d2a0eea61"
+      "sha256": "296ae4ff7dcadfb58788cb35da11e93461bf6bc145cfa69e12f7abb0b9704fa4"
     },
     {
       "name": "lib/types.js",
@@ -208,13 +222,13 @@
     },
     {
       "name": "lib/worker.js",
-      "bytes": 6785,
-      "sha256": "3ede81c5f73d19978b93d4afb6bbe8dd6d4ecd57d233802ccadd198af875f992"
+      "bytes": 8531,
+      "sha256": "b129fa60e1d4ff8db48b8fdac45d14cb33886ba89fb58227778dd70bf656c1e6"
     },
     {
       "name": "package.json",
-      "bytes": 648,
-      "sha256": "8affa635694b04bfbbd7b8c3644a61b498ce812566dcba41d55430d797b2ba46"
+      "bytes": 673,
+      "sha256": "dee4e35962b03d2b70c7604e16b1ae4b619b2fb432026c42df63fff2f7a87a3d"
     }
   ]
 }

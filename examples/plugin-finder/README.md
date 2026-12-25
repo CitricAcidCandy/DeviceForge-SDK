@@ -1,6 +1,6 @@
 # 搜索插件入口
 
-在已安装工作区依赖、构建好 SDK 0.4.3 和 plugin-tools 的 SDK 仓库根目录运行：
+在已安装工作区依赖、构建好 SDK 0.4.4 和 plugin-tools 的 SDK 仓库根目录运行：
 
 ```powershell
 node examples/plugin-finder/build.ts

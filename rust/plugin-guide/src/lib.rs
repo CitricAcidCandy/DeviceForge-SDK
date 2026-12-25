@@ -1,7 +1,7 @@
 //! 公开插件开发知识的编译期正文；不读取运行时路径、环境变量或网络。
 
 /// 知识版本独立于浏览器SDK、任务协议和离线包格式。
-pub const GUIDE_VERSION: u32 = 12;
+pub const GUIDE_VERSION: u32 = 14;
 
 /// 浏览器插件的八个公开主题。
 pub mod frontend {
@@ -45,13 +45,34 @@ mod tests {
 
     #[test]
     fn control_navigation_and_diagnostics_are_documented() {
-        assert_eq!(super::GUIDE_VERSION, 12);
+        assert_eq!(super::GUIDE_VERSION, 14);
         for content in [frontend::SDK, frontend::PLUGIN_FINDER] {
             for term in [
                 "featureIndex",
                 "data-df-search",
                 "data-df-control-id",
                 "function_index",
+                "非受控 Tabs",
+                "popover",
+                r#""mode":"overview""#,
+                r#""mode":"list""#,
+                r#""mode":"explain","locationId":"#,
+                "featureLinks",
+                "createLink",
+                "revealLink",
+                "invalid_link",
+                "persistentIndex",
+                "rebuildIndex()",
+                "Shadow DOM",
+                "不扫描 closed",
+                "不执行插件代码",
+                "feature-index.json",
+                "IndexedDB",
+                "无修订不缓存",
+                "sessionStorage",
+                "插件不可变修订",
+                "跨刷新",
+                "重新校验",
                 "registerControl",
                 "bindControl",
                 "parentLocationId",
@@ -72,6 +93,7 @@ mod tests {
                 "deviceforge.execute",
                 r#""result":{"detail":"full"}"#,
                 "last_reveal",
+                r#""type":"navigate","locationId":"公开位置ID","confirmed":true"#,
                 "feature_links",
                 "anchors",
                 "anchor_not_found",

@@ -309,13 +309,38 @@ export default function createPlugin({ id, version, apiVersion }: Identity): Web
 
 ### 功能索引诊断
 
-用 deviceforge.debug_inspect 查看 capabilities.application.function_index = {items, counts, excluded, merged}。items 只列当前插件的公开位置，不是全局目录。对比挂载前后的位置、计数、排除和合并信息；字段缺失不等于没有位置。安全定位仅限当前插件。从当前已选会话的 function_index.items 取公开位置的 locationId，确认后调用 deviceforge.debug_ui_action，参数如下：
+- 正常启用后先不打开视图，对照静态 ESM、字面量 `import('./lazy.js')` 和动态拼接路径。只核对有静态证据的公开候选，不将其当作已挂载节点。
+- 搜索插件名和安全别名，确认同一插件的多个匹配位置都能显示，未挂载项不丢失。挂载后检查订阅更新，同一 `logicalId` 不重复。
+- 挂载时用两层开放的 Shadow DOM 和 closed 根对照，检查自动扫描能发现嵌套开放根内的控件，不采集封闭根内部。
+- 检查浏览器入口 JS 同级的 `feature-index.json`：版本为 1，未标注 `data-df-control-id` 的控件不能用普通 DOM ID 补齐。
+- 对已启用的安装包，分别检查 IndexedDB 正常和不可用时的缓存行为。后者降级到同一标签页的 `sessionStorage`。两者都只缓存该插件不可变修订下的静态公开候选和已验证的位置线索，不含任意 DOM 文本或输入内容。禁用安装包、切换修订或使用无修订的旧包后刷新，确认不复用旧缓存；无修订时也不写入缓存。未访问且无静态证据的动态控件不要求出现。若命中未挂载的缓存位置，核对 `mounted=false` 和 `precise=false`。再改变目标可用性或权限，确认定位重新校验，不能凭旧记录绕过限制。
+
+宿主支持自动展开原生 `details`、显示 `popover`，以及切换平台可安全呈现的非受控 Tabs。受控 Tabs 和其他自定义容器由插件负责：用 `registerControl` 的 `present` 展开控件所在区域，用 `parentLocationId` 指明父位置，入口容器通过 `registerPresenter` 呈现。只展开或切页，不代点业务按钮。
+
+只读调用 `deviceforge.debug_inspect`，从 `capabilities.application.function_index` 读取当前插件的索引，不是全局目录。以下是三次独立调用的参数：
+
+- 概览：`{"session_id":"当前已选会话ID","parameters":{"function_index":{"mode":"overview"}}}`。对比挂载前后的计数、排除与合并情况。
+- 列表：`{"session_id":"当前已选会话ID","parameters":{"function_index":{"mode":"list","query":"代理","offset":0,"limit":20}}}`。`query`、`offset`、`limit` 均可省略，`limit` 范围为 1～50。
+- 解释：`{"session_id":"当前已选会话ID","parameters":{"function_index":{"mode":"explain","locationId":"公开位置ID"}}}`。必填 `locationId`，取自列表的 `items`。字段缺失不等于没有位置。
+
+以上查询不触发定位。安全定位仅限当前插件，确认公开位置后调用 deviceforge.debug_ui_action。使用驼峰字段 `parameters.action.locationId`，并设置 `confirmed: true`：
 
 ```json
 {"session_id":"当前已选会话ID","parameters":{"action":{"type":"navigate","locationId":"公开位置ID","confirmed":true}}}
 ```
 
-核对定位结果和可选的 RevealResult.steps（只读字符串数组）。不要传其他插件的位置，也不要用点击或执行命令代替定位。
+再次调用 deviceforge.debug_inspect，核对 capabilities.application.last_reveal 和可选的 RevealResult.steps（只读字符串数组）。不要传其他插件的位置，也不要用点击或执行命令代替定位。
+
+**重建索引是写操作**，仅重建当前会话的浏览器插件索引。确认后调用 `deviceforge.debug_ui_action`，不能作为搜索查询调用；搜索请用只读的 `deviceforge.debug_inspect`（`mode: "list"`）。
+
+```json
+{"session_id":"当前会话","parameters":{"action":{"type":"rebuild_index","confirmed":true}}}
+```
+
+### 功能链接与索引重建验收
+
+- 从公开位置创建非空链接，分别用导航 API 和带 `#deviceforge://feature/v1/...` 的普通宿主 URL 打开。确认应用自动定位，URL 不含凭据。核对位置与高亮，确认未点击控件、提交表单或执行命令。传入无效链接应返回 `invalid_link`；改变权限后重新定位，不能凭链接绕过校验。
+- 分别检查 `featureLinks` 和 `persistentIndex` 缺失时的兼容路径。调用插件 A 的 `rebuildIndex()`，核对返回值及目录变化，确认没有重建插件 B 的索引。
 
 ### 跨插件定位诊断
 

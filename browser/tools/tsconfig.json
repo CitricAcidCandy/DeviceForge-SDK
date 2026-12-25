@@ -12,8 +12,9 @@
     "isolatedModules": true,
     "skipLibCheck": true,
     "declaration": true,
+    "allowJs": true,
     "rootDir": "src",
     "outDir": "lib"
   },
-  "include": ["src/**/*.ts"]
+  "include": ["src/**/*.ts", "src/feature-index.mjs"]
 }
