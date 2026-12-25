@@ -14,6 +14,12 @@ pub mod resources;
 pub mod services;
 pub mod session;
 pub mod session_access;
+pub mod shared_configs;
+pub use shared_configs::{
+    SHARED_CONFIGS_ENV, SharedConfigBundle, SharedConfigEntry, SharedConfigError,
+    load_shared_config, load_shared_config_value, load_shared_configs, load_shared_configs_from,
+    shared_configs_path,
+};
 pub use configuration::{ConfigurationApplyPolicy, ConfigurationDefinition, managed_config_path};
 pub use context::{CONTEXT_PROTOCOL_VERSION, ReadyCommand, ReadyFrame, StartCommand, StartFrame};
 pub use execution::ExecutionBudget;

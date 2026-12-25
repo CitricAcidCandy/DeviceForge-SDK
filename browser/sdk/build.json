@@ -1,16 +1,16 @@
 {
   "name": "@deviceforge/plugin-sdk",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "frontend_sdk_version": 2,
   "distribution": "local_tgz_unpublished",
   "sources": [
     {
       "name": "api-errors.ts",
-      "sha256": "24e502ad8587040c047c546abec8d1e84aed4776d1cf938f80e2d3e29c0ac63d"
+      "sha256": "356bedb81ffb7b06228abe38a368eb681379703f490bd85982cd5ce30682fd3b"
     },
     {
       "name": "application.ts",
-      "sha256": "32b0fe6e608515ea14be7532550cd2086dc39d6f8ae6b80c8e0eebf79bf547bf"
+      "sha256": "89e3ee7338463d88d68e26208f1f1d47632e345c994296459e8464be5fbbf02e"
     },
     {
       "name": "artifacts.ts",
@@ -22,7 +22,7 @@
     },
     {
       "name": "cleanup.ts",
-      "sha256": "656d09e4f1be7cf2670c1d816be5fd4d40e1226d84c1d801dcaab2aa8d07bbf6"
+      "sha256": "7335dbc92c9159abcc724ebd1999ac8e80faaffad93b54e1535a54cdf7c7ee86"
     },
     {
       "name": "configuration.ts",
@@ -30,7 +30,7 @@
     },
     {
       "name": "data-sources.ts",
-      "sha256": "0e9142caf9b2753f580a725a811a6de165b75bbf5ba518a02292c5793859618c"
+      "sha256": "6f9fb4897b53354881f11fd4a0db2ae203152627bf6482bb1e634da155cefaac"
     },
     {
       "name": "debug.ts",
@@ -42,11 +42,11 @@
     },
     {
       "name": "index.ts",
-      "sha256": "459b6e7a6f3a2a9f0f7162723f07336e40c10f1d2d3914b49886e043947c7bc4"
+      "sha256": "482f8fafaa973b41543552886ad23419f385702a47916003457d33fa2f5386b7"
     },
     {
       "name": "job-errors.ts",
-      "sha256": "92235d648f09d86a1f70f6466f2ab710a31c5327787172413b8047889bac548e"
+      "sha256": "96db1c195d25e5d942c717df14d01f264158cedd0094a30a4301ce6882f7b6d1"
     },
     {
       "name": "json.ts",
@@ -58,11 +58,15 @@
     },
     {
       "name": "points.ts",
-      "sha256": "d28366264331b26455aeb52e33fc3f5f8feb123f9da6946aa7681075ebc23840"
+      "sha256": "5c28cb57c054755110bac771004b98717cb4d296159279b82d2c7023651ac124"
     },
     {
       "name": "services.ts",
       "sha256": "74d4cdf78cf2de94ae63cebd0f6ed7121c0af9a79a6b4fa7e492ee5e9fe92e32"
+    },
+    {
+      "name": "shared-configs.ts",
+      "sha256": "5a84b40369b758a45123a52e61d505eefff81dfe2ef46268324b83f52c21e1f0"
     },
     {
       "name": "slots.ts",
@@ -74,7 +78,7 @@
     },
     {
       "name": "task-history.ts",
-      "sha256": "512143170886011c220107b74613ebb0d5a5840055309014fdf1b8451be6dc37"
+      "sha256": "0dae351d2de2000b00da4ab14924ad670b1e4570d412d86ae77e1587e57aba49"
     },
     {
       "name": "themes.ts",
@@ -82,15 +86,15 @@
     },
     {
       "name": "transport.ts",
-      "sha256": "f8c94660a78833216757b6b46d82b0c833f38a1f4887c2fdd57ffdcae86a6adc"
+      "sha256": "45db02902f87707f2d34ee11fbce576069cf39d34e1cdab298abd24139f03747"
     },
     {
       "name": "ui.ts",
-      "sha256": "30f14470c36203507c960a92a72bdfb6cd80b4ffa4532bae8489e4109a4fa013"
+      "sha256": "8cd2b24c03f676809728e69ce1709280f0bf5919ccfb29f3b947d6c6a3ad16a2"
     },
     {
       "name": "workspace.ts",
-      "sha256": "31b011575584b9ea9ce3f03ec4e41f66b27bfd04c4ef17dd1ccfb0fc7340757e"
+      "sha256": "65f97f3e0bba3f7628b3bcd93fc7a95175d481aef14a7483f231295d82c09229"
     }
   ],
   "files": [
@@ -121,8 +125,8 @@
     },
     {
       "name": "lib/application.d.ts",
-      "size": 5145,
-      "sha256": "2e3a13d65cb5dfa09a00f46cee882afabd46639e73897868aa537d17831355b3"
+      "size": 6515,
+      "sha256": "a798dbea9e18ad88fc360648a45f4a5d97748622f534d17d11d2ffb34f779641"
     },
     {
       "name": "lib/artifacts.js",
@@ -295,14 +299,24 @@
       "sha256": "97a4148feba4dfdd8903fe6802dd2190a8678baf5b68772d69c71a6d896d11d1"
     },
     {
+      "name": "lib/shared-configs.js",
+      "size": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "name": "lib/shared-configs.d.ts",
+      "size": 7123,
+      "sha256": "c85a405a342215abccae185d120def9fd3ed832bd0f5334da1d342ec7c4207c1"
+    },
+    {
       "name": "lib/index.js",
       "size": 298,
       "sha256": "8ffd9660de844c7f02c5d3f579408a16c79cd20557004d335998d96c37d2c385"
     },
     {
       "name": "lib/index.d.ts",
-      "size": 9056,
-      "sha256": "2493d137fc93ed922c9899870ce434f52cf1a913226726e8a0d0d3e1e6cba38c"
+      "size": 9587,
+      "sha256": "3267daf481eee859b869e384b438120db0bcfd0c9a2534962fd9ff38f829b1ee"
     },
     {
       "name": "lib/json.js",
@@ -316,13 +330,13 @@
     },
     {
       "name": "package.json",
-      "size": 2780,
-      "sha256": "b73ea42078a719280bcc34c8b1c6b8dabc28ced9f7e1c014f5fb06cfb5283dab"
+      "size": 2894,
+      "sha256": "582656cf351c0962fb36a2c69a30822165bed437537b0247295ac16b41f1869a"
     },
     {
       "name": "README.md",
-      "size": 5200,
-      "sha256": "c84086924f667ac7d9851180a6e630fb3d6fd0525e889f9e631a34a9d118be52"
+      "size": 5382,
+      "sha256": "f21ea64367903465309d74bd0f53db3e210c6719fc8b1010f5df5e14c8606076"
     }
   ]
 }

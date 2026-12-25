@@ -25,6 +25,12 @@ export type * from './artifacts.ts';
 export type * from './task-history.ts';
 export type * from './themes.ts';
 export type * from './configuration.ts';
+export type {
+  ConfigSubscription, SharedConfigAccess, SharedConfigEditor, SharedConfigSnapshot,
+  SharedConfigSyncStatus, SharedConfigDiagnostic, SharedConfigCatalogEntry, SharedConfigCatalogResult,
+  SharedConfigVersionContent, SharedConfigPublishInput, SharedConfigConflictDetail, SharedConfigErrorCode,
+} from './shared-configs.ts';
+import type { ConfigSubscription, SharedConfigAccess } from './shared-configs.ts';
 export type * from './debug.ts';
 export type * from './points.ts';
 export type * from './canvas-tools.ts';
@@ -63,6 +69,7 @@ export interface HostContext {
   readonly taskHistory?: TaskHistoryAccess;
   readonly themes?: ThemeAccess;
   readonly configuration?: ConfigurationAccess;
+  readonly sharedConfigs?: SharedConfigAccess;
   readonly services?: ServiceAccess;
   readonly debug?: DebugAccess;
   /** 可选的工作区组合能力；旧 SDK v2 宿主可以不提供。 */
@@ -83,6 +90,7 @@ export interface WebPlugin {
   readonly apiVersion: 2;
   readonly panels: readonly PanelContribution[];
   readonly configuration?: ConfigurationDefinition;
+  readonly config_subscriptions?: readonly ConfigSubscription[];
   readonly activate?: (context: HostContext) => Promise<void>;
   readonly deactivate?: Dispose;
   readonly contributions?: PluginContributions;

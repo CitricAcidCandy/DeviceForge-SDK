@@ -2,6 +2,73 @@
 
 本主题面向独立插件工程，不要求克隆宿主或读取宿主实现。以下能力均为 SDK v2 的可选扩展；目标宿主没有相应入口时，显示明确的能力缺失原因，不改用宿主私有模块。
 
+## 为自己的插件设计扩展接口
+
+平台鼓励每个插件作者同时考虑两件事，自己能复用哪些已有能力，其他作者能在自己的功能上增加什么。优先开放有实际使用场景、能独立说明和验证的部分。保留可独立运行的默认实现。
+
+| 其他作者想做什么 | 提供方如何接入 | 原插件继续负责什么 |
+| --- | --- | --- |
+| 补充名称、徽标、分组或筛选条件 | 用 `extensions.points.define` 约定数据结构，订阅变化并在列表模型中消费 | 原始标识、图标、排序规则、无贡献时的显示 |
+| 添加按钮、菜单或自定义页签 | 在支持 `surface.owner@1` 的宿主上用 `surfaces.define` 定义位置，在自己的视图中调用 `present`。页签等布局还要检查 `surface.layouts@1` | 挂载位置、可用上下文、空间约束和卸载 |
+| 复用查询、解析或批量转换 | 提供带精确版本和输入输出约定的服务，允许调用方按目录发现 | 校验、授权、取消、错误处理和资源释放 |
+
+### 给自有应用列表增加别名的示例
+
+以下 `demo_list.labels@1` 由示例插件 `demo_list` 自己定义，仅用于演示。接入现有应用抽屉前，请先从运行时目录确认它实际开放的位置。插件作者可将名称、分组和行内操作分别开放，让扩展只接管它需要的部分。
+
+提供方在激活时定义一次扩展点。下面的 `render` 代表列表自己的状态更新函数。每次贡献变化都重建索引，列表按 `labels.get(app.identifier) ?? app.label` 取显示名。启动、卸载和权限检查仍使用原始 `app.identifier`，图标仍由原列表绘制。
+
+```typescript
+import type { PointAccess } from '@deviceforge/plugin-sdk';
+
+const labelsRef = { id: 'demo_list.labels', version: '1' };
+function provideLabels(points: PointAccess, render: (labels: ReadonlyMap<string, string>) => void) {
+  const undefine = points.define({
+    ...labelsRef, title: '应用别名', modes: ['append'],
+    inputSchema: {
+      type: 'object', additionalProperties: false, required: ['identifier', 'label'],
+      properties: {
+        identifier: { type: 'string', minLength: 1, maxLength: 255 },
+        label: { type: 'string', minLength: 1, maxLength: 80 },
+      },
+    },
+  });
+  const refresh = () => {
+    const labels = new Map<string, string>();
+    for (const { state, data } of points.list(labelsRef)) {
+      if (state !== 'active' || !data || typeof data !== 'object' || Array.isArray(data)) continue;
+      const { identifier, label } = data;
+      if (typeof identifier === 'string' && typeof label === 'string' && label.trim() && !labels.has(identifier)) {
+        labels.set(identifier, label.trim());
+      }
+    }
+    render(labels);
+  };
+  const unsubscribe = points.subscribe(refresh);
+  refresh();
+  return async () => { await unsubscribe(); await undefine(); };
+}
+```
+
+提供方检查 `context.extensions?.points` 后，用 `context.onDispose` 登记 `provideLabels` 返回的清理函数。没有该能力时直接显示设备原名。同一包名有多个追加贡献时，此例按目录顺序取首个有效名称，撤销后重新计算。需要让用户指定唯一接管者时，改用下文的 `replace` 和显式选择规则。
+
+另一个插件 `demo_channel` 只需在自己的激活函数里登记以下数据。两端可独立发布，无需互相导入源码。
+
+```typescript
+const points = context.extensions?.points;
+if (points) {
+  const handle = points.contribute({
+    id: 'demo_channel.store', point: { id: 'demo_list.labels', version: '1' },
+    mode: 'append', order: 10, data: { identifier: 'org.example.game', label: '示例游戏 · 商店版' },
+  });
+  context.onDispose(() => handle.dispose());
+}
+```
+
+### 随插件公开接入说明
+
+在插件文档中写清扩展点或服务的 ID、精确版本、出现位置、输入输出及最小调用示例。说明多方同时贡献时的顺序与冲突处理、缺失与撤销时的回退、出错时如何诊断。只传当前功能需要的上下文，展示扩展不授予设备写权限。破坏兼容性的变更使用新契约版本并注明迁移办法。用 `frontend/validation` 的双插件流程复验实际结果。
+
 ## 组合能力由插件使用
 
 组合能力是供插件在激活、目标出现和依赖恢复时自动贡献界面，不是要求最终用户搭建工作台。普通产品界面不以“添加功能”、编辑布局或拖拽作为功能启用前提；页面与功能的正常业务操作仍由各插件提供。
@@ -46,10 +113,10 @@ ui.updatePage('sample.page', { operations: ['sample.read', 'sample.write'] });
 
 ## 取得 SDK
 
-`@deviceforge/plugin-sdk@0.4.1` 已公开发行，直接获取 [deviceforge-plugin-sdk-0.4.1.tgz](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/ui-sdk-v0.4.1/deviceforge-plugin-sdk-0.4.1.tgz)：24,249 字节，SHA-256 为 `25d2565b60984de5e6522b49f620dc44f70747a404ca938238f21f25ff307afe`。尚未发布 npm registry；在自己的工程安装固定 HTTPS URL：
+`@deviceforge/plugin-sdk@0.4.2` 已公开发行，直接获取 [deviceforge-plugin-sdk-0.4.2.tgz](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/ui-sdk-v0.4.2/deviceforge-plugin-sdk-0.4.2.tgz)：26,160 字节，SHA-256 为 `aea68e41badad2102b107022e0c794a6f3d784bb54fd61852554d1993a5720c6`。尚未发布 npm registry；在自己的工程安装固定 HTTPS URL：
 
 ```powershell
-npm install --save-dev https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/ui-sdk-v0.4.1/deviceforge-plugin-sdk-0.4.1.tgz
+npm install --save-dev https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/ui-sdk-v0.4.2/deviceforge-plugin-sdk-0.4.2.tgz
 ```
 
 包内已包含 ESM、类型声明及 `/json`、`/models`、`/slots` 子入口，不需要宿主生成器、同级 SDK 检出或源码路径别名。将固定 URL 和锁文件提交到自己的工程，正常安装即取得同一发行物。UI 完整类型所需的 React、Radix 和 clsx 配套依赖在包的 `peerDependencies` 中列出，离线开发需另备依赖缓存。构建工具、Rust 运行库和 CLI 的实际下载与配套要求继续查询 `packaging`；SDK 和工具的唯一维护源是独立 [DeviceForge-SDK 仓库](https://github.com/CitricAcidCandy/DeviceForge-SDK)。
@@ -236,9 +303,9 @@ export function trackOwnedRemote(
 
 ## 宿主管理的扩展面、浮窗与偏好
 
-本节布局类型随公开发行的 `@deviceforge/plugin-sdk@0.4.1` 提供。取得归档后运行 `npm install --save-dev ./deviceforge-plugin-sdk-0.4.1.tgz`。旧版 0.1.0 包没有这些新声明。浏览器 `apiVersion` 仍为 2。
+本节布局类型随公开发行的 `@deviceforge/plugin-sdk@0.4.2` 提供。取得归档后运行 `npm install --save-dev ./deviceforge-plugin-sdk-0.4.2.tgz`。旧版 0.1.0 包没有这些新声明。浏览器 `apiVersion` 仍为 2。
 
-SDK v2 的可选 `context.extensions.surfaces` 补充现有 `points`，不替换它。`points` 仍只表达可序列化数据和精确版本；需要宿主绘制入口、操作外框或执行同键替代时使用扩展面。先判断入口存在并读取 `features`，不要仅因类型包包含某个字段就假定当前宿主支持：
+SDK v2 的可选 `context.extensions.surfaces` 补充现有 `points`。`points` 的目录只含可序列化信息，本地 `payload` 由扩展点所有者按约定消费。需要宿主绘制入口、操作外框或执行同键替代时使用扩展面。先判断入口存在并读取 `features`，再决定使用哪些功能。
 
 ```typescript
 const surfaces = context.extensions?.surfaces;

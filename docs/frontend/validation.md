@@ -1,5 +1,11 @@
 # 浏览器插件调试、验证与交付
 
+## 更新后验证已打开的页面
+
+保留一个更新前打开的标签页，再用新标签页验证同一条操作路径。通过 CLI 或其他页面更新插件后，旧页面可能仍在使用原修订。若多个接口同时返回 HTTP 409，先检查响应正文。只有出现“浏览器插件发布已切换，请同步插件后重试”时，才按插件修订冲突排查。
+
+请用户保存工作、同步插件或刷新旧页面，再确认插件入口可用、设备选择保持有效。不要替旧代码伪造新修订，也不要自动重放写操作。对于可选的列表扩展，还要核对真实任务结果能否显示，扩展缺失或失败时应保留原列表和当前选择。
+
 ## 开发者先登记可调用能力
 
 调试器不会自动把普通函数变成“调试动作”。浏览器的可调用入口来自插件 `contributions` 或 `context.extensions.register()` 登记的 `commands/services`，不是 `context.debug` 的语义信息。六类贡献 `components/modules/commands/services/beforeTaskSubmit/themes` 共用 ID 唯一性检查：同一命令和服务也必须使用不同 ID，且均以最终浏览器组件 ID 加句点开头。具体格式与安装前声明查询 `manifest` 主题。
@@ -67,9 +73,21 @@ export default function createPlugin({ id, version, apiVersion }: Identity): Web
 
 ## Agent发现与调用的最小流程
 
-先通过部署者提供的公开 `/api/v2/debugger/capabilities` 核对当前调试能力，并以 MCP `tools/list` 核对工具名称、输入 Schema 和分页后的完整目录。工具存在不代表所选目标支持它；指南或 SDK 包更新也不代表当前运行宿主已升级。
+先通过部署者提供的公开 `/api/v2/debugger/capabilities` 核对当前调试能力，并核对工具名称和输入 Schema。工具存在不代表所选目标支持它；指南或 SDK 包更新也不代表当前运行宿主已升级。
 
-以下 JSON 是逐条调用 MCP `tools/call` 时使用的 `params`，不是一次批量执行。占位符必须替换为前一步真实返回值，不猜会话 ID、浏览器实例或代次；目录中的 `generation` 按字符串原样使用。先发现目标：
+默认 Index 模式（/mcp）：tools/list 仅列 deviceforge.search 和 deviceforge.execute。用 search 查工具，已知 ID 直接调用 deviceforge.execute。需要完整回执时在外层设置 result.detail=full，例如：
+
+```json
+{"id":"deviceforge.debug_targets","arguments":{"scope":"browser","detail":"full"},"result":{"detail":"full"}}
+```
+
+```json
+{"id":"deviceforge.debug_inspect","arguments":{"session_id":"<实际会话ID>","parameters":{}},"result":{"detail":"full"}}
+```
+
+以上两个示例分别调用，先选目标并用 deviceforge.debug_session 打开会话再 inspect。内层 detail 控制目标目录明细，不替代外层结果预算。读取 structuredContent，有 next 时按原值续读。仅 /mcp?mode=full 直接调用原工具名。
+
+以下 JSON 为 Full 模式示例；Index 模式把 name 改为 id，保留 arguments，按需添加 result 后交给 deviceforge.execute。下列内容是逐条调用 MCP `tools/call` 时使用的 `params`，不是一次批量执行。占位符必须替换为前一步真实返回值，不猜会话 ID、浏览器实例或代次；目录中的 `generation` 按字符串原样使用。先发现目标：
 
 ```json
 {"name":"deviceforge.debug_targets","arguments":{}}
@@ -219,6 +237,20 @@ export default function createPlugin({ id, version, apiVersion }: Identity): Web
 
 如提供主题、组件 replace 或提交钩子，要分别检查显式选择和撤销、默认内容恢复、真实提交参数变换及抛错中止；只登记成功不证明宿主已经消费。不要用任意真实写操作充当无害测试，应选择授权的设备、输入和结果校验方式。
 
+## 用第二个插件验证扩展接口
+
+对公开扩展点的插件，建议准备一个只依赖公开说明的最小贡献插件。用 `frontend/sdk` 的 `demo_list.labels@1` 为例，依次检查以下场景。
+
+| 场景 | 通过信号 |
+| --- | --- |
+| 只启用列表插件 | 列表能独立加载，名称、图标和操作保持默认行为 |
+| 先登记贡献，再启用列表插件 | 贡献从 `waiting` 变为 `active`，目标行显示别名，其他行保持原样 |
+| 变更名称或增加第二个贡献者 | 无需重开页面即可看到更新，冲突按约定顺序处理，图标不变。用模拟调用核对操作仍指向原始包名 |
+| 传入错误版本或不符合 Schema 的数据 | 目录可诊断 `version_mismatch` 或 `invalid`，有效贡献和默认界面仍然可用 |
+| 停用、重新启用或换代 | 撤销后显示下一个有效名称或原名，恢复后只显示一次，旧监听和晚到结果不再生效 |
+
+分别记录目录状态和界面实际结果。只有目录记录时，还需要检查所有者是否消费了贡献、订阅了变化并清理旧挂载。
+
 ## 可选能力专项
 
 设备插件要检查精确能力版本、读写准入、断线/提供者移除、刷新换代和设备选择切换。离散调用通过不等于常驻连接、热拔插或真机成功。产物须核对元数据、实际下载字节和所需格式；文件生成不等于成片或内容验收。历史查询核对任务关联、Unix 毫秒、after 游标和取消后不推进消费位置。
@@ -275,14 +307,10 @@ export default function createPlugin({ id, version, apiVersion }: Identity): Web
 
 检查 capabilities.application.last_reveal：核对 ok、code、locationId，用 targetType 和 path 确认目标，用 mounted 确认是否挂载。highlightState 为 pending（等待）、playing（播放中）、finished（完成）、cancelled（已取消）、lost（目标丢失）或 disabled（未启用）。定位成功不等于动画已完成；等待或播放中可再次 inspect，不能仅凭 code=revealed 判定高亮完成。分别验证折叠区展开、跨子作用域挂载、取消、移除节点及关闭高亮，确认不触发业务操作。
 
-默认 Index 模式（/mcp）：tools/list 仅列 deviceforge.search 和 deviceforge.execute。用 search 查工具，已知 ID 直接调用 deviceforge.execute。需要完整回执时在外层设置 result.detail=full，例如：
+### 跨插件定位诊断
 
-```json
-{"id":"deviceforge.debug_targets","arguments":{"scope":"browser","detail":"full"},"result":{"detail":"full"}}
-```
+用 deviceforge.debug_inspect 分别查看提供者的 capabilities.application.feature_links 和目标插件的 capabilities.application.anchors，按 targetPluginId 与 controlId 对照公开登记。选定功能位置后检查调用方 capabilities.application.last_reveal 的 feature 字段，核对提供者、目标和控件，并结合 mounted 与 highlightState 判断呈现结果。旧宿主缺字段时不能据此断言目标未安装。
 
-```json
-{"id":"deviceforge.debug_inspect","arguments":{"session_id":"<实际会话ID>","parameters":{}},"result":{"detail":"full"}}
-```
+保持 ApkTool 原包不变，核对 last_reveal.feature.source：设备名称为 point，启动器应用名称为 operation。分别检查版本不符、非定义者、非 active 贡献、未加载服务及仅前缀相同的操作不会产生自动关联；确认无任务执行。同提供者同目标另有声明时只保留 declared。
 
-以上两个示例分别调用，先选目标并用 deviceforge.debug_session 打开会话再 inspect。内层 detail 控制目标目录明细，不替代外层结果预算。读取 structuredContent，有 next 时按原值续读。仅 /mcp?mode=full 直接调用原工具名。
+失败时按 code 排查：target_not_installed 未安装；target_disabled 已禁用；target_not_loaded 尚未加载；anchor_not_found 核对目标 ID、语义 ID 与公开标记；missing_context 补齐设备等上下文；no_data 检查列表数据；not_mounted 检查展开、渲染与绑定。条件恢复后确认目录更新再重试，不触发业务操作。

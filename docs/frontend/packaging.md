@@ -10,21 +10,21 @@
 
 ## 独立 SDK 与新增契约的交付
 
-SDK 来自 [UI SDK 0.4.1](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/tag/ui-sdk-v0.4.1)，构建工具由 [v0.1.0 公开发行](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/tag/v0.1.0)提供可直接下载的附件，尚未发布 npm registry。正常工程使用固定 HTTPS URL 和锁文件，不依赖宿主源码或同级 SDK 检出：
+SDK 来自 [UI SDK 0.4.2](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/tag/ui-sdk-v0.4.2)，构建工具由 [v0.1.0 公开发行](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/tag/v0.1.0)提供可直接下载的附件，尚未发布 npm registry。正常工程使用固定 HTTPS URL 和锁文件，不依赖宿主源码或同级 SDK 检出：
 
 ```powershell
-npm install --save-dev https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/ui-sdk-v0.4.1/deviceforge-plugin-sdk-0.4.1.tgz https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/v0.1.0/deviceforge-plugin-tools-0.1.1.tgz
+npm install --save-dev https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/ui-sdk-v0.4.2/deviceforge-plugin-sdk-0.4.2.tgz https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/v0.1.0/deviceforge-plugin-tools-0.1.1.tgz
 ```
 
 | 材料 | 字节 | SHA-256 |
 | --- | ---: | --- |
-| [浏览器 SDK 0.4.1](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/ui-sdk-v0.4.1/deviceforge-plugin-sdk-0.4.1.tgz) | 24,249 | `25d2565b60984de5e6522b49f620dc44f70747a404ca938238f21f25ff307afe` |
+| [浏览器 SDK 0.4.2](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/ui-sdk-v0.4.2/deviceforge-plugin-sdk-0.4.2.tgz) | 26,160 | `aea68e41badad2102b107022e0c794a6f3d784bb54fd61852554d1993a5720c6` |
 | [构建工具 0.1.1](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/v0.1.0/deviceforge-plugin-tools-0.1.1.tgz) | 22,677 | `aa35fd46a39b3275a65499020bd93d4c4e02d138d8fab37864a7708c53218a01` |
 | [公开 HTTP 类型 0.1.1](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/contracts-v0.1.1/deviceforge-contracts-0.1.1.tgz) | 19,510 | `98939aa871cc833d7acf5f83dcbcb6d64eab67be79b9e16bf322186b293e100d` |
 | [Rust 运行库与示例源码 0.1.0](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/v0.1.0/deviceforge-sdk-sources-0.1.0.zip) | 384,638 | `fdcfd9d29d4cb01860e838b1841097e64c163d36a09da49cf6f2ec4538d1afa8` |
 | [Windows x64 CLI 0.1.0](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/v0.1.0/deviceforge-cli-0.1.0.tgz) | 24,224,285 | `5ce74e97abfe689462b1bba76b82088584a6400875c57f06089c1141f61d6b11` |
 
-浏览器 SDK 见[发行清单](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/ui-sdk-v0.4.1/manifest.json)和[校验文件](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/ui-sdk-v0.4.1/SHA256SUMS.txt)。旧版配套工具的 [manifest.json](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/v0.1.0/manifest.json)列出平台和配套依赖，[SHA256SUMS.txt](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/v0.1.0/SHA256SUMS.txt)列出校验值。Node.js 要求 22.18 以上；Rust 使用 edition 2024；此 CLI 仅适用于 Windows x64。第三方依赖由包清单和锁文件指定，需通过正常 npm／Cargo 渠道获取，TGZ 不含完整离线缓存。CLI 在自己的工程安装并核对帮助，不需要宿主源码：
+浏览器 SDK 见[发行清单](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/ui-sdk-v0.4.2/manifest.json)和[校验文件](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/ui-sdk-v0.4.2/SHA256SUMS.txt)。旧版配套工具的 [manifest.json](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/v0.1.0/manifest.json)列出平台和配套依赖，[SHA256SUMS.txt](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/v0.1.0/SHA256SUMS.txt)列出校验值。Node.js 要求 22.18 以上；Rust 使用 edition 2024；此 CLI 仅适用于 Windows x64。第三方依赖由包清单和锁文件指定，需通过正常 npm／Cargo 渠道获取，TGZ 不含完整离线缓存。CLI 在自己的工程安装并核对帮助，不需要宿主源码：
 
 ```powershell
 npm install --save-dev https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/v0.1.0/deviceforge-cli-0.1.0.tgz
@@ -255,4 +255,6 @@ import { Button, mountReact } from 'deviceforge-host';
 
 新发布优先使用 v2 和统一 dependencies，详细字段通过本指南工具查询 `dependencies` 主题。本篇格式 1 的工具全量闭包为旧兼容描述；v2 的 capabilities 和 catalog 标记均使用 2。市场来源只上传其自身固定归档，官方 HTTPS 来源有独立摘要，不强制内嵌全部工具。用户一次安装先发现后端本机环境及整个用户根仓库，只有缺失必需项自动下载；依赖面板负责重试和可选补装。全量 npm 包中的随附插件 ZIP 可携带已核验的市场工具归档，官方外链工具按需下载。
 
-被定位的旧插件不需要升级、重装或重新打包。
+## 新版应用能力的本地依赖
+
+使用应用级快捷键、浮层、目录或定位的开发者请用实际交付的 deviceforge-plugin-sdk-0.4.2.tgz：npm install -D ./deviceforge-plugin-sdk-0.4.2.tgz。旧版在线地址只适用于对应旧版本，不能推断 0.4.2 已发布。被定位的旧插件不需要升级、重装或重新打包。

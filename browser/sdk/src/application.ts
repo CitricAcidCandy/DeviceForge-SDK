@@ -47,6 +47,17 @@ export interface OverlayAccess {
 }
 
 export interface PluginLocation {
+  readonly anchorId?: string;
+  readonly feature?: {
+    readonly source?: 'point' | 'operation' | 'declared';
+    readonly id: string;
+    readonly title: string;
+    readonly description: string;
+    readonly providerPluginId: string;
+    readonly targetPluginId: string;
+    readonly controlId: string;
+    readonly targetLocationId?: string;
+  };
   readonly pluginId?: string;
   readonly pageId?: string;
   readonly keywords?: readonly string[];
@@ -60,6 +71,8 @@ export interface PluginLocation {
   readonly requirements: readonly string[];
 }
 export interface DirectoryPlugin {
+  readonly packageId?: string;
+  readonly components?: readonly { readonly kind: 'server' | 'browser'; readonly pluginId: string }[];
   readonly pluginId: string;
   readonly name: string;
   readonly description: string;
@@ -86,6 +99,7 @@ export interface RevealRequest {
   readonly signal?: AbortSignal;
 }
 export interface RevealResult {
+  readonly feature?: PluginLocation['feature'];
   readonly targetType?: string;
   readonly path?: readonly string[];
   readonly mounted?: boolean;
@@ -104,6 +118,16 @@ export interface PresentationRequest {
 }
 /** Declare during activation, before lazy rendering. Never execute the control's action in present. */
 export interface ControlRegistration {
+  readonly publicAnchor?: boolean;
+  /** 仅 publicAnchor 为 true 时声明；point 必须指定精确版本，operation 仅匹配元数据。 */
+  readonly sources?: readonly {
+    readonly kind: 'point' | 'operation';
+    readonly id: string;
+    readonly version?: string;
+    readonly title: string;
+    readonly keywords?: readonly string[];
+  }[];
+  readonly availability?: () => { available: boolean; reason?: string };
   readonly id: string;
   readonly title: string;
   readonly type: string;
@@ -123,6 +147,14 @@ export interface ControlHandle {
   readonly dispose: Dispose;
 }
 export interface NavigationAccess {
+  registerFeature?(input: {
+    id: string;
+    title: string;
+    description?: string;
+    keywords?: readonly string[];
+    targets: readonly { pluginId: string; controlId: string }[];
+  }): Dispose;
+  invalidateControls?(): void;
   registerControl?(input: ControlRegistration): ControlHandle;
   bindControl?(target: HTMLElement, id: string): Dispose;
   readonly version: 1;

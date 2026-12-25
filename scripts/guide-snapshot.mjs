@@ -35,14 +35,17 @@ function version(source) {
 }
 
 /** 只读取唯一正文源并返回数据，不联网、不运行代码、不写入文件。 */
-export async function buildGuideSnapshot(root = repository) {
-  const guideVersion = version(await text(join(root, 'rust/plugin-guide/src/lib.rs')));
+export async function buildGuideSnapshot(root = repository, library = join(root, 'rust/plugin-guide/src/lib.rs')) {
+  const guideVersion = version(await text(library));
+  const shared = await text(join(root, 'docs/shared-configs.md'));
+  if (!shared.trim()) throw new Error('共享配置指南不能为空');
   const documents = [];
   for (const target of ['frontend', 'backend']) {
     for (const topic of GUIDE_TOPICS) {
       let content = await text(join(root, 'docs', target, `${topic}.md`));
       if (target === 'frontend' && topic === 'sdk')
         content += '\n\n' + await text(join(root, 'docs/frontend/composition.md'));
+      if (topic === 'sdk') content += '\n\n' + shared;
       const bytes = Buffer.byteLength(content, 'utf8');
       if (bytes < 100 || bytes > MAX_DOCUMENT_BYTES || !content.trim())
         throw new Error(`指南正文${target}/${topic}必须为100至131072个UTF-8字节`);

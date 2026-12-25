@@ -27,20 +27,25 @@ function mountFinder(
     list.replaceChildren();
     const term = search.value.trim().toLowerCase();
     for (const plugin of directory) {
-      if (!plugin.locations.length && [plugin.name, plugin.pluginId, ...plugin.keywords].join(' ').toLowerCase().includes(term)) {
+      const identity = [plugin.name, plugin.packageId, plugin.pluginId, ...plugin.keywords,
+        ...(plugin.components ?? []).map(component => component.pluginId)];
+      if (!plugin.locations.length && identity.join(' ').toLowerCase().includes(term)) {
         const row = doc.createElement('li');
         row.textContent = plugin.name + (plugin.enabled === false ? ' — 已禁用' : ' — 无界面入口');
         list.append(row);
       }
       for (const location of plugin.locations) {
         const path = [plugin.name, ...location.path].join(' › ');
-        if (![path, plugin.pluginId, ...plugin.keywords, ...(location.keywords ?? [])]
+        const { feature } = location;
+        if (![path, location.title, location.anchorId, feature?.title, feature?.description,
+          feature?.source, feature?.providerPluginId, feature?.targetPluginId, feature?.controlId,
+          ...identity, ...(location.keywords ?? [])]
           .join(' ').toLowerCase().includes(term)) continue;
         const row = doc.createElement('li');
         const button = doc.createElement('button');
         button.type = 'button';
         button.disabled = plugin.enabled === false || !location.available;
-        button.textContent = path;
+        button.textContent = feature ? path + ' → ' + feature.targetPluginId : path;
         row.append(button);
         if (button.disabled) {
           row.append(' — ', location.reason || location.requirements.join('、') || '暂不可用');
@@ -50,7 +55,7 @@ function mountFinder(
           pending = true;
           try {
             const result = await navigation!.reveal({
-              pluginId: plugin.pluginId, locationId: location.locationId,
+              pluginId: location.pluginId ?? location.feature?.providerPluginId ?? plugin.pluginId, locationId: location.locationId,
               highlight: true, animation: 'pulse', signal,
             });
             if (signal.aborted) return;

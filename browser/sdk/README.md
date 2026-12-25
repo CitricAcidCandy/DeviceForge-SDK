@@ -1,11 +1,11 @@
 # DeviceForge 插件 SDK
 
-当前交付为 `@deviceforge/plugin-sdk@0.4.1` 的GitHub Release TGZ 包，公开上下文保持 SDK v2。本包尚未发布到 npm registry；不要把包名当作可在线下载的发行地址。
+当前交付为 `@deviceforge/plugin-sdk@0.4.2` 的 [GitHub Release](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/tag/ui-sdk-v0.4.2) TGZ 包，公开上下文保持 SDK v2。本包尚未发布到 npm registry；不要把包名当作可在线下载的发行地址。
 
-取得实际交付的 `deviceforge-plugin-sdk-0.4.1.tgz` 后，在自己的独立插件工程执行：
+取得实际交付的 `deviceforge-plugin-sdk-0.4.2.tgz` 后，在自己的独立插件工程执行：
 
 ```powershell
-npm install --save-dev https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/ui-sdk-v0.4.1/deviceforge-plugin-sdk-0.4.1.tgz
+npm install --save-dev ./deviceforge-plugin-sdk-0.4.2.tgz
 ```
 
 使用 `context.extensions?.surfaces` 前检查实际宿主的 `features`。`surface.layouts@1` 支持 `toolbar`、`menu`、`inline`、`tabs`、`overlay`。扩展区域由所属插件定义，其他插件通过 `contribute` 注册动作或视图。
@@ -45,10 +45,12 @@ export default {
 
 需要再次打包本交付目录时，可以使用标准 `npm pack --ignore-scripts`；本目录没有依赖宿主路径的安装、构建或发布脚本。宿主维护者生成新 SDK 的流程与插件开发流程分开，公开 MCP 指南提供后续能力与生命周期说明。
 
+## 跨插件功能定位
+
+公开控件可用 publicAnchor: true 与 sources 声明贡献点或操作来源。宿主按实际贡献或已加载的操作元数据关联功能，增强插件无需改包。搜索方使用目录位置的 pluginId 和 locationId 定位，不执行操作。
+
 ## 配套的清单纯规则包
 
 `@deviceforge/plugin-manifest` 是CLI单独维护和发行的纯规则包，不属于本SDK主包，也不由本仓库的`pack:browser`生成。它公开清单规范化、市场资料、组件身份包装、发布与依赖纯规则，只依赖`semver@7.8.5`。确需直接消费规则的工程，应通过CLI的实际发行渠道取得该包；不能以本地残留文件或包名推断下载位置。
 
 普通插件工程维护一份`manifest.json`并调用配套CLI打包即可，无须另外安装这份规则包。SDK TGZ和清单规则包均不是可导入市场的业务插件包。
-
-[应用级交互与控件定位指南](../../guides/plugin-finder.md)

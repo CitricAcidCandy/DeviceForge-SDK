@@ -67,13 +67,13 @@ export async function packagePluginSdk(options: SdkPackageOptions = {}): Promise
   const metadata = await readFile(join(sdkTemplate, 'package.json'));
   const info: unknown = JSON.parse(metadata.toString('utf8'));
   if (!info || typeof info !== 'object' || !('name' in info) || info.name !== '@deviceforge/plugin-sdk' ||
-      !('version' in info) || info.version !== '0.4.1' || !('private' in info) || info.private !== true)
+      !('version' in info) || info.version !== '0.4.2' || !('private' in info) || info.private !== true)
     throw new Error('本地 SDK 发行身份无效，禁止隐式改成 registry 发布');
   packages.set('package.json', metadata);
   packages.set('README.md', await readFile(join(sdkTemplate, 'README.md')));
   const sources = await Promise.all(inputs.map(async (file) => ({ name: relative(sourceRoot, file), sha256: digest(await readFile(file)) })));
   const build = {
-    name: '@deviceforge/plugin-sdk', version: '0.4.1', frontend_sdk_version: 2,
+    name: '@deviceforge/plugin-sdk', version: '0.4.2', frontend_sdk_version: 2,
     distribution: 'local_tgz_unpublished', sources,
     files: [...packages.entries()].map(([name, bytes]) => ({ name, size: bytes.length, sha256: digest(bytes) })),
   };
@@ -98,7 +98,7 @@ export async function packagePluginSdk(options: SdkPackageOptions = {}): Promise
   }));
   for await (const chunk of pack()(candidates)) chunks.push(chunk);
   const bytes = gzipSync(Buffer.concat(chunks), { level: 9 });
-  const archive = join(outputRoot, 'dist/deviceforge-plugin-sdk-0.4.1.tgz');
+  const archive = join(outputRoot, 'dist/deviceforge-plugin-sdk-0.4.2.tgz');
   await mkdir(dirname(archive), { recursive: true });
   await writeFile(archive, bytes);
   const dependencies = join(repository, 'node_modules');

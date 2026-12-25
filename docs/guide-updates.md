@@ -4,7 +4,7 @@ MCP协议入口和工具目录继续由DeviceForge宿主管理。在线更新只
 
 普通指南查询继续使用`deviceforge.get_plugin_development_guide`，参数仍是`target`与可选`topic`。查询本身不联网获取最新资料、不创建业务任务；开发者读取的是宿主当前接受的完整快照。支持在线更新的新宿主另提供`deviceforge.update_plugin_development_guide`，实际可用状态以该宿主的MCP工具目录为准，不能假设部署前的旧宿主已经具备此功能。
 
-当前知识版本为 10。本次增加应用交互和控件定位，保留业务插件自有扩展面、五种布局、同键首选和挂载诊断。画布工具的公开发现、条件替代、指针隔离、布局恢复及递归示例可在可通过 MCP 查询的 `frontend/sdk`（包含组合说明）、`frontend/examples` 和 `frontend/validation` 中核对，设备提供者与自动化流程的公开示例在 `backend/examples`。查询时仍须以真实运行时的能力目录和功能标识为准，指南版本只表示正文版本，不代表当前宿主已经升级或完成真机验收。
+当前知识版本为 9。已补充应用级交互和入口定位。本次补充业务插件自有扩展面、五种布局、同键首选和挂载诊断。画布工具的公开发现、条件替代、指针隔离、布局恢复及递归示例可在可通过 MCP 查询的 `frontend/sdk`（包含组合说明）、`frontend/examples` 和 `frontend/validation` 中核对，设备提供者与自动化流程的公开示例在 `backend/examples`。查询时仍须以真实运行时的能力目录和功能标识为准，指南版本只表示正文版本，不代表当前宿主已经升级或完成真机验收。
 
 调用更新工具时必须明确选择动作，工具不接受下载地址或本机路径：
 
@@ -28,15 +28,15 @@ MCP协议入口和工具目录继续由DeviceForge宿主管理。在线更新只
 npm run pack:guide
 ```
 
-命令只使用Node.js标准库，不需要先构建或安装SDK，不访问宿主目录，也不联网。它读取公开指南库的`GUIDE_VERSION`，再读取两端各八个主题；前端`sdk`正文按`SDK正文 + 两个换行 + 组合说明`拼接。固定顺序为`frontend`、`backend`，各自依次为`overview`、`manifest`、`sdk`、`lifecycle`、`examples`、`packaging`、`dependencies`和`validation`。
+命令只使用Node.js标准库，不需要先构建或安装SDK，不访问宿主目录，也不联网。它读取公开指南库的`GUIDE_VERSION`，再读取两端各八个主题；前端`sdk`先拼接组合说明，再与后端`sdk`分别追加`docs/shared-configs.md`（共享配置 15 个主题），每段之间均插入两个换行。固定顺序为`frontend`、`backend`，各自依次为`overview`、`manifest`、`sdk`、`lifecycle`、`examples`、`packaging`、`dependencies`和`validation`。
 
 生成文件为`guides/plugin-guide.json`，结构如下：
 
 ```json
 {
   "format_version": 1,
-  "compatibility_version": 10,
-  "guide_version": 10,
+  "compatibility_version": 11,
+  "guide_version": 11,
   "content_sha256": "文档数组确定性序列化后的64位小写十六进制SHA-256",
   "documents": [
     {"target": "frontend", "topic": "overview", "content": "完整Markdown正文"}
@@ -50,7 +50,7 @@ npm run pack:guide
 
 ## 兼容与离线行为
 
-当前知识版本 `guide_version` 和兼容基线 `compatibility_version` 均为 10。宿主只接受与自身兼容基线相同的快照，基线偏高或偏低都拒绝。本次新增可选的应用交互和控件定位，不改变现有浏览器 API v2 或服务器协议；新增能力仍必须在运行时探测。以后补充已有能力的说明可保持版本号并用 `content_sha256` 区分正文修订；改变开发契约时须由宿主与指南共同采用新基线。
+当前知识版本 `guide_version` 和兼容基线 `compatibility_version` 均为 11。宿主只接受与自身兼容基线相同的快照，基线偏高或偏低都拒绝。本次新增 SDK 0.4.2 公开锚点、基于贡献点和操作元数据的跨插件自动定位与动态可用性诊断，不改变现有浏览器 API v2 或服务器协议；新增能力仍必须在运行时探测。以后补充已有能力的说明可保持版本号并用 `content_sha256` 区分正文修订；改变开发契约时须由宿主与指南共同采用新基线。
 
 检查依赖交付时，分别查询 `frontend` 与 `backend` 的 `dependencies`、`packaging` 和 `validation`。先按实际交付目标核对工具来源，再在无本机工具的干净环境中分别验证 ZIP 导入和市场安装。快照校验只证明指南内容一致，安装、重试、复用和设备授权的结果需另行记录。
 

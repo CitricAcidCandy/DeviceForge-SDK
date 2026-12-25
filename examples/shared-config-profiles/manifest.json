@@ -1,0 +1,185 @@
+{
+  "manifest_version": 1,
+  "id": "sdk_shared_profiles",
+  "version": "1.0.0",
+  "name": "共享配置示例",
+  "description": "模拟设备资料和应用映射",
+  "market": {
+    "summary": "离线快照与团队配置热更新",
+    "keywords": [
+      "SDK",
+      "示例"
+    ],
+    "categories": [
+      "function",
+      "integration"
+    ],
+    "applies_to": [
+      "deviceforge"
+    ],
+    "supports_mcp": "server",
+    "supports_agent": true,
+    "restart_policy": "none",
+    "license": "MIT",
+    "visibility": "internal"
+  },
+  "components": [
+    {
+      "kind": "server",
+      "files": [
+        "server"
+      ],
+      "entrypoints": {
+        "any": {
+          "runtime": "node",
+          "path": "server/entry.mjs"
+        }
+      },
+      "plugin": {
+        "protocol_version": 1,
+        "operations": [
+          {
+            "name": "profiles",
+            "title": "读取模拟资料",
+            "input_schema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "config_subscriptions": [
+          {
+            "id": "demo_device_profiles",
+            "version": "^1.0.0",
+            "required": false,
+            "auto_update": true,
+            "allow_local_override": true,
+            "protected_fields": [
+              "profiles"
+            ],
+            "array_merge": "key:serial",
+            "schema_version": 1,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "profiles": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "serial": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "label": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "serial",
+                      "label"
+                    ]
+                  }
+                },
+                "tabVisible": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "profiles"
+              ]
+            },
+            "defaults": {
+              "profiles": [
+                {
+                  "serial": "demo-01",
+                  "label": "模拟设备"
+                }
+              ],
+              "tabVisible": true
+            }
+          },
+          {
+            "id": "demo_package_mapping",
+            "version": "^1.0.0",
+            "auto_update": true
+          }
+        ]
+      }
+    },
+    {
+      "kind": "browser",
+      "files": [
+        "browser"
+      ],
+      "entrypoints": {
+        "any": {
+          "runtime": "browser",
+          "path": "browser/index.mjs"
+        }
+      },
+      "plugin": {
+        "api_version": 2,
+        "config_subscriptions": [
+          {
+            "id": "demo_device_profiles",
+            "version": "^1.0.0",
+            "required": false,
+            "auto_update": true,
+            "allow_local_override": true,
+            "protected_fields": [
+              "profiles"
+            ],
+            "array_merge": "key:serial",
+            "schema_version": 1,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "profiles": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "serial": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "label": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "serial",
+                      "label"
+                    ]
+                  }
+                },
+                "tabVisible": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "profiles"
+              ]
+            },
+            "defaults": {
+              "profiles": [
+                {
+                  "serial": "demo-01",
+                  "label": "模拟设备"
+                }
+              ],
+              "tabVisible": true
+            }
+          },
+          {
+            "id": "demo_package_mapping",
+            "version": "^1.0.0",
+            "auto_update": true
+          }
+        ]
+      }
+    }
+  ]
+}

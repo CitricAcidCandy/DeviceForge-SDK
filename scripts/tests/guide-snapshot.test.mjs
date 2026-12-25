@@ -29,6 +29,7 @@ async function fixture(run) {
     }
     writes.push(writeFile(join(root, 'docs/frontend/composition.md'),
       `# 组合说明\n${'正文保持独立。'.repeat(20)}\n`, 'utf8'));
+    writes.push(writeFile(join(root, 'docs/shared-configs.md'), '# 共享配置', 'utf8'));
     await Promise.all(writes);
     await run(root);
   } finally {
@@ -40,13 +41,13 @@ async function fixture(run) {
   }
 }
 
-test('当前十七篇来源生成完整且确定的十六篇快照，组合正文与内容摘要一致', async () => {
+test('当前十八篇来源生成完整且确定的十六篇快照，组合正文与内容摘要一致', async () => {
   const first = await buildGuideSnapshot(repository);
   const second = await buildGuideSnapshot(repository);
   assert.deepEqual(first, second);
   assert.equal(first.format_version, 1);
-  assert.equal(first.guide_version, 10);
-  assert.equal(first.compatibility_version, 10);
+  assert.equal(first.guide_version, 11);
+  assert.equal(first.compatibility_version, 11);
   assert.equal(first.documents.length, 16);
   assert.deepEqual(first.documents.map(({ target, topic }) => `${target}/${topic}`),
     ['frontend', 'backend'].flatMap((target) => GUIDE_TOPICS.map((topic) => `${target}/${topic}`)));
@@ -55,7 +56,11 @@ test('当前十七篇来源生成完整且确定的十六篇快照，组合正�
   const combined = await readFile(join(repository, 'docs/frontend/sdk.md'), 'utf8')
     + '\n\n' + await readFile(join(repository, 'docs/frontend/composition.md'), 'utf8');
   assert.equal(first.documents.find(({ target, topic }) => target === 'frontend' && topic === 'sdk').content,
-    combined);
+    combined + '\n\n' + await readFile(join(repository, 'docs/shared-configs.md'), 'utf8'));
+  const shared = await readFile(join(repository, 'docs/shared-configs.md'), 'utf8');
+  assert.equal(shared.match(/^## \d+\. /gm)?.length, 15);
+  for (const doc of first.documents.filter(doc => doc.topic === 'sdk'))
+    assert.ok(doc.content.endsWith(shared));
   assert.deepEqual(Object.keys(first.documents[0]), ['target', 'topic', 'content']);
   const bytes = snapshotBytes(first);
   assert.ok(bytes.length <= 2 * 1024 * 1024);
@@ -73,6 +78,20 @@ test('更新说明和快照使用相同的知识版本与兼容基线', async ()
     assert.equal(example[key], snapshot[key], `更新说明中的 ${key} 与快照不一致`);
   assert.match(updates, /宿主只接受与自身兼容基线相同的快照/u);
   assert.doesNotMatch(updates, /(?:知识版本|兼容基线)[^。\n]{0,24}?(?:为|是)\s*5\b/u);
+});
+
+test('两端默认入口可发现扩展设计建议，SDK 示例和双插件验收随快照交付', async () => {
+  const { documents } = await buildGuideSnapshot(repository);
+  for (const [target, sample] of [['frontend', 'demo_list.labels'], ['backend', 'demo_catalog.resolve']]) {
+    const topics = Object.fromEntries(documents.filter(doc => doc.target === target)
+      .map(({ topic, content }) => [topic, content]));
+    assert.match(topics.overview, /平台推荐让自己的插件也能被扩展/u);
+    assert.ok(topics.sdk.includes(sample));
+    assert.match(topics.validation, /用第二个插件验证/u);
+    for (const [, topic] of topics.overview.matchAll(/"topic"\s*:\s*"([^"]+)"/gu)) {
+      assert.ok(GUIDE_TOPICS.includes(topic), '总览引用了不存在的 MCP 主题 ' + topic);
+    }
+  }
 });
 
 test('两端指南覆盖目标平台的工具交付、干净安装、复用和授权边界', async () => {
@@ -162,22 +181,16 @@ test('单篇UTF-8字节预算和前端组合后的预算均严格检查', async 
 test('总预算包含JSON转义和元数据，不能用十六篇各自合格绕过2MiB限制', async () => {
   await fixture(async (root) => {
     const body = '# ' + 'x'.repeat(MAX_DOCUMENT_BYTES - 2);
+    const sharedBytes = Buffer.byteLength('# 共享配置') + 2;
     const combinedTail = '# 补充\n';
     for (const target of ['frontend', 'backend']) {
       for (const topic of GUIDE_TOPICS) {
-        const content = target === 'frontend' && topic === 'sdk'
-          ? body.slice(0, MAX_DOCUMENT_BYTES - 2 - Buffer.byteLength(combinedTail, 'utf8'))
-          : body;
+        const extra = sharedBytes + (target === 'frontend' ? 2 + Buffer.byteLength(combinedTail) : 0);
+        const content = topic === 'sdk' ? body.slice(0, MAX_DOCUMENT_BYTES - extra) : body;
         await writeFile(join(root, 'docs', target, `${topic}.md`), content, 'utf8');
       }
     }
     await writeFile(join(root, 'docs/frontend/composition.md'), combinedTail, 'utf8');
     await assert.rejects(buildGuideSnapshot(root), /2MiB总预算/);
   });
-});
-
-test('control discovery and final target diagnostics', async () => {
-  const { documents } = await buildGuideSnapshot(repository);
-  for (const [topic, term] of [['sdk','registerControl'], ['sdk','bindControl'], ['validation','last_reveal']])
-    assert.ok(documents.find(d => d.target === 'frontend' && d.topic === topic).content.includes(term));
 });

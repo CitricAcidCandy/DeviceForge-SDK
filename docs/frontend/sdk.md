@@ -296,7 +296,20 @@ const contentRef = useContentRef?.(ref) ?? ref;
 
 以下为公开包中新增接口的主要签名摘录，不是完整插件工程。相关 `PointCatalog`、`WorkspaceContributions`、`WorkspaceSnapshot`、`WorkspaceLayout` 等数据模型均由同一 SDK 主入口导出；不需要宿主源码或私有类型。新增定义、贡献和源的 ID 使用所属插件命名空间；引用版本均是精确值。
 
+提供方发布数据规则时用 `context.extensions?.points`（`PointAccess`），需要在自己的视图中安排按钮、菜单或页签时用 `context.extensions?.surfaces`（`SurfaceAccess`）。先检查 `surfaces?.features.includes('surface.owner@1')` 和 `surfaces.define`，再定义自有扩展面。调用 `present` 的位置决定贡献在哪里出现。运行时缺少这项可选能力时保留默认界面。完整的数据贡献示例见本主题「为自己的插件设计扩展接口」。
+
 ```typescript
+interface SurfaceAccess {
+  readonly version: 1;
+  readonly features: readonly SurfaceFeature[];
+  catalog(): SurfaceCatalog;
+  list(surface: SurfaceRef, context?: JsonValue): readonly SurfaceContributionInfo[];
+  contribute(input: SurfaceContribution): SurfaceContributionHandle;
+  readonly define?: (definition: SurfaceDefinition) => SurfaceDefinitionHandle;
+  present(surface: SurfaceRef, options: SurfacePresentationOptions): SurfacePresentationHandle;
+  subscribe(listener: () => void): Dispose;
+}
+
 interface PointAccess {
   define(definition: PointDefinition): Dispose;
   contribute(contribution: PointContribution): PointContributionHandle;
@@ -491,18 +504,16 @@ const contribution: DeviceCanvasToolContribution = {
 
 取点、框选、可见画面几何、双向坐标变换、取帧和日志持续工具只保留后续契约位置。本期不提供选择模式，不阻断手机触控，也不开放原始画面或控制通道。
 
-标准入口通过 SurfaceAccess 注册贡献；自定义扩展面须先探测 surface.owner@1，控件定位不依赖调用目标插件命令。
-
 ## 应用级交互与统一定位（可选 v1）
 
-浏览器 apiVersion 保持 2。使用 @deviceforge/plugin-sdk 0.4.1 的类型，分别探测 context.shortcuts、overlays、plugins、navigation 的 version === 1，不以 SDK 或指南版本推断运行时能力。旧包使用标准入口不需重打包或补定位声明。
+浏览器 apiVersion 保持 2。使用本地 @deviceforge/plugin-sdk 0.4.2 的类型，分别探测 context.shortcuts、overlays、plugins、navigation 的 version === 1，不以 SDK 或指南版本推断运行时能力。旧包使用标准入口不需重打包或补定位声明。
 
 - shortcuts.register({ id, keys: "Mod+K", priority: 0, preventDefault: true, handler }) 返回 status()、subscribe(listener)、dispose。仅当前窗口，非系统热键；同级先到优先。active 不是浏览器送达证明，检查 delivery 和冲突 winner。输入法组合时不触发，输入框和模态默认让行。
 - overlays.open({ id, label, placement: "top-center", width: 640, backdrop: "blur", mount }) 无需页面；mount(target, signal, close) 仅管理分配区域，返回清理函数。句柄提供 close 和 signal。
 - await plugins.list() 获取脱敏的 DirectoryPlugin[]；plugins.subscribe(listener) 后重读。入口 locations 可为空或有多个，locationId 不透明。host.ui-directory@1 的 snapshot 还含 surfaces 的定义、贡献及可选 presentations，不是所有安装项。
 - await navigation.reveal({ pluginId, locationId, highlight: true, animation: "pulse", signal }) 仅导航展示，不执行命令。动画还有 shake 和 outline。处理 ok、code、candidates；multiple_locations 时让用户选择，missing_context 不得自动连接设备。容器可用 navigation.bind 和 registerPresenter 处理折叠、虚拟化，禁止跨插件探查 DOM。
 
-## 注册可搜索控件（SDK 0.4.1）
+## 注册可搜索控件（SDK 0.4.2）
 
 入口由容器呈现；按钮、输入框等由所属插件主动登记。只登记有稳定业务含义的目标，不扫描 DOM。navigation v1 也可能缺少新方法，逐项探测；缺失时仍可定位原入口。
 
@@ -527,3 +538,43 @@ const unbind = handle && context.navigation?.bind(node, handle.locationId)
 registerControl 必填 id、title、type（均为 string）。可选 keywords、path、requirements 为 readonly string[]，pageId、parentLocationId、reason 为 string，available 为 boolean。present?: (signal: AbortSignal) => void | Promise<void> 只负责呈现，取消后停止异步更新，不代点、不改变业务值。返回 { locationId: string, dispose: Dispose }；不要用 id 拼接 locationId。已有 handle 和 navigation 时直接调用 context.navigation.bind(node, handle.locationId)。bindControl 返回 Dispose，可跨子作用域绑定。节点移除时调用 unbind?.()，重新挂载重新绑定；撤销登记时调用 handle?.dispose()。
 
 目录 locations 的 keywords、controlType、pluginId、pageId 均可缺省。用 title、path 和 keywords 检索，按路径区分同名控件；用所属插件 ID 与目录返回的 locationId 请求 reveal。不可用时显示 reason 和 requirements，不尝试绕过条件。
+
+## 跨插件功能定位（SDK 0.4.2）
+
+目标插件在激活时用 registerControl 登记稳定语义 id，仅 publicAnchor: true 的控件可跨插件引用，目录才返回 anchorId（即登记 id）。availability 同步读取当前状态；条件变化后调用 invalidateControls 通知目录刷新，节点挂载与卸载仍按上文绑定和清理。
+
+```ts
+// 设备插件内，hasDevice() 读取本插件状态。
+const nav = context.navigation
+const anchor = nav?.registerControl?.({
+  id: 'device.name', title: '设备名称', type: 'text', publicAnchor: true,
+  sources: [{ kind: 'point', id: 'deviceforge_devices.profiles', version: '1',
+    title: '设备名称解析', keywords: ['设备名'] }],
+  availability: () => hasDevice() ? { available: true }
+    : { available: false, reason: '请先选择设备' },
+})
+if (anchor) context.onDispose(anchor.dispose)
+// 在已有的设备变更回调中执行：
+nav?.invalidateControls?.()
+```
+
+增强插件零适配：由显示控件的插件声明 sources，宿主识别实际提供者。ApkTool 原包无需修改，搜索插件也不代注册。sources 仅允许用于 publicAnchor: true 的控件，每项必填 kind、id、title，可附 keywords。
+
+- point：id 和 version 必须精确匹配（如 deviceforge_devices.profiles@1），贡献点定义者必须是锚点所属插件。只将功能挂到贡献状态为 active 的实际浏览器组件。
+- operation：只对照 /api/v2/plugins 中状态为 loaded 的服务器组件的 operations[]，按操作 ID 精确匹配。功能归属提供该操作的服务器组件，不调用操作、不创建任务。
+
+```ts
+// 在 deviceforge_device_views 的 AppLauncher 中登记，按原有生命周期绑定名称节点。
+const appName = context.navigation?.registerControl?.({
+  id: 'application.name', title: '应用名称', type: 'text', publicAnchor: true,
+  sources: [{ kind: 'operation', id: 'plugin.apktool_package_names.resolve',
+    title: '应用名称解析', keywords: ['应用名'] }],
+})
+if (appName) context.onDispose(appName.dispose)
+```
+
+提供者仍可用 navigation.registerFeature?.({ id, title, description, keywords, targets }) 主动声明，targets 为 { pluginId, controlId } 数组，卸载时调用返回的 Dispose。同提供者同目标以主动声明为准，不重复展示。feature.source 可选，分别为 point、operation 或 declared；旧宿主缺字段时仍按目录定位。
+
+ApkTool 的应用名指向 deviceforge_device_views/application.name（AppLauncher）；设备应用列表的真实名称列是另一目标 deviceforge_device_apps/application.name，不可互换。DirectoryPlugin 可选 packageId 和 components（每项含 kind: 'server' | 'browser'、pluginId），用于按包分组并辨别组件。
+
+功能位置的 pluginId 是实际提供者，可能是后端组件 ID，不能用包 ID 或同包浏览器组件 ID 替换。可选 feature 含 id、title、description、providerPluginId、targetPluginId、controlId 和可选 targetLocationId。对用户选中的位置直接调用 navigation.reveal({ pluginId: location.pluginId, locationId: location.locationId })；locationId 不透明，不拼接、不改用目标 ID，也不自动选第一个目标。
