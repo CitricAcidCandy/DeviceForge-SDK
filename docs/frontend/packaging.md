@@ -41,6 +41,12 @@ SDK TGZ 是开发依赖，不是可安装的 DeviceForge 插件包，不上传�
 
 能力声明不等于目标宿主已完成全部渲染接线：实际组合以当前目录和视图提供者为准。发行说明应分别列出所需公开入口、外壳/布局渲染器、数据/资源生命周期及验证结果，不能仅因使用了新 SDK 类型或登记成功就声称全界面热拔插已完成。默认外壳和全局外壳替换的公开契约查询 `sdk` 主题；配套服务器仍使用原任务、服务与会话协议，完整两端知识通过 `target:'fullstack'` 查询同名主题取得。
 
+### Studio 异形控件与宿主样式
+
+使用提供以下变体的 `@deviceforge/business-kit/react` 和配套宿主时，优先复用公共轮廓。文件夹和票根用 `WorkbenchFeatureCard` 的 `variant="folder"` 或 `variant="ticket"`；连接按钮和票根按钮用 `WorkbenchButton` 的 `shape="link"` 或 `shape="stub"` 并传入图标；带页签的输入框用 `WorkbenchInput shape="tab"`，带计数区的文本框用 `WorkbenchTextarea shape="pocket"` 并设置 `maxLength`。这些是组件库变体，不是插件 SDK 的导出；更新 SDK 本身不会替换宿主样式。
+
+异形轮廓的凸肩、凹口与直边应平滑相切，曲率渐变，避免用半圆硬切或拼接矩形形成尖角。只裁剪背景层，不裁剪文字、键盘焦点环或点击区域。交付前在目标宿主的浅色与深色主题下检查窄宽布局、长标题和计数器，确认接缝无尖角或露底。
+
 ## 独立浏览器构建工具
 
 上表的 `deviceforge-plugin-tools-0.1.1.tgz` 对应 `@deviceforge/plugin-tools@0.1.1`，未发布 registry。旧 `0.1.0` 归档不含下述契约生成入口。工具要求 Node.js 22.18 以上，使用 Vite、React 编译插件和 Tailwind；实际版本以包内依赖为准。
