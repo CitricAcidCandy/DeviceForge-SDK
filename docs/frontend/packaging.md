@@ -37,11 +37,29 @@ SDK 公开主入口包含 `extensions.points`、`UiAccess`、`PluginTransport`�
 
 SDK TGZ 是开发依赖，不是可安装的 DeviceForge 插件包，不上传到浏览器插件安装入口。业务插件仍只维护一份 `manifest.json`，按需包含浏览器、服务器和共享依赖，构建后通过原 CLI 生成分发文件；新增页面／视图／数据源在插件运行时按公开契约登记，不增加第二份手工宿主目录。React 与宿主 UI 的浏览器入口按下文 external 规则处理，不能把类型包当成第二套 React 运行时。
 
-需要独立展示适配时，可同时取得实际本地发行的 `deviceforge-business-kit-0.1.0.tgz`，在自己的工程安装为 `@deviceforge/business-kit`；它同样是开发依赖，未发布 registry。`@deviceforge/business-kit/dialog` 与 `/sheet` 使用共享 React 和普通 Radix 依赖，通过可选 `HostUi.usePortalContentRef` 让兼容宿主识别弹层归属。旧宿主缺桥时普通弹层仍可用，但不能据此声称 Agent 已可观察；所需第三方依赖及共享包版本以实际 TGZ 内清单为准，继续查询 `sdk` 主题了解边界。
+需要独立展示适配时，可同时取得实际本地发行的 `deviceforge-business-kit-0.2.0.tgz`，在自己的工程安装为 `@deviceforge/business-kit`；它同样是开发依赖，未发布 registry。`@deviceforge/business-kit/dialog` 与 `/sheet` 使用共享 React 和普通 Radix 依赖，通过可选 `HostUi.usePortalContentRef` 让兼容宿主识别弹层归属。旧宿主缺桥时普通弹层仍可用，但不能据此声称 Agent 已可观察；所需第三方依赖及共享包版本以实际 TGZ 内清单为准，继续查询 `sdk` 主题了解边界。
 
 能力声明不等于目标宿主已完成全部渲染接线：实际组合以当前目录和视图提供者为准。发行说明应分别列出所需公开入口、外壳/布局渲染器、数据/资源生命周期及验证结果，不能仅因使用了新 SDK 类型或登记成功就声称全界面热拔插已完成。默认外壳和全局外壳替换的公开契约查询 `sdk` 主题；配套服务器仍使用原任务、服务与会话协议，完整两端知识通过 `target:'fullstack'` 查询同名主题取得。
 
 ### Studio 异形控件与宿主样式
+
+配套下载：[SDK 0.4.2 与组件库 0.2.0 联合发行](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/tag/business-kit-v0.2.0)。这批附件同时提供 contracts、构建工具和指南快照。
+
+从同批完整 SDK 交付目录的 `manifest.json` 查看 `compatibility.browser_packages`，按 `SHA256SUMS.txt` 核对附件。将三个 TGZ 放入插件工程的 `vendor/` 后一次安装。以下是组件库 0.2.0 的配套版本，其他批次按清单替换文件名；只有核心三包的旧发行不含组件库。
+
+```sh
+npm install -D ./vendor/deviceforge-plugin-sdk-0.4.2.tgz ./vendor/deviceforge-contracts-0.1.1.tgz ./vendor/deviceforge-business-kit-0.2.0.tgz
+```
+
+工程使用配套的 React、React DOM 19.3 及类型。不要把 TGZ 当成市场插件安装，也不需要检出宿主仓库。在已挂载的插件视图内使用：
+
+```tsx
+import { WorkbenchButton } from '@deviceforge/business-kit/react';
+
+export function SaveAction({ save }: { save: () => void }) {
+  return <WorkbenchButton shape="leaf" onClick={save}>保存</WorkbenchButton>;
+}
+```
 
 使用提供以下变体的 `@deviceforge/business-kit/react` 和配套宿主时，优先复用公共轮廓。文件夹和票根用 `WorkbenchFeatureCard` 的 `variant="folder"` 或 `variant="ticket"`；连接按钮和票根按钮用 `WorkbenchButton` 的 `shape="link"` 或 `shape="stub"` 并传入图标；带页签的输入框用 `WorkbenchInput shape="tab"`，带计数区的文本框用 `WorkbenchTextarea shape="pocket"` 并设置 `maxLength`。这些是组件库变体，不是插件 SDK 的导出；更新 SDK 本身不会替换宿主样式。
 

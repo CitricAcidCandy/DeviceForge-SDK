@@ -3,9 +3,13 @@ import { execFileSync } from 'node:child_process';
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { basename, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { packBrowser } from '../browser/pack.ts';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const output = join(root, 'release-output');
+const packages = await packBrowser();
+const kit = packages.find(pkg => pkg.name === '@deviceforge/business-kit');
+if (!kit) throw new Error('完整 SDK 发行缺少组件库');
+const output = join(root, 'release-output', 'business-kit-v' + kit.version);
 const sourceRevision = execFileSync('git', ['rev-parse', 'HEAD'], {
   cwd: root, encoding: 'utf8', windowsHide: true,
 }).trim();
@@ -22,31 +26,28 @@ interface ReleaseAsset {
 
 await mkdir(output, { recursive: true });
 const assets: ReleaseAsset[] = [];
-async function add(source: string, version: string, platform = 'any'): Promise<void> {
+async function add(source: string, version: string, platform = 'any', expected?: string): Promise<void> {
   const filename = basename(source);
   const destination = join(output, filename);
   if (resolve(source) !== resolve(destination)) await copyFile(source, destination);
   const bytes = await readFile(destination);
-  assets.push({
-    filename, version, platform, bytes: bytes.length,
-    sha256: createHash('sha256').update(bytes).digest('hex'),
-  });
+  const sha256 = createHash('sha256').update(bytes).digest('hex');
+  if (expected && expected !== sha256) throw new Error('交付包与本批构建摘要不一致：' + filename);
+  assets.push({ filename, version, platform, bytes: bytes.length, sha256 });
 }
 
-for (const [project, filename, version] of [
-  ['sdk', 'deviceforge-plugin-sdk-0.1.0.tgz', '0.1.0'],
-  ['tools', 'deviceforge-plugin-tools-0.1.1.tgz', '0.1.1'],
-  ['contracts', 'deviceforge-contracts-0.1.0.tgz', '0.1.0'],
-] as const) {
-  await add(join(root, 'browser', project, 'dist', filename), version);
-}
+for (const pkg of packages) await add(pkg.archive, pkg.version, 'any', pkg.sha256);
+const guide = JSON.parse(execFileSync(process.execPath, [join(root, 'scripts/guide-snapshot.mjs')],
+  { cwd: root, encoding: 'utf8', windowsHide: true }));
+await add(guide.path, String(guide.guide_version), 'any', guide.sha256);
 
 // 归档来自本仓库提交，保留完整公开源码、锁文件、指南与示例的相对路径。
-const sourceArchive = join(output, 'deviceforge-sdk-sources-0.1.0.zip');
+const sdkVersion = packages.find(pkg => pkg.name === '@deviceforge/plugin-sdk')!.version;
+const sourceArchive = join(output, `deviceforge-sdk-sources-${sdkVersion}.zip`);
 execFileSync('git', [
   'archive', '--format=zip', `--output=${sourceArchive}`, 'HEAD',
 ], { cwd: root, stdio: 'pipe', windowsHide: true });
-await add(sourceArchive, '0.1.0');
+await add(sourceArchive, sdkVersion);
 
 if (cli) {
   if (basename(cli) !== 'deviceforge-cli-0.1.0.tgz')
@@ -60,6 +61,7 @@ await writeFile(join(output, 'manifest.json'), JSON.stringify({
   source_repository: 'https://github.com/CitricAcidCandy/DeviceForge-SDK',
   source_revision: sourceRevision,
   compatibility: {
+    browser_packages: Object.fromEntries(packages.map(pkg => [pkg.name, pkg.version])),
     browser_api_version: 2,
     rust_task_protocol_version: 4,
     plugin_release_format_versions: [1, 2],

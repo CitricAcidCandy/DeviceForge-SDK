@@ -50,12 +50,18 @@ Rust 工程用公开 Git 地址及固定完整修订声明依赖，示例见[服
 git clone https://github.com/CitricAcidCandy/DeviceForge-SDK.git
 cd DeviceForge-SDK
 npm ci
-npm run pack:browser
+npm run pack:browser -- --core-only
 cargo test --locked -p apk-plugin-sdk -p deviceforge-plugin-runtime -p deviceforge-plugin-dependencies
 cargo run --locked -p deviceforge-protocol4-echo --example protocol4-smoke
 ```
 
 三个浏览器包生成到各自的`browser/<包>/dist/`。插件工程用`npm install <实际TGZ绝对路径>`安装需要的包；Rust工程通过本仓库`rust/`中的公共crate或完整源码归档声明路径依赖，不引用宿主工程。第三方依赖仍通过正常npm／Cargo渠道获取，不承诺源码归档自带完整离线缓存。
+
+### 随 SDK 构建公共组件库
+
+发行维护者在 SDK 仓库执行 `npm run pack:browser` 构建四个浏览器包，或执行 `npm run prepare:release` 重新构建并生成交付清单。组件源码与版本仍由宿主仓库维护。需要先在可信的宿主检出中为 frontend 安装依赖；默认使用同级 `../DeviceForge`，可通过 `DEVICEFORGE_HOST_ROOT` 指定其他宿主根目录。仅构建核心三包时使用上面的 `--core-only`，不能代替完整发行。
+
+发行目录为 `release-output/business-kit-v<组件版本>/`。以本次成功生成的 manifest.json 和 SHA256SUMS.txt 为准，不混用历史 TGZ。组件库变动需在宿主中提升其 package.json 版本；SDK 与 contracts 使用各自版本。命令只准备文件，不会上传。第三方插件作者无需宿主源码，见[组件库安装与调用](docs/frontend/packaging.md#studio-异形控件与宿主样式)。
 
 中文指南入口为[开发文档](docs/README.md)，示例见[examples](examples/)。浏览器SDK与构建工具可单独使用；打包格式2插件时，另安装与本机平台配套的DeviceForge CLI。
 
