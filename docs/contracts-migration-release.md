@@ -35,15 +35,15 @@
 
 宿主正式入口为 `frontend` 目录的 `npm run generate:api`，依次调用：
 
-1. `cargo run --quiet --manifest-path G:/Rust/DeviceForge/backend/Cargo.toml -p apk-server --bin export-openapi`。
+1. `cargo run --quiet --manifest-path ../DeviceForge/backend/Cargo.toml -p apk-server --bin export-openapi`。
 2. 已安装的 `openapi-typescript` 生成 AST，`astToString` 转换，去上游块注释和行尾空白，加入中文生成标识。
 3. 写宿主 `frontend/src/services/api/generated.ts`。
 4. `sync-plugin-contracts.ts` 只读比较已安装公开包；旧公开包尚未发行时，这一步仍可能报不一致，不能描述为整条生成命令成功。
 
-本轮不执行以上宿主命令。收到最终结果后，在 `G:/Rust/DeviceForge-SDK` 顺序执行：
+本轮不执行以上宿主命令。收到最终结果后，在 `../DeviceForge-SDK` 顺序执行：
 
 ```powershell
-node scripts/sync-contracts.mjs --source G:/Rust/DeviceForge/frontend/src/services/api/generated.ts
+node scripts/sync-contracts.mjs --source ../DeviceForge/frontend/src/services/api/generated.ts
 node --test scripts/tests/sync-contracts.test.mjs
 New-Item -ItemType Directory -Force artifacts/contracts | Out-Null
 npm pack --workspace @deviceforge/contracts --pack-destination artifacts/contracts --ignore-scripts --offline --cache artifacts/npm-cache --json
@@ -58,7 +58,7 @@ node node_modules/typescript/bin/tsc -p artifacts/contracts/consumer/tsconfig.js
 指定多个消费者源文件时，可重复传 `--consumer`，另用 `--paths-config` 指定直接声明 paths 的前端 JSON 配置。脚本保留该配置的路径映射含义，将相对目标按原配置目录解析，再仅覆盖 `@deviceforge/contracts/api` 为归档声明；新增 `tsconfig.consumer.json` 的根文件只含显式消费者，`include: []`，依赖闭包由 TypeScript 正常解析。不会继承前端主配置的全量 include，也不映射到宿主 `generated.ts`：
 
 ```powershell
-node scripts/verify-contracts-package.mjs --archive artifacts/contracts/deviceforge-contracts-0.1.1.tgz --consumer G:/Rust/DeviceForge/frontend/plugins/marketplace/pending-migration/api.ts --consumer G:/Rust/DeviceForge/frontend/plugins/marketplace/pending-migration/http-factory.ts --paths-config G:/Rust/DeviceForge/frontend/tsconfig.workspace-packages.json
+node scripts/verify-contracts-package.mjs --archive artifacts/contracts/deviceforge-contracts-0.1.1.tgz --consumer ../DeviceForge/frontend/plugins/marketplace/pending-migration/api.ts --consumer ../DeviceForge/frontend/plugins/marketplace/pending-migration/http-factory.ts --paths-config ../DeviceForge/frontend/tsconfig.workspace-packages.json
 node node_modules/typescript/bin/tsc -p artifacts/contracts/consumer/tsconfig.consumer.json
 ```
 
@@ -95,7 +95,7 @@ node node_modules/typescript/bin/tsc -p artifacts/contracts/consumer/tsconfig.co
 git add -- browser/contracts/api.d.ts browser/contracts/package.json browser/contracts/README.md package-lock.json scripts/sync-contracts.mjs scripts/verify-contracts-package.mjs scripts/tests/sync-contracts.test.mjs scripts/tests/fixtures/contracts-migration.ts docs/contracts-migration-release.md
 git diff --cached --name-only
 git commit -m "发布契约 0.1.1：补齐插件迁移 API"
-node scripts/verify-contracts-package.mjs --archive artifacts/contracts/deviceforge-contracts-0.1.1.tgz --consumer G:/Rust/DeviceForge/frontend/plugins/marketplace/pending-migration/api.ts --consumer G:/Rust/DeviceForge/frontend/plugins/marketplace/pending-migration/http-factory.ts --paths-config G:/Rust/DeviceForge/frontend/tsconfig.workspace-packages.json
+node scripts/verify-contracts-package.mjs --archive artifacts/contracts/deviceforge-contracts-0.1.1.tgz --consumer ../DeviceForge/frontend/plugins/marketplace/pending-migration/api.ts --consumer ../DeviceForge/frontend/plugins/marketplace/pending-migration/http-factory.ts --paths-config ../DeviceForge/frontend/tsconfig.workspace-packages.json
 git tag contracts-v0.1.1 <已审核SDK提交>
 git push origin contracts-v0.1.1
 gh release create contracts-v0.1.1 artifacts/contracts/deviceforge-contracts-0.1.1.tgz artifacts/contracts/contracts-manifest.json artifacts/contracts/contracts-SHA256SUMS.txt --repo CitricAcidCandy/DeviceForge-SDK --verify-tag --title "HTTP 契约 0.1.1：迁移 API" --notes-file artifacts/contracts/contracts-release-notes.md

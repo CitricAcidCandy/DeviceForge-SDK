@@ -7,7 +7,7 @@
 `api.d.ts` 是派生产物，不手工编辑。宿主维护者先完成正式 `generate:api`，再在 SDK 仓库执行以下命令，逐字节同步生成结果；该同步命令只读取显式来源，不运行宿主、不修改宿主或已安装包。
 
 ```powershell
-node scripts/sync-contracts.mjs --source G:/Rust/DeviceForge/frontend/src/services/api/generated.ts
+node scripts/sync-contracts.mjs --source ../DeviceForge/frontend/src/services/api/generated.ts
 ```
 
 上述宿主路径仅供维护者同步，不是第三方插件依赖。第三方通过[已公开发行的 TGZ](../../docs/distribution.md)安装类型包，无需访问宿主源码；包尚未在 npm registry 发行，不能直接按包名假设渠道存在。
