@@ -8,6 +8,10 @@ pub struct DependencyManifest {
     pub format_version: u32,
     #[serde(default)]
     pub dependencies: Vec<Dependency>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub plugins: Vec<PluginDependency>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub bundled: Vec<BundledDependency>,
 }
 
 impl Default for DependencyManifest {
@@ -15,8 +19,46 @@ impl Default for DependencyManifest {
         Self {
             format_version: 1,
             dependencies: Vec::new(),
+            plugins: Vec::new(),
+            bundled: Vec::new(),
         }
     }
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize, schemars::JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct PluginDependency {
+    pub id: String,
+    pub name: String,
+    #[serde(default = "any_version")]
+    pub version_requirement: String,
+    #[serde(default = "required")]
+    pub required: bool,
+    pub purpose: String,
+    #[serde(default)]
+    pub services: Vec<String>,
+    #[serde(default)]
+    pub extension_points: Vec<String>,
+    #[serde(default)]
+    pub fallback: Option<String>,
+    #[serde(default = "market")]
+    pub source: String,
+}
+
+fn any_version() -> String {
+    "*".into()
+}
+fn market() -> String {
+    "market".into()
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize, schemars::JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct BundledDependency {
+    pub id: String,
+    pub name: String,
+    pub version: String,
+    pub purpose: String,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize, schemars::JsonSchema)]

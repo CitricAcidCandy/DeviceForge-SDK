@@ -46,8 +46,8 @@ test('当前十八篇来源生成完整且确定的十六篇快照，组合正�
   const second = await buildGuideSnapshot(repository);
   assert.deepEqual(first, second);
   assert.equal(first.format_version, 1);
-  assert.equal(first.guide_version, 16);
-  assert.equal(first.compatibility_version, 16);
+  assert.equal(first.guide_version, 17);
+  assert.equal(first.compatibility_version, 17);
   assert.equal(first.documents.length, 16);
   for (const topic of ['sdk', 'examples', 'validation']) {
     const { content } = first.documents.find(doc => doc.target === 'frontend' && doc.topic === topic);

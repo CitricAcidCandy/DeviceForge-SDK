@@ -7848,6 +7848,554 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v2/plugin-dependencies/graph": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+
+                        candidates?: {
+
+                            dependencies?: {
+                                bundled?: {
+                                    id: string;
+                                    name: string;
+                                    purpose: string;
+                                    version: string;
+                                }[];
+
+                                dependencies?: {
+
+                                    bindings?: {
+
+                                        component_id?: string;
+                                        config_pointer: string;
+                                        entry: string;
+                                    }[];
+
+                                    discovery?: {
+
+                                        entries: {
+                                            [key: string]: string;
+                                        };
+
+                                        kind: "environment" | "path" | "user_directory";
+
+                                        value: string;
+                                    }[];
+                                    entries: string[];
+                                    id: string;
+                                    name: string;
+
+                                    probe?: {
+
+                                        args?: string[];
+                                        entry: string;
+
+                                        pattern: string;
+
+                                        timeout_ms?: number;
+                                    } | null;
+
+                                    required?: boolean;
+
+                                    requires?: string[];
+
+                                    sources?: {
+                                        entries: {
+                                            [key: string]: string;
+                                        };
+
+                                        format: "zip" | "tgz" | "file";
+
+                                        kind: "market" | "official";
+                                        platform: string;
+                                        sha256: string;
+
+                                        size: number;
+                                        url: string;
+                                        version: string;
+                                    }[];
+                                    version_requirement: string;
+                                }[];
+
+                                format_version: number;
+                                plugins?: {
+
+                                    extension_points?: string[];
+
+                                    fallback?: string | null;
+                                    id: string;
+                                    name: string;
+                                    purpose: string;
+
+                                    required?: boolean;
+
+                                    services?: string[];
+
+                                    source?: string;
+
+                                    version_requirement?: string;
+                                }[];
+                            };
+                            id: string;
+
+                            kind?: "release" | "server" | "browser";
+                            version: string;
+                        }[];
+
+                        preview?: boolean;
+
+                        selected?: string[];
+                        target: {
+                            id: string;
+
+                            kind: "release" | "server" | "browser";
+                        };
+                    };
+                };
+            };
+            responses: {
+
+                200: {
+                    headers: {
+                        "x-deviceforge-log-id"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+
+                            data: {
+                                edges: {
+                                    compatible: boolean;
+                                    enabled: boolean;
+                                    extension_points: string[];
+                                    fallback?: string | null;
+                                    id: string;
+                                    installed: boolean;
+                                    kind: string;
+                                    name: string;
+                                    parent: string;
+                                    purpose: string;
+                                    required: boolean;
+                                    runtime_ready: boolean;
+                                    services: string[];
+                                    services_available: boolean;
+                                    source: string;
+                                    status: string;
+                                    version?: string | null;
+                                    version_requirement: string;
+                                }[];
+                                install_order: string[];
+                                issues: string[];
+                                ready: boolean;
+                                reverse: string[];
+                            };
+
+                            log_id: string;
+                        };
+                    };
+                };
+
+                400: {
+                    headers: {
+                        "x-deviceforge-log-id"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+
+                            error: {
+                                code: string;
+                                message: string;
+                            };
+
+                            log_id: string;
+                        };
+                    };
+                };
+
+                401: {
+                    headers: {
+                        "x-deviceforge-log-id"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+
+                            error: {
+                                code: string;
+                                message: string;
+                            };
+
+                            log_id: string;
+                        };
+                    };
+                };
+
+                404: {
+                    headers: {
+                        "x-deviceforge-log-id"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+
+                            error: {
+                                code: string;
+                                message: string;
+                            };
+
+                            log_id: string;
+                        };
+                    };
+                };
+
+                409: {
+                    headers: {
+                        "x-deviceforge-log-id"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+
+                            error: {
+                                code: string;
+                                message: string;
+                            };
+
+                            log_id: string;
+                        };
+                    };
+                };
+
+                413: {
+                    headers: {
+                        "x-deviceforge-log-id"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+
+                            error: {
+                                code: string;
+                                message: string;
+                            };
+
+                            log_id: string;
+                        };
+                    };
+                };
+
+                415: {
+                    headers: {
+                        "x-deviceforge-log-id"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+
+                            error: {
+                                code: string;
+                                message: string;
+                            };
+
+                            log_id: string;
+                        };
+                    };
+                };
+
+                429: {
+                    headers: {
+                        "x-deviceforge-log-id"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+
+                            error: {
+                                code: string;
+                                message: string;
+                            };
+
+                            log_id: string;
+                        };
+                    };
+                };
+
+                500: {
+                    headers: {
+                        "x-deviceforge-log-id"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+
+                            error: {
+                                code: string;
+                                message: string;
+                            };
+
+                            log_id: string;
+                        };
+                    };
+                };
+
+                503: {
+                    headers: {
+                        "x-deviceforge-log-id"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+
+                            error: {
+                                code: string;
+                                message: string;
+                            };
+
+                            log_id: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/plugin-dependencies/runtime": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        plugins: {
+                            extension_points: string[];
+                            id: string;
+                            version: string;
+                        }[];
+                        session: string;
+                    };
+                };
+            };
+            responses: {
+
+                200: {
+                    headers: {
+                        "x-deviceforge-log-id"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+
+                            data: boolean;
+
+                            log_id: string;
+                        };
+                    };
+                };
+
+                400: {
+                    headers: {
+                        "x-deviceforge-log-id"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+
+                            error: {
+                                code: string;
+                                message: string;
+                            };
+
+                            log_id: string;
+                        };
+                    };
+                };
+
+                401: {
+                    headers: {
+                        "x-deviceforge-log-id"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+
+                            error: {
+                                code: string;
+                                message: string;
+                            };
+
+                            log_id: string;
+                        };
+                    };
+                };
+
+                404: {
+                    headers: {
+                        "x-deviceforge-log-id"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+
+                            error: {
+                                code: string;
+                                message: string;
+                            };
+
+                            log_id: string;
+                        };
+                    };
+                };
+
+                409: {
+                    headers: {
+                        "x-deviceforge-log-id"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+
+                            error: {
+                                code: string;
+                                message: string;
+                            };
+
+                            log_id: string;
+                        };
+                    };
+                };
+
+                413: {
+                    headers: {
+                        "x-deviceforge-log-id"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+
+                            error: {
+                                code: string;
+                                message: string;
+                            };
+
+                            log_id: string;
+                        };
+                    };
+                };
+
+                415: {
+                    headers: {
+                        "x-deviceforge-log-id"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+
+                            error: {
+                                code: string;
+                                message: string;
+                            };
+
+                            log_id: string;
+                        };
+                    };
+                };
+
+                429: {
+                    headers: {
+                        "x-deviceforge-log-id"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+
+                            error: {
+                                code: string;
+                                message: string;
+                            };
+
+                            log_id: string;
+                        };
+                    };
+                };
+
+                500: {
+                    headers: {
+                        "x-deviceforge-log-id"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+
+                            error: {
+                                code: string;
+                                message: string;
+                            };
+
+                            log_id: string;
+                        };
+                    };
+                };
+
+                503: {
+                    headers: {
+                        "x-deviceforge-log-id"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+
+                            error: {
+                                code: string;
+                                message: string;
+                            };
+
+                            log_id: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v2/plugin-dependencies/{target_kind}/{id}": {
         parameters: {
             query?: never;
@@ -7882,19 +8430,70 @@ export interface paths {
 
                             data: {
                                 dependencies: {
+                                    has_user_override: boolean;
                                     id: string;
                                     installable: boolean;
                                     message?: string | null;
                                     name: string;
+
+                                    policy: "auto" | "prefer" | "pinned";
                                     required: boolean;
 
                                     source?: "environment" | "shared" | "local" | null;
 
                                     status: "ready" | "missing" | "incompatible" | "failed";
+                                    using_user_override: boolean;
                                     version?: string | null;
                                     version_requirement: string;
                                 }[];
+                                graph?: {
+                                    edges: {
+                                        compatible: boolean;
+                                        enabled: boolean;
+                                        extension_points: string[];
+                                        fallback?: string | null;
+                                        id: string;
+                                        installed: boolean;
+                                        kind: string;
+                                        name: string;
+                                        parent: string;
+                                        purpose: string;
+                                        required: boolean;
+                                        runtime_ready: boolean;
+                                        services: string[];
+                                        services_available: boolean;
+                                        source: string;
+                                        status: string;
+                                        version?: string | null;
+                                        version_requirement: string;
+                                    }[];
+                                    install_order: string[];
+                                    issues: string[];
+                                    ready: boolean;
+                                    reverse: string[];
+                                } | null;
                                 ready: boolean;
+                                repair_plan: {
+
+                                    actions: {
+
+                                        dependency_ids: string[];
+
+                                        kind: "switch_to_managed" | "switch_to_prefer" | "install_required" | "rescan";
+                                        label: string;
+                                        preserve_user_config: boolean;
+                                        requires_confirmation: boolean;
+                                    }[];
+
+                                    issues: {
+
+                                        code: "configured_version_incompatible" | "configured_path_invalid" | "missing" | "incompatible" | "companion_not_ready" | "failed";
+                                        current_version?: string | null;
+                                        dependency_id: string;
+                                        message: string;
+                                        required_version: string;
+                                    }[];
+                                };
                                 revision: string;
                                 target: {
                                     id: string;
@@ -8069,6 +8668,254 @@ export interface paths {
             requestBody: {
                 content: {
                     "application/json": {
+
+                        dependency_ids?: string[];
+                        expected_revision: string;
+                    };
+                };
+            };
+            responses: {
+
+                202: {
+                    headers: {
+                        "x-deviceforge-log-id"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+
+                            data: {
+
+                                created_at: number;
+                                error?: string | null;
+                                id: string;
+                                input: unknown;
+                                operation: string;
+                                result?: unknown;
+
+                                status: "queued" | "running" | "succeeded" | "failed" | "cancelled";
+                            };
+
+                            log_id: string;
+                        };
+                    };
+                };
+
+                400: {
+                    headers: {
+                        "x-deviceforge-log-id"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+
+                            error: {
+                                code: string;
+                                message: string;
+                            };
+
+                            log_id: string;
+                        };
+                    };
+                };
+
+                401: {
+                    headers: {
+                        "x-deviceforge-log-id"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+
+                            error: {
+                                code: string;
+                                message: string;
+                            };
+
+                            log_id: string;
+                        };
+                    };
+                };
+
+                404: {
+                    headers: {
+                        "x-deviceforge-log-id"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+
+                            error: {
+                                code: string;
+                                message: string;
+                            };
+
+                            log_id: string;
+                        };
+                    };
+                };
+
+                409: {
+                    headers: {
+                        "x-deviceforge-log-id"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+
+                            error: {
+                                code: string;
+                                message: string;
+                            };
+
+                            log_id: string;
+                        };
+                    };
+                };
+
+                413: {
+                    headers: {
+                        "x-deviceforge-log-id"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+
+                            error: {
+                                code: string;
+                                message: string;
+                            };
+
+                            log_id: string;
+                        };
+                    };
+                };
+
+                415: {
+                    headers: {
+                        "x-deviceforge-log-id"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+
+                            error: {
+                                code: string;
+                                message: string;
+                            };
+
+                            log_id: string;
+                        };
+                    };
+                };
+
+                429: {
+                    headers: {
+                        "x-deviceforge-log-id"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+
+                            error: {
+                                code: string;
+                                message: string;
+                            };
+
+                            log_id: string;
+                        };
+                    };
+                };
+
+                500: {
+                    headers: {
+                        "x-deviceforge-log-id"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+
+                            error: {
+                                code: string;
+                                message: string;
+                            };
+
+                            log_id: string;
+                        };
+                    };
+                };
+
+                502: {
+                    headers: {
+                        "x-deviceforge-log-id"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+
+                            error: {
+                                code: string;
+                                message: string;
+                            };
+
+                            log_id: string;
+                        };
+                    };
+                };
+
+                503: {
+                    headers: {
+                        "x-deviceforge-log-id"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+
+                            error: {
+                                code: string;
+                                message: string;
+                            };
+
+                            log_id: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/plugin-dependencies/{target_kind}/{id}/repair": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                target_kind: "release" | "server" | "browser";
+                id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    target_kind: "release" | "server" | "browser";
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+
+                        action: "switch_to_managed" | "switch_to_prefer" | "install_required" | "rescan";
 
                         dependency_ids?: string[];
                         expected_revision: string;
@@ -15201,6 +16048,15 @@ export interface components {
             } | null;
         };
 
+        BrowserEvidence: {
+            plugins: {
+                extension_points: string[];
+                id: string;
+                version: string;
+            }[];
+            session: string;
+        };
+
         BuildApksRequest: {
             artifact_id: string;
 
@@ -15329,6 +16185,11 @@ export interface components {
                 id: string;
                 label?: string;
                 parameters: {
+
+                    root_id?: string;
+
+                    view: "current";
+                } | {
 
                     limit?: number;
 
@@ -15987,14 +16848,16 @@ export interface components {
                         timeoutMs?: number;
 
                         type: "wait";
-                    } | {
+                    } | ({
 
                         confirmed: true;
 
-                        path: string;
+                        locationId?: string;
+
+                        path?: string;
 
                         type: "navigate";
-                    };
+                    } & (unknown | unknown));
                     expect?: {
                         assertion: {
 
@@ -16272,7 +17135,7 @@ export interface components {
                     };
 
                     root_id?: string;
-                } & unknown;
+                } & (unknown & unknown);
 
                 tool: "ui_action";
             } | {
@@ -16642,7 +17505,7 @@ export interface components {
                     };
 
                     root_id?: string;
-                } & unknown;
+                } & (unknown & unknown);
 
                 tool: "ui_action";
             } | {
@@ -17591,13 +18454,20 @@ export interface components {
             timeoutMs?: number;
 
             type: "wait";
-        } | {
+        } | ({
 
             confirmed: true;
 
-            path: string;
+            locationId?: string;
+
+            path?: string;
 
             type: "navigate";
+        } & (unknown | unknown)) | {
+
+            confirmed: true;
+
+            type: "rebuild_index";
         } | {
 
             type: "pick";
@@ -18219,13 +19089,20 @@ export interface components {
                 timeoutMs?: number;
 
                 type: "wait";
-            } | {
+            } | ({
 
                 confirmed: true;
 
-                path: string;
+                locationId?: string;
+
+                path?: string;
 
                 type: "navigate";
+            } & (unknown | unknown)) | {
+
+                confirmed: true;
+
+                type: "rebuild_index";
             } | {
 
                 type: "pick";
@@ -18507,7 +19384,7 @@ export interface components {
             };
 
             root_id?: string;
-        } & unknown;
+        } & (unknown & unknown);
 
         DebuggerUiAssertInput: {
             assertion: {
@@ -18806,6 +19683,11 @@ export interface components {
 
         DebuggerUiTreeInput: {
 
+            root_id?: string;
+
+            view: "current";
+        } | {
+
             limit: number;
 
             offset: number;
@@ -18852,7 +19734,102 @@ export interface components {
             expected_revision: string;
         };
 
+        DependencyGraph: {
+            edges: {
+                compatible: boolean;
+                enabled: boolean;
+                extension_points: string[];
+                fallback?: string | null;
+                id: string;
+                installed: boolean;
+                kind: string;
+                name: string;
+                parent: string;
+                purpose: string;
+                required: boolean;
+                runtime_ready: boolean;
+                services: string[];
+                services_available: boolean;
+                source: string;
+                status: string;
+                version?: string | null;
+                version_requirement: string;
+            }[];
+            install_order: string[];
+            issues: string[];
+            ready: boolean;
+            reverse: string[];
+        };
+
+        DependencyIssueCode: "configured_version_incompatible" | "configured_path_invalid" | "missing" | "incompatible" | "companion_not_ready" | "failed";
+
+        DependencyIssueView: {
+
+            code: "configured_version_incompatible" | "configured_path_invalid" | "missing" | "incompatible" | "companion_not_ready" | "failed";
+            current_version?: string | null;
+            dependency_id: string;
+            message: string;
+            required_version: string;
+        };
+
         DependencyOrigin: "environment" | "shared" | "local";
+
+        DependencyPolicy: "auto" | "prefer" | "pinned";
+
+        DependencyRepairAction: {
+
+            dependency_ids: string[];
+
+            kind: "switch_to_managed" | "switch_to_prefer" | "install_required" | "rescan";
+            label: string;
+            preserve_user_config: boolean;
+            requires_confirmation: boolean;
+        };
+
+        DependencyRepairActionKind: "switch_to_managed" | "switch_to_prefer" | "install_required" | "rescan";
+
+        DependencyRepairChange: {
+
+            action: "switch_to_managed" | "switch_to_prefer" | "install_required" | "rescan";
+
+            dependency_ids: string[];
+            expected_revision: string;
+        };
+
+        DependencyRepairPlan: {
+
+            actions: {
+
+                dependency_ids: string[];
+
+                kind: "switch_to_managed" | "switch_to_prefer" | "install_required" | "rescan";
+                label: string;
+                preserve_user_config: boolean;
+                requires_confirmation: boolean;
+            }[];
+
+            issues: {
+
+                code: "configured_version_incompatible" | "configured_path_invalid" | "missing" | "incompatible" | "companion_not_ready" | "failed";
+                current_version?: string | null;
+                dependency_id: string;
+                message: string;
+                required_version: string;
+            }[];
+        };
+
+        DependencyRepairRequest: {
+
+            action: "switch_to_managed" | "switch_to_prefer" | "install_required" | "rescan";
+
+            dependency_ids: string[];
+            expected_revision: string;
+            target: {
+                id: string;
+
+                kind: "release" | "server" | "browser";
+            };
+        };
 
         DependencyRequest: {
 
@@ -18876,15 +19853,19 @@ export interface components {
         DependencyTargetKind: "release" | "server" | "browser";
 
         DependencyView: {
+            has_user_override: boolean;
             id: string;
             installable: boolean;
             message?: string | null;
             name: string;
+
+            policy: "auto" | "prefer" | "pinned";
             required: boolean;
 
             source?: "environment" | "shared" | "local" | null;
 
             status: "ready" | "missing" | "incompatible" | "failed";
+            using_user_override: boolean;
             version?: string | null;
             version_requirement: string;
         };
@@ -19016,6 +19997,108 @@ export interface components {
                 supported_locales: string[];
             };
             source_artifact_id: string;
+        };
+
+        GraphRequest: {
+
+            candidates: {
+
+                dependencies: {
+                    bundled?: {
+                        id: string;
+                        name: string;
+                        purpose: string;
+                        version: string;
+                    }[];
+
+                    dependencies: {
+
+                        bindings: {
+
+                            component_id: string;
+                            config_pointer: string;
+                            entry: string;
+                        }[];
+
+                        discovery: {
+
+                            entries: {
+                                [key: string]: string;
+                            };
+
+                            kind: "environment" | "path" | "user_directory";
+
+                            value: string;
+                        }[];
+                        entries: string[];
+                        id: string;
+                        name: string;
+
+                        probe: {
+
+                            args: string[];
+                            entry: string;
+
+                            pattern: string;
+
+                            timeout_ms: number;
+                        } | null;
+
+                        required: boolean;
+
+                        requires: string[];
+
+                        sources: {
+                            entries: {
+                                [key: string]: string;
+                            };
+
+                            format: "zip" | "tgz" | "file";
+
+                            kind: "market" | "official";
+                            platform: string;
+                            sha256: string;
+
+                            size: number;
+                            url: string;
+                            version: string;
+                        }[];
+                        version_requirement: string;
+                    }[];
+
+                    format_version: number;
+                    plugins?: {
+
+                        extension_points: string[];
+
+                        fallback: string | null;
+                        id: string;
+                        name: string;
+                        purpose: string;
+
+                        required: boolean;
+
+                        services: string[];
+
+                        source: string;
+
+                        version_requirement: string;
+                    }[];
+                };
+                id: string;
+
+                kind: "release" | "server" | "browser";
+                version: string;
+            }[];
+
+            preview: boolean;
+
+            selected: string[];
+            target: {
+                id: string;
+
+                kind: "release" | "server" | "browser";
+            };
         };
 
         InputReceipt: {
@@ -19191,6 +20274,15 @@ export interface components {
                         source: string;
                     } | null;
                 } | null;
+                metrics?: {
+                    id: string;
+                    label: string;
+
+                    scope: "process" | "device";
+                    unit: string;
+
+                    value?: number | null;
+                }[];
 
                 pid: number;
 
@@ -19355,19 +20447,70 @@ export interface components {
 
         PluginDependencies: {
             dependencies: {
+                has_user_override: boolean;
                 id: string;
                 installable: boolean;
                 message?: string | null;
                 name: string;
+
+                policy: "auto" | "prefer" | "pinned";
                 required: boolean;
 
                 source?: "environment" | "shared" | "local" | null;
 
                 status: "ready" | "missing" | "incompatible" | "failed";
+                using_user_override: boolean;
                 version?: string | null;
                 version_requirement: string;
             }[];
+            graph?: {
+                edges: {
+                    compatible: boolean;
+                    enabled: boolean;
+                    extension_points: string[];
+                    fallback?: string | null;
+                    id: string;
+                    installed: boolean;
+                    kind: string;
+                    name: string;
+                    parent: string;
+                    purpose: string;
+                    required: boolean;
+                    runtime_ready: boolean;
+                    services: string[];
+                    services_available: boolean;
+                    source: string;
+                    status: string;
+                    version?: string | null;
+                    version_requirement: string;
+                }[];
+                install_order: string[];
+                issues: string[];
+                ready: boolean;
+                reverse: string[];
+            } | null;
             ready: boolean;
+            repair_plan: {
+
+                actions: {
+
+                    dependency_ids: string[];
+
+                    kind: "switch_to_managed" | "switch_to_prefer" | "install_required" | "rescan";
+                    label: string;
+                    preserve_user_config: boolean;
+                    requires_confirmation: boolean;
+                }[];
+
+                issues: {
+
+                    code: "configured_version_incompatible" | "configured_path_invalid" | "missing" | "incompatible" | "companion_not_ready" | "failed";
+                    current_version?: string | null;
+                    dependency_id: string;
+                    message: string;
+                    required_version: string;
+                }[];
+            };
             revision: string;
             target: {
                 id: string;
@@ -19650,6 +20793,12 @@ export interface components {
                 version: string;
             }[];
             dependencies?: {
+                bundled?: {
+                    id: string;
+                    name: string;
+                    purpose: string;
+                    version: string;
+                }[];
 
                 dependencies: {
 
@@ -19707,6 +20856,23 @@ export interface components {
                 }[];
 
                 format_version: number;
+                plugins?: {
+
+                    extension_points: string[];
+
+                    fallback: string | null;
+                    id: string;
+                    name: string;
+                    purpose: string;
+
+                    required: boolean;
+
+                    services: string[];
+
+                    source: string;
+
+                    version_requirement: string;
+                }[];
             } | null;
             description: string;
 

@@ -1,6 +1,30 @@
 use super::*;
 use serde_json::json;
 
+#[test]
+fn plugin_graph_and_bundled_contract() {
+    let mut manifest: DependencyManifest = serde_json::from_value(json!({
+        "format_version":1,
+        "plugins":[{"id":"provider","name":"服务","purpose":"读表","services":["provider.read@1"]}],
+        "bundled":[{"id":"core","name":"Core","version":"1.2.3","purpose":"执行"}]
+    }))
+    .unwrap();
+    manifest.validate().unwrap();
+    assert_eq!(manifest.plugins[0].source, "market");
+    assert!(manifest.plugins[0].required);
+    assert_eq!(manifest.plugins[0].version_requirement, "*");
+    manifest.plugins[0].extension_points.push("invalid".into());
+    assert!(manifest.validate().is_err());
+    manifest.plugins[0].extension_points.clear();
+    manifest.plugins[0].version_requirement = "invalid".into();
+    assert!(manifest.validate().is_err());
+    manifest.plugins[0].version_requirement = ">=0.3.2".into();
+    manifest.bundled[0].version = "^1.2.3".into();
+    assert!(manifest.validate().is_err());
+    let legacy = serde_json::to_value(sample()).unwrap();
+    assert!(legacy.get("plugins").is_none() && legacy.get("bundled").is_none());
+}
+
 fn sample() -> DependencyManifest {
     serde_json::from_value(json!({"format_version":1,"dependencies":[{
         "id":"third-party-tool","name":"第三方工具","version_requirement":">=1.0.0, <2.0.0",

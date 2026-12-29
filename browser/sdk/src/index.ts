@@ -15,6 +15,7 @@ import type { CleanupRegistration } from './cleanup.ts';
 export type { ServiceRef, ServiceContract, ServiceDirectoryEntry, ServerServiceAccess, TypedService, ServiceFeatureDiagnostic } from './services.ts';
 export type ServiceAccess = ScopedServiceAccess<HostContext>;
 export * from './models.ts';
+export type { DependencyManifest, EnvironmentDependency, PluginDependency, BundledDependency } from './dependencies.ts';
 export * from './api-errors.ts';
 export * from './job-errors.ts';
 export * from './slots.ts';

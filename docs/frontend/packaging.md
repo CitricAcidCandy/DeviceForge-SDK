@@ -1,8 +1,12 @@
 # 浏览器插件打包与部署
 
-SDK 0.6.0，指南 16：开发新接口时使用含五项可选 `HostContext` 扩展的工作树类型。浏览器 `apiVersion` 仍为 2；下方历史下载链接不提供这些类型，也不表示 0.6.0 已发布。
+## 指南 17 · 插件依赖与配套下载
 
-SDK 0.5.0 的定位会话是工作树契约，不是下方 SDK 0.4.4 下载包的类型。开发时使用包含 LocationSession 的 SDK，运行时探测 sessionVersion 和 locate；旧宿主回退 reveal。@deviceforge/plugin-tools@0.1.2 为独立构建工具，不随 SDK 版本自动升级。以下固定发行链接不代表本次工作树已经发布。
+新插件使用 [CLI 0.1.31](https://github.com/CitricAcidCandy/DeviceForge/releases/download/0.1.31/deviceforge-cli-0.1.31.tgz) 和 [SDK 0.7.0](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/tag/ui-sdk-v0.7.0)。按发行页 SHA256SUMS.txt 校验；下文旧版链接仅供旧项目复现。浏览器 API v2、服务器协议 v4 不变，定位会话和可选 HostContext 能力仍需探测。
+
+- [plugin-sdk 0.7.0](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/ui-sdk-v0.7.0/deviceforge-plugin-sdk-0.7.0.tgz)、[contracts 0.1.2](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/ui-sdk-v0.7.0/deviceforge-contracts-0.1.2.tgz)、[business-kit 0.2.2](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/ui-sdk-v0.7.0/deviceforge-business-kit-0.2.2.tgz)、[plugin-tools 0.1.2](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/ui-sdk-v0.7.0/deviceforge-plugin-tools-0.1.2.tgz)。
+- [Rust SDK 及示例源码](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/download/ui-sdk-v0.7.0/deviceforge-sdk-sources-0.7.0.zip)。使用 Git 时固定 ui-sdk-v0.7.0 对应提交，不要混用旧版依赖描述库。
+- 查同端 topic=dependencies 获取完整代码。manifest 顶层 dependencies.plugins / dependencies.bundled 声明插件与内置库；dependencies.dependencies 为环境工具。不要使用 market.details.plugin_dependencies。先预览依赖图，核对冲突和安装顺序，再确认安装。安装后必须复查就绪状态。
 
 ## 完整插件的依赖检查
 
@@ -12,7 +16,7 @@ SDK 0.5.0 的定位会话是工作树契约，不是下方 SDK 0.4.4 下载包�
 
 运行 `plugin pack` 和 `plugin plan`，检查归档、市场资源、`required_without_source` 手动例外和 `optional_without_source` 可选缺项。支持此检查的 CLI 会拦截没有来源且未明确声明手动配置的必需项。声明示例见 `dependencies`，首次安装检查见 `validation`。
 
-## 独立 SDK 与新增契约的交付
+## 历史发行材料（旧项目复现）
 
 SDK 与工具由 [UI SDK 0.4.4](https://github.com/CitricAcidCandy/DeviceForge-SDK/releases/tag/ui-sdk-v0.4.4) 提供可直接下载的附件，尚未发布 npm registry。正常工程使用固定 HTTPS URL 和锁文件，不依赖宿主源码或同级 SDK 检出：
 

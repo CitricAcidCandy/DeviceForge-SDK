@@ -56,12 +56,62 @@ pub fn probe_version(probe: &VersionProbe, output: &str) -> Option<String> {
         .map(|value| value.as_str().to_owned())
 }
 
+fn label(value: &str, max: usize) -> bool {
+    !value.trim().is_empty() && value.len() <= max && !value.chars().any(char::is_control)
+}
+
+fn contracts(items: &[String]) -> bool {
+    let mut seen = BTreeSet::new();
+    items.len() <= 64
+        && items.iter().all(|item| {
+            item.split_once('@').is_some_and(|(id, version)| {
+                identifier(id)
+                    && seen.insert(id)
+                    && version.len() <= 32
+                    && version
+                        .split('.')
+                        .all(|part| !part.is_empty() && part.bytes().all(|b| b.is_ascii_digit()))
+            })
+        })
+}
+
 impl DependencyManifest {
     pub fn validate(&self) -> Result<(), String> {
         if self.format_version != 1 || self.dependencies.len() > 128 {
             return Err("依赖描述版本不受支持或数量超限".into());
         }
         let mut ids = BTreeSet::new();
+        if self.plugins.len() > 128 || self.bundled.len() > 128 {
+            return Err("插件或内置依赖数量超限".into());
+        }
+        for plugin in &self.plugins {
+            if !identifier(&plugin.id)
+                || !ids.insert(plugin.id.as_str())
+                || !label(&plugin.name, 200)
+                || !label(&plugin.purpose, 512)
+                || !label(&plugin.version_requirement, 128)
+                || semver::VersionReq::parse(&plugin.version_requirement).is_err()
+                || !matches!(plugin.source.as_str(), "market" | "manual")
+                || !contracts(&plugin.services)
+                || !contracts(&plugin.extension_points)
+                || plugin.fallback.as_ref().is_some_and(|v| !label(v, 512))
+            {
+                return Err("插件依赖标识、版本、契约或来源无效或重复".into());
+            }
+        }
+        ids.clear();
+        for library in &self.bundled {
+            if !identifier(&library.id)
+                || !ids.insert(library.id.as_str())
+                || !label(&library.name, 200)
+                || !label(&library.purpose, 512)
+                || !label(&library.version, 128)
+                || semver::Version::parse(&library.version).is_err()
+            {
+                return Err("内置依赖标识、说明或固定版本无效或重复".into());
+            }
+        }
+        ids.clear();
         for dependency in &self.dependencies {
             if !identifier(&dependency.id) || !ids.insert(dependency.id.as_str()) {
                 return Err("依赖标识无效或重复".into());
