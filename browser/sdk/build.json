@@ -1,6 +1,6 @@
 {
   "name": "@deviceforge/plugin-sdk",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "frontend_sdk_version": 2,
   "distribution": "local_tgz_unpublished",
   "sources": [
@@ -37,12 +37,16 @@
       "sha256": "ea2667c9cbcaed53dc652a92d0ace719ed6958f0a65257c4ce2190c16e39a3ff"
     },
     {
+      "name": "dependencies.ts",
+      "sha256": "b7ecbca271279af4bf5d05e8b09c7ee8ccbe85252e7843e77ebfd5f80a35461f"
+    },
+    {
       "name": "devices.ts",
       "sha256": "773e69cc56e455e15c4b1774a9101467a5d82cf92f33398e02ae1998be938431"
     },
     {
       "name": "index.ts",
-      "sha256": "887aab951c4df629970615a61393c7f41a0b4fa8c0259408ec699515d9aa9465"
+      "sha256": "7c7a52fa4e5421749771d2938debebc70b6aedaf048fba0963752e2037833fcf"
     },
     {
       "name": "job-errors.ts",
@@ -259,6 +263,16 @@
       "sha256": "f2ac1c123a02bfcb33cfbe9d9a02f0e5584002c290b069d8c7aad0386068cbf2"
     },
     {
+      "name": "lib/dependencies.js",
+      "size": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "name": "lib/dependencies.d.ts",
+      "size": 1476,
+      "sha256": "ddfd9f1b74a87aa9c4a0a086f54a91d56ecba3e85464b5f391308993b152b67d"
+    },
+    {
       "name": "lib/task-history.js",
       "size": 11,
       "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
@@ -385,8 +399,8 @@
     },
     {
       "name": "lib/index.d.ts",
-      "size": 10199,
-      "sha256": "8573f9b187467923440d099837e81360b3869b73a9a0449e8efa2a514a72fdf9"
+      "size": 10320,
+      "sha256": "2ea3c47b73d1a5ed56d42d6e069d7b6f8480648a4106cb3739745c4805a3094b"
     },
     {
       "name": "lib/json.js",
@@ -401,7 +415,7 @@
     {
       "name": "package.json",
       "size": 2894,
-      "sha256": "214fac72019264fb0ae9b317c59d3289aa0131bfa148de426c41c434ba46e285"
+      "sha256": "8317f2521680b52d1799b7b560af90155f91a38a5c5413a95d2d8a5ebf84a6d3"
     },
     {
       "name": "README.md",
