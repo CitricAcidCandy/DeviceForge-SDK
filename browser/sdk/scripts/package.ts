@@ -67,7 +67,7 @@ export async function packagePluginSdk(options: SdkPackageOptions = {}): Promise
   const metadata = await readFile(join(sdkTemplate, 'package.json'));
   const info: unknown = JSON.parse(metadata.toString('utf8'));
   if (!info || typeof info !== 'object' || !('name' in info) || info.name !== '@deviceforge/plugin-sdk' ||
-      !('version' in info) || info.version !== '0.6.0' || !('private' in info) || info.private !== true)
+      !('version' in info) || info.version !== '0.7.0' || !('private' in info) || info.private !== true)
     throw new Error('本地 SDK 发行身份无效，禁止隐式改成 registry 发布');
   packages.set('package.json', metadata);
   packages.set('README.md', await readFile(join(sdkTemplate, 'README.md')));
